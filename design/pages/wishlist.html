@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist — LUMEN Technology</title>
+  <meta name="description" content="Manage your saved computer hardware, track price drops, and move items to your cart.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="wishlist-page-body">
+
+  <!-- Announcement Bar -->
+  <!-- <div class="announcement-bar home-announcement" role="region" aria-label="Store Announcement"><div class="container announcement-content"><div class="home-announcement-pill"><span class="home-badge-pulse"></span><span>NEXT-GEN HARDWARE IN STOCK</span></div><div class="home-announcement-text"><span>Free Express Shipping on Orders Over 0</span></div><button class="announcement-close" aria-label="Dismiss Announcement">&times;</button></div></div> -->
+
+  <!-- Header -->
+  <header class="site-header home-header">
+    <div class="container">
+      <div class="navbar home-navbar">
+        
+        <button class="icon-btn icon-btn-ghost menu-toggle" aria-label="Open Navigation Menu" id="mobile-menu-open-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+
+        <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+          <div class="brand-icon home-brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="home-brand-text">
+            <span class="home-brand-name">LUMEN</span>
+            <span class="home-brand-tag">HARDWARE</span>
+          </div>
+        </a>
+
+        <nav class="nav-links home-nav-links" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Catalog</a>
+          <a href="specials.html" class="nav-link">Specials</a>
+          <a href="build-pc.html" class="nav-link home-nav-builder">
+            <span>Build Your PC</span>
+          </a>
+          <a href="blog.html" class="nav-link">Guides & Blog</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="about.html" class="nav-link">About & Trust</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="header-actions">
+            <a href="wishlist.html" class="icon-btn icon-btn-ghost action-badge-wrapper active" aria-label="View Wishlist" title="Saved Hardware">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span class="badge-count" data-wishlist-count style="display:none;">0</span>
+            </a>
+
+            <a href="cart.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Shopping Cart" title="Hardware Cart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span class="badge-count" data-cart-count style="display:none;">0</span>
+            </a>
+
+            <a href="account.html" class="icon-btn icon-btn-ghost" aria-label="Customer Account" title="Account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- Breadcrumb -->
+    <div class="catalog-breadcrumb-wrapper">
+      <div class="container">
+        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li class="catalog-sep">/</li>
+            <li aria-current="page">My Wishlist</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Wishlist Main Content -->
+    <section class="wishlist-main-section">
+      <div class="container">
+        
+        <div class="wishlist-header-row">
+          <div>
+            <h1 class="wishlist-page-title">My Saved Hardware</h1>
+            <p class="wishlist-subtitle" id="wishlist-count-desc">6 items saved for later &bull; Tracking real-time price drops</p>
+          </div>
+
+          <div class="wishlist-actions-group">
+            <button class="btn btn-primary" id="move-all-cart-btn">Move Available to Cart</button>
+            <button class="btn btn-secondary" id="clear-wishlist-btn">Clear All</button>
+          </div>
+        </div>
+
+        <!-- Wishlist Product Grid (6 Rich Hardware Cards with Price Drop Callouts) -->
+        <div class="home-product-grid wishlist-product-grid" id="wishlist-items-container">
+          
+          <!-- ITEM 1: RTX 5080 -->
+          <article class="product-card home-product-card wishlist-card">
+            <button class="wishlist-remove-btn" title="Remove from wishlist" aria-label="Remove item">&times;</button>
+            <div class="product-badge-group">
+              <span class="badge badge-success">PRICE DROPPED $200</span>
+            </div>
+            <a href="product-details.html?id=prod-1" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&auto=format&fit=crop&q=80" alt="ASUS ROG Strix RTX 5080" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">ASUS ROG</div>
+              <h2 class="product-title"><a href="product-details.html?id=prod-1">ASUS ROG Strix GeForce RTX 5080 16GB GDDR7</a></h2>
+              <div class="wishlist-price-drop-alert">⚡ Lowest price in 30 days</div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">$999.00</span>
+                  <span class="price-original">$1,199.00</span>
+                </div>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-1">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 2: Ryzen 9 9950X -->
+          <article class="product-card home-product-card wishlist-card">
+            <button class="wishlist-remove-btn" title="Remove from wishlist" aria-label="Remove item">&times;</button>
+            <div class="product-badge-group">
+              <span class="badge badge-info">FREE NVMe BUNDLE</span>
+            </div>
+            <a href="product-details.html?id=prod-2" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=800&auto=format&fit=crop&q=80" alt="AMD Ryzen 9 9950X" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">AMD</div>
+              <h2 class="product-title"><a href="product-details.html?id=prod-2">AMD Ryzen™ 9 9950X 16-Core AM5 Processor</a></h2>
+              <div class="wishlist-price-drop-alert">✓ Includes Free 1TB NVMe with Mobo</div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">$599.00</span>
+                  <span class="price-original">$649.00</span>
+                </div>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-2">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 3: Clarity 27 4K Display -->
+          <article class="product-card home-product-card wishlist-card">
+            <button class="wishlist-remove-btn" title="Remove from wishlist" aria-label="Remove item">&times;</button>
+            <div class="product-badge-group">
+              <span class="badge badge-error">-18% OFF</span>
+            </div>
+            <a href="product-details.html?id=prod-4" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&auto=format&fit=crop&q=80" alt="Clarity 27 4K Studio Display" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">ViewMaster Tech</div>
+              <h2 class="product-title"><a href="product-details.html?id=prod-4">Clarity 27" 4K UHD 90W USB-C Display</a></h2>
+              <div class="wishlist-price-drop-alert">⚡ Free Walnut Stand Included</div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">$549.00</span>
+                  <span class="price-original">$649.00</span>
+                </div>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-4">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 4: Samsung 990 EVO Plus SSD -->
+          <article class="product-card home-product-card wishlist-card">
+            <button class="wishlist-remove-btn" title="Remove from wishlist" aria-label="Remove item">&times;</button>
+            <div class="product-badge-group">
+              <span class="badge badge-accent">GEN 5 NVMe</span>
+            </div>
+            <a href="product-details.html?id=prod-3" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80" alt="Samsung 990 EVO Plus Gen5 SSD" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">Samsung V-NAND</div>
+              <h2 class="product-title"><a href="product-details.html?id=prod-3">Samsung 990 EVO Plus 4TB PCIe Gen5 SSD</a></h2>
+              <div class="wishlist-price-drop-alert">⚡ Instant $60 Rebate active</div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">$289.00</span>
+                  <span class="price-original">$349.00</span>
+                </div>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-3">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 5: Apex Pro Keyboard -->
+          <article class="product-card home-product-card wishlist-card">
+            <button class="wishlist-remove-btn" title="Remove from wishlist" aria-label="Remove item">&times;</button>
+            <div class="product-badge-group">
+              <span class="badge badge-error">-20% OFF</span>
+            </div>
+            <a href="product-details.html?id=prod-1" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80" alt="Apex Pro Mechanical Keyboard" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">Keychronix</div>
+              <h2 class="product-title"><a href="product-details.html?id=prod-1">Apex Pro Solid CNC Aluminum Wireless Keyboard</a></h2>
+              <div class="wishlist-price-drop-alert">⚡ In Stock (Ready to dispatch)</div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">$183.20</span>
+                  <span class="price-original">$229.00</span>
+                </div>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-1">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 6: Aerox 59g Mouse -->
+          <article class="product-card home-product-card wishlist-card">
+            <button class="wishlist-remove-btn" title="Remove from wishlist" aria-label="Remove item">&times;</button>
+            <div class="product-badge-group">
+              <span class="badge badge-success">59 GRAMS</span>
+            </div>
+            <a href="product-details.html?id=prod-8" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80" alt="Aerox 59g Gaming Mouse" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">AeroTech</div>
+              <h2 class="product-title"><a href="product-details.html?id=prod-8">Aerox 59g Ultralight 26K DPI Optical Mouse</a></h2>
+              <div class="wishlist-price-drop-alert">⚡ Only 4 units left</div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">$79.00</span>
+                  <span class="price-original">$99.00</span>
+                </div>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-8">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- EMPTY WISHLIST STATE (Hidden by default, revealed if 0 items) -->
+        <div class="catalog-state-box wishlist-empty-state" id="wishlist-empty-box" style="display: none;">
+          <div class="catalog-state-icon">💙</div>
+          <h3 class="catalog-state-title">Your Wishlist is Empty</h3>
+          <p class="catalog-state-desc">You haven't saved any hardware yet. Click the heart icon on any product in the catalog or offers page to track price drops.</p>
+          <a href="products.html" class="btn btn-primary">Explore Hardware Catalog</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Trending Hardware Recommendations -->
+    <section class="home-section home-section-subtle" aria-label="Trending Hardware">
+      <div class="container">
+        <div class="home-section-header">
+          <div>
+            <span class="home-section-eyebrow">POPULAR HARDWARE</span>
+            <h2 class="home-section-title">Trending This Week</h2>
+          </div>
+          <a href="products.html" class="home-view-all-link">Browse Full Store &rarr;</a>
+        </div>
+        <div class="home-product-grid">
+          <div class="product-card home-product-card">
+            <a href="product-details.html?id=prod-10" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80" alt="ASUS ROG Thor PSU" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">ASUS ROG</div>
+              <h3 class="product-title"><a href="product-details.html?id=prod-10">ASUS ROG Thor 1000W Platinum II ATX 3.1 PSU</a></h3>
+              <div class="product-price-row">
+                <span class="price-current">$329.00</span>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-10">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card home-product-card">
+            <a href="product-details.html?id=prod-7" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=800&auto=format&fit=crop&q=80" alt="Custom Aviator Cable" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">LUMEN Craft</div>
+              <h3 class="product-title"><a href="product-details.html?id=prod-7">Custom Double-Sleeved GX16 Aviator Cable</a></h3>
+              <div class="product-price-row">
+                <span class="price-current">$34.00</span>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-7">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card home-product-card">
+            <a href="product-details.html?id=prod-6" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&auto=format&fit=crop&q=80" alt="Merino Wool Desk Mat" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">NordicCraft</div>
+              <h3 class="product-title"><a href="product-details.html?id=prod-6">Merino Wool Acoustic XXL Desk Pad</a></h3>
+              <div class="product-price-row">
+                <span class="price-current">$45.00</span>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-6">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card home-product-card">
+            <a href="product-details.html?id=prod-11" class="product-image-container">
+              <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800&auto=format&fit=crop&q=80" alt="NZXT Kraken Elite 360" class="product-image" loading="lazy">
+            </a>
+            <div class="product-info">
+              <div class="product-brand">NZXT</div>
+              <h3 class="product-title"><a href="product-details.html?id=prod-11">NZXT Kraken Elite 360 RGB AIO Liquid Cooler</a></h3>
+              <div class="product-price-row">
+                <span class="price-current">$279.00</span>
+                <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-11">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-top">
+        <div class="home-footer-brand-col">
+          <a href="../index.html" class="brand-logo home-brand-logo">
+            <div class="brand-icon home-brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="home-brand-text">
+              <span class="home-brand-name">LUMEN</span>
+              <span class="home-brand-tag">HARDWARE</span>
+            </div>
+          </a>
+          <p class="home-footer-about">
+            Authorized retailer of high-performance PC hardware, custom mechanical keyboards, high-refresh studio displays, and precision desktop ergonomics.
+          </p>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">PC Components</h4>
+          <ul class="home-footer-links">
+            <li><a href="products.html?category=processors">Processors (CPUs)</a></li>
+            <li><a href="products.html?category=graphics-cards">Graphics Cards (GPUs)</a></li>
+            <li><a href="products.html?category=storage">PCIe Gen5 SSDs</a></li>
+          </ul>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Customer Support</h4>
+          <ul class="home-footer-links">
+            <li><a href="account.html">Customer Account</a></li>
+            <li><a href="orders.html">Track Order Status</a></li>
+            <li><a href="addresses.html">Shipping Policy</a></li>
+          </ul>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Company & Legal</h4>
+          <ul class="home-footer-links">
+            <li><a href="about.html">About LUMEN Hardware</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="home-footer-bottom">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+        <div class="home-footer-payments">
+          <span class="home-payment-badge">VISA</span>
+          <span class="home-payment-badge">Mastercard</span>
+          <span class="home-payment-badge">AMEX</span>
+          <span class="home-payment-badge">Apple Pay</span>
+          <span class="home-payment-badge">PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("wishlist-items-container");
+      const emptyBox = document.getElementById("wishlist-empty-box");
+      const clearBtn = document.getElementById("clear-wishlist-btn");
+      const moveCartBtn = document.getElementById("move-all-cart-btn");
+      const countDesc = document.getElementById("wishlist-count-desc");
+
+      // Handle item removal
+      container.addEventListener("click", (e) => {
+        const removeBtn = e.target.closest(".wishlist-remove-btn");
+        if (removeBtn) {
+          const card = removeBtn.closest(".wishlist-card");
+          if (card) {
+            card.remove();
+            const remaining = container.querySelectorAll(".wishlist-card").length;
+            countDesc.textContent = `${remaining} items saved for later`;
+            if (remaining === 0) {
+              container.style.display = "none";
+              emptyBox.style.display = "block";
+            }
+            if (window.UI && window.UI.showToast) {
+              window.UI.showToast({title: "Item Removed", message: "Removed from your saved wishlist.", type: "info"});
+            }
+          }
+        }
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          container.innerHTML = "";
+          container.style.display = "none";
+          emptyBox.style.display = "block";
+          countDesc.textContent = "0 items saved";
+          if (window.UI && window.UI.showToast) {
+            window.UI.showToast({title: "Wishlist Cleared", message: "All saved items removed.", type: "info"});
+          }
+        });
+      }
+
+      if (moveCartBtn) {
+        moveCartBtn.addEventListener("click", () => {
+          if (window.UI && window.UI.showToast) {
+            window.UI.showToast({title: "Added to Cart", message: "All available items moved to your shopping cart!", type: "success"});
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

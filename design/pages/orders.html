@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History — LUMEN Technology</title>
+  <meta name="description" content="View and track all your previous computer hardware orders, invoices, and shipment tracking numbers.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="account-page-body">
+
+  <!-- Announcement Bar -->
+  <!-- <div class="announcement-bar home-announcement" role="region" aria-label="Store Announcement"><div class="container announcement-content"><div class="home-announcement-pill"><span class="home-badge-pulse"></span><span>NEXT-GEN HARDWARE IN STOCK</span></div><div class="home-announcement-text"><span>Free Express Shipping on Orders Over 0</span></div><button class="announcement-close" aria-label="Dismiss Announcement">&times;</button></div></div> -->
+
+  <!-- Header -->
+  <header class="site-header home-header">
+    <div class="container">
+      <div class="navbar home-navbar">
+        <button class="icon-btn icon-btn-ghost menu-toggle" aria-label="Open Navigation Menu" id="mobile-menu-open-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+
+        <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+          <div class="brand-icon home-brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="home-brand-text">
+            <span class="home-brand-name">LUMEN</span>
+            <span class="home-brand-tag">HARDWARE</span>
+          </div>
+        </a>
+
+        <nav class="nav-links home-nav-links" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Catalog</a>
+          <a href="specials.html" class="nav-link">Specials</a>
+          <a href="build-pc.html" class="nav-link home-nav-builder">
+            <span>Build Your PC</span>
+          </a>
+          <a href="blog.html" class="nav-link">Guides & Blog</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="about.html" class="nav-link">About & Trust</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="header-actions">
+            <a href="wishlist.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Wishlist" title="Saved Hardware">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span class="badge-count" data-wishlist-count style="display:none;">0</span>
+            </a>
+
+            <a href="cart.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Shopping Cart" title="Hardware Cart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span class="badge-count" data-cart-count style="display:none;">0</span>
+            </a>
+
+            <a href="account.html" class="icon-btn icon-btn-ghost active" aria-label="Customer Account" title="Account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- Breadcrumb -->
+    <div class="catalog-breadcrumb-wrapper">
+      <div class="container">
+        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li class="catalog-sep">/</li>
+            <li><a href="account.html">Account</a></li>
+            <li class="catalog-sep">/</li>
+            <li aria-current="page">My Orders</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Account Main Layout -->
+    <section class="account-main-section">
+      <div class="container">
+        
+        <div class="account-layout">
+          
+          <!-- Unified Sidebar -->
+          <aside class="account-sidebar" aria-label="Account Navigation">
+            <div class="account-user-card">
+              <div class="account-avatar">AR</div>
+              <div class="account-user-info">
+                <strong class="account-user-name">Alex Rahman</strong>
+                <span class="account-user-email">alex.rahman@example.com</span>
+              </div>
+            </div>
+
+            <nav class="account-nav-list">
+              <a href="account.html" class="account-nav-item">
+                <span class="account-nav-icon">📊</span>
+                <span>Dashboard Overview</span>
+              </a>
+              <a href="orders.html" class="account-nav-item active">
+                <span class="account-nav-icon">📦</span>
+                <span>My Orders (24)</span>
+              </a>
+              <a href="wishlist.html" class="account-nav-item">
+                <span class="account-nav-icon">💙</span>
+                <span>Saved Hardware (6)</span>
+              </a>
+              <a href="addresses.html" class="account-nav-item">
+                <span class="account-nav-icon">📍</span>
+                <span>Shipping Addresses (2)</span>
+              </a>
+              <a href="profile.html#profile" class="account-nav-item">
+                <span class="account-nav-icon">👤</span>
+                <span>Profile & Personal Info</span>
+              </a>
+              <a href="profile.html#reviews" class="account-nav-item">
+                <span class="account-nav-icon">⭐</span>
+                <span>My Reviews (5)</span>
+              </a>
+              <a href="profile.html#notifications" class="account-nav-item">
+                <span class="account-nav-icon">🔔</span>
+                <span>Notifications (3)</span>
+              </a>
+              <a href="profile.html#payments" class="account-nav-item">
+                <span class="account-nav-icon">💳</span>
+                <span>Payment Methods</span>
+              </a>
+              <a href="profile.html#security" class="account-nav-item">
+                <span class="account-nav-icon">🔒</span>
+                <span>Password & Security</span>
+              </a>
+              <a href="profile.html#support" class="account-nav-item">
+                <span class="account-nav-icon">💬</span>
+                <span>Help & Support</span>
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Main Orders Content -->
+          <div class="account-content-col">
+            
+            <div class="account-card-section">
+              
+              <div class="account-section-header" style="margin-bottom: var(--space-4);">
+                <div>
+                  <h1 class="account-section-title" style="font-size: 1.5rem;">Order History</h1>
+                  <span class="account-section-subtitle">24 total orders placed with LUMEN Hardware</span>
+                </div>
+              </div>
+
+              <!-- Orders Controls: Search + Status Tabs -->
+              <div class="orders-filter-toolbar">
+                <div class="orders-search-box">
+                  <input type="search" class="input input-sm" placeholder="Search by Order ID or Product Name..." aria-label="Search orders" id="orders-search-input">
+                </div>
+
+                <div class="orders-status-tabs" id="orders-status-tabs">
+                  <button class="orders-tab-btn active" data-status="all">All (24)</button>
+                  <button class="orders-tab-btn" data-status="processing">Processing (2)</button>
+                  <button class="orders-tab-btn" data-status="shipped">Shipped (1)</button>
+                  <button class="orders-tab-btn" data-status="delivered">Delivered (20)</button>
+                  <button class="orders-tab-btn" data-status="cancelled">Cancelled (1)</button>
+                </div>
+              </div>
+
+              <!-- Orders List (6 Rich Hardware Orders) -->
+              <div class="orders-cards-list" id="orders-cards-list">
+                
+                <!-- ORDER 1 -->
+                <div class="order-summary-card" data-status="processing">
+                  <div class="order-card-header">
+                    <div>
+                      <span class="order-id-label">Order #LUM-1024</span>
+                      <span class="order-date-label">Placed Aug 28, 2026</span>
+                    </div>
+                    <span class="badge badge-warning">Processing in Warehouse</span>
+                  </div>
+                  <div class="order-card-body">
+                    <div class="order-card-items-preview">
+                      <div class="order-item-snippet">
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=100&auto=format&fit=crop&q=80" alt="RTX 5080">
+                        <div>
+                          <strong>ASUS ROG Strix GeForce RTX 5080 16GB</strong>
+                          <span>Qty: 1 &bull; $999.00</span>
+                        </div>
+                      </div>
+                      <div class="order-item-snippet">
+                        <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=100&auto=format&fit=crop&q=80" alt="Samsung 990 SSD">
+                        <div>
+                          <strong>Samsung 990 EVO Plus 4TB Gen5 SSD</strong>
+                          <span>Qty: 1 &bull; $289.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="order-card-footer">
+                    <div>
+                      <span class="order-total-label">Total Amount:</span>
+                      <strong class="order-total-price">$1,347.47</strong>
+                    </div>
+                    <div class="order-card-actions">
+                      <a href="order-details.html?id=1024" class="btn btn-sm btn-primary">View Order Details</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ORDER 2 -->
+                <div class="order-summary-card" data-status="shipped">
+                  <div class="order-card-header">
+                    <div>
+                      <span class="order-id-label">Order #LUM-1023</span>
+                      <span class="order-date-label">Placed Aug 20, 2026</span>
+                    </div>
+                    <span class="badge badge-info">Shipped &bull; Out for Delivery</span>
+                  </div>
+                  <div class="order-card-body">
+                    <div class="order-card-items-preview">
+                      <div class="order-item-snippet">
+                        <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=100&auto=format&fit=crop&q=80" alt="Ryzen 9 9950X">
+                        <div>
+                          <strong>AMD Ryzen™ 9 9950X 16-Core Processor</strong>
+                          <span>Qty: 1 &bull; $599.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="order-card-footer">
+                    <div>
+                      <span class="order-total-label">Total Amount:</span>
+                      <strong class="order-total-price">$599.00</strong>
+                    </div>
+                    <div class="order-card-actions">
+                      <a href="order-details.html?id=1023" class="btn btn-sm btn-primary">Track Package (FedEx)</a>
+                      <a href="order-details.html?id=1023" class="btn btn-sm btn-outline">Details</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ORDER 3 -->
+                <div class="order-summary-card" data-status="delivered">
+                  <div class="order-card-header">
+                    <div>
+                      <span class="order-id-label">Order #LUM-1022</span>
+                      <span class="order-date-label">Placed Jul 15, 2026</span>
+                    </div>
+                    <span class="badge badge-success">Delivered on Jul 18</span>
+                  </div>
+                  <div class="order-card-body">
+                    <div class="order-card-items-preview">
+                      <div class="order-item-snippet">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=100&auto=format&fit=crop&q=80" alt="Apex Pro Keyboard">
+                        <div>
+                          <strong>Apex Pro CNC Aluminum Wireless Keyboard</strong>
+                          <span>Qty: 1 &bull; $183.20</span>
+                        </div>
+                      </div>
+                      <div class="order-item-snippet">
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=100&auto=format&fit=crop&q=80" alt="Walnut Stand">
+                        <div>
+                          <strong>Solid American Walnut Desk Stand</strong>
+                          <span>Qty: 1 &bull; $139.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="order-card-footer">
+                    <div>
+                      <span class="order-total-label">Total Amount:</span>
+                      <strong class="order-total-price">$322.20</strong>
+                    </div>
+                    <div class="order-card-actions">
+                      <a href="order-details.html?id=1022" class="btn btn-sm btn-outline">Invoice</a>
+                      <a href="product-details.html?id=prod-1" class="btn btn-sm btn-secondary">Write Review</a>
+                      <button class="btn btn-sm btn-primary" onclick="UI.showToast({title:'Added to Cart', message:'Apex Pro Keyboard added to cart.', type:'success'})">Buy Again</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ORDER 4 -->
+                <div class="order-summary-card" data-status="delivered">
+                  <div class="order-card-header">
+                    <div>
+                      <span class="order-id-label">Order #LUM-1020</span>
+                      <span class="order-date-label">Placed Jun 10, 2026</span>
+                    </div>
+                    <span class="badge badge-success">Delivered on Jun 13</span>
+                  </div>
+                  <div class="order-card-body">
+                    <div class="order-card-items-preview">
+                      <div class="order-item-snippet">
+                        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=100&auto=format&fit=crop&q=80" alt="Clarity Display">
+                        <div>
+                          <strong>Clarity 27" 4K UHD 90W USB-C Display</strong>
+                          <span>Qty: 1 &bull; $549.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="order-card-footer">
+                    <div>
+                      <span class="order-total-label">Total Amount:</span>
+                      <strong class="order-total-price">$549.00</strong>
+                    </div>
+                    <div class="order-card-actions">
+                      <a href="order-details.html?id=1020" class="btn btn-sm btn-outline">Details</a>
+                      <button class="btn btn-sm btn-primary" onclick="UI.showToast({title:'Added to Cart', message:'Clarity 4K Display added to cart.', type:'success'})">Buy Again</button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-top">
+        <div class="home-footer-brand-col">
+          <a href="../index.html" class="brand-logo home-brand-logo">
+            <div class="brand-icon home-brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="home-brand-text">
+              <span class="home-brand-name">LUMEN</span>
+              <span class="home-brand-tag">HARDWARE</span>
+            </div>
+          </a>
+          <p class="home-footer-about">
+            Authorized retailer of high-performance PC hardware, custom mechanical keyboards, high-refresh studio displays, and precision desktop ergonomics.
+          </p>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">PC Components</h4>
+          <ul class="home-footer-links">
+            <li><a href="products.html?category=processors">Processors (CPUs)</a></li>
+            <li><a href="products.html?category=graphics-cards">Graphics Cards (GPUs)</a></li>
+            <li><a href="products.html?category=storage">PCIe Gen5 SSDs</a></li>
+          </ul>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Customer Support</h4>
+          <ul class="home-footer-links">
+            <li><a href="account.html">Customer Account</a></li>
+            <li><a href="orders.html">Track Order Status</a></li>
+            <li><a href="addresses.html">Shipping Policy</a></li>
+          </ul>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Company & Legal</h4>
+          <ul class="home-footer-links">
+            <li><a href="about.html">About LUMEN Hardware</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="home-footer-bottom">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+        <div class="home-footer-payments">
+          <span class="home-payment-badge">VISA</span>
+          <span class="home-payment-badge">Mastercard</span>
+          <span class="home-payment-badge">AMEX</span>
+          <span class="home-payment-badge">Apple Pay</span>
+          <span class="home-payment-badge">PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/account.js"></script>
+
+</body>
+</html>

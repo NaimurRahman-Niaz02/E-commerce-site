@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Details — Secure Checkout — LUMEN Technology</title>
+  <meta name="description" content="Select your payment method and complete your hardware purchase securely.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="checkout-page-body">
+
+  <!-- Streamlined Checkout Header -->
+  <header class="checkout-header">
+    <div class="container flex-between" style="height: var(--header-height);">
+      <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+        <div class="brand-icon home-brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <div class="home-brand-text">
+          <span class="home-brand-name">LUMEN</span>
+          <span class="home-brand-tag">CHECKOUT</span>
+        </div>
+      </a>
+
+      <!-- Security Trust Guarantee -->
+      <div class="checkout-trust-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>256-Bit SSL Encrypted &bull; Bank-Grade Security</span>
+      </div>
+
+      <div class="checkout-help-contact">
+        <span>Need Assistance?</span>
+        <strong>(800) 555-0199</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-main-content">
+    <div class="container">
+
+      <!-- 4-STEP CHECKOUT PROGRESS BAR (STEP 03 ACTIVE) -->
+      <div class="checkout-progress-bar">
+        <div class="checkout-progress-step completed" id="prog-step-1">
+          <div class="checkout-step-circle">✓</div>
+          <span>Delivery</span>
+        </div>
+        <div class="checkout-progress-line completed"></div>
+
+        <div class="checkout-progress-step completed" id="prog-step-2">
+          <div class="checkout-step-circle">✓</div>
+          <span>Review Order</span>
+        </div>
+        <div class="checkout-progress-line completed"></div>
+
+        <div class="checkout-progress-step active" id="prog-step-3">
+          <div class="checkout-step-circle">03</div>
+          <span>Payment</span>
+        </div>
+        <div class="checkout-progress-line"></div>
+
+        <div class="checkout-progress-step" id="prog-step-4">
+          <div class="checkout-step-circle">04</div>
+          <span>Confirmation</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Payment Layout -->
+      <div class="checkout-layout-grid">
+
+        <!-- LEFT COLUMN: PAYMENT METHOD & DETAILS -->
+        <div class="checkout-steps-col">
+
+          <section class="checkout-card-section">
+            <div class="checkout-section-title-row">
+              <div class="checkout-step-indicator">3</div>
+              <div>
+                <h1 class="checkout-section-heading">Payment Method & Authorization</h1>
+                <span class="checkout-section-hint">Select how you would like to pay for your order</span>
+              </div>
+            </div>
+
+            <!-- Payment Type Selector Tabs -->
+            <div class="checkout-payment-tabs">
+              <label class="checkout-pay-tab active" data-pay-type="card">
+                <input type="radio" name="payment-method" value="card" checked>
+                <span>💳 Credit / Debit Card</span>
+              </label>
+              <label class="checkout-pay-tab" data-pay-type="cod">
+                <input type="radio" name="payment-method" value="cod">
+                <span>💵 Cash on Delivery</span>
+              </label>
+              <label class="checkout-pay-tab" data-pay-type="wallet">
+                <input type="radio" name="payment-method" value="wallet">
+                <span>📱 Digital Mobile Wallet</span>
+              </label>
+            </div>
+
+            <!-- 1. Card Payment Fields -->
+            <div class="checkout-pay-panel" id="panel-card-payment">
+              <div class="form-group">
+                <label class="form-label" for="chk-card-holder">Cardholder Name *</label>
+                <input type="text" id="chk-card-holder" class="input" placeholder="Alexander Rahman" value="Alexander Rahman">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="chk-card-num">Card Number *</label>
+                <div class="checkout-input-with-icon">
+                  <span class="checkout-input-icon">💳</span>
+                  <input type="text" id="chk-card-num" class="input" placeholder="4242 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242" value="4242 •••• •••• 4242" maxlength="19">
+                </div>
+              </div>
+
+              <div class="checkout-form-row">
+                <div class="form-group">
+                  <label class="form-label" for="chk-card-exp">Expiration Date (MM/YY) *</label>
+                  <input type="text" id="chk-card-exp" class="input" placeholder="12/28" value="12/28" maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="chk-card-cvv">Security Code (CVV) *</label>
+                  <input type="password" id="chk-card-cvv" class="input" placeholder="382" value="382" maxlength="4">
+                </div>
+              </div>
+
+              <div class="checkout-security-box">
+                🔒 <strong>Safe Demo Validation:</strong> We use safe tokenization simulation. No actual bank charges occur.
+              </div>
+            </div>
+
+            <!-- 2. Cash on Delivery Panel -->
+            <div class="checkout-pay-panel" id="panel-cod-payment" style="display: none;">
+              <div class="checkout-cod-notice">
+                <div class="checkout-cod-icon">💵</div>
+                <div>
+                  <strong style="font-size: 0.9375rem; color: var(--color-text-primary);">Pay Upon Arrival</strong>
+                  <p style="font-size: 0.8125rem; color: var(--color-text-secondary); margin-top: 2px;">
+                    You will pay in cash or via handheld card reader directly to the delivery courier.
+                  </p>
+                  <div style="margin-top: 6px; font-size: 0.75rem; color: var(--color-success); font-weight: 700;">
+                    ✓ Additional COD Fee: $0.00 (FREE)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Digital Mobile Wallet Panel -->
+            <div class="checkout-pay-panel" id="panel-wallet-payment" style="display: none;">
+              <div class="checkout-wallet-options">
+                <button type="button" class="btn btn-block btn-outline" style="padding: 12px; margin-bottom: 8px;">
+                   Authorize with Apple Pay
+                </button>
+                <button type="button" class="btn btn-block btn-outline" style="padding: 12px; margin-bottom: 8px;">
+                  <span style="color:#0086ff; font-weight:800;">G</span> Pay with Google Pay
+                </button>
+                <button type="button" class="btn btn-block btn-outline" style="padding: 12px;">
+                  <span style="color:#d12053; font-weight:800;">bKash</span> / Nagad Instant Mobile Pay
+                </button>
+              </div>
+            </div>
+
+            <!-- Step Actions -->
+            <div class="checkout-step-footer flex-between" style="margin-top: var(--space-6);">
+              <a href="checkout-review.html" class="btn btn-outline">&larr; Back to Order Review</a>
+              <button type="button" class="btn btn-lg btn-primary" id="btn-submit-payment">
+                <span id="payment-btn-label">Pay $1,588.90 & Complete Order &rarr;</span>
+              </button>
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: FINAL ORDER PRICING SUMMARY -->
+        <aside class="checkout-summary-col" aria-label="Order Summary">
+          <div class="checkout-summary-card">
+            
+            <h3 class="checkout-summary-title">Final Total</h3>
+            <span class="checkout-summary-sub" id="checkout-flow-label">Cart Flow (3 Items)</span>
+
+            <!-- Compact Product Line Items List -->
+            <div class="checkout-cart-items-preview" id="checkout-cart-items-preview">
+              <!-- Populated dynamically -->
+            </div>
+
+            <hr class="divider" style="margin-block: var(--space-4);">
+
+            <!-- Pricing Breakdown -->
+            <div class="checkout-pricing-table">
+              <div class="checkout-price-row">
+                <span>Items Subtotal:</span>
+                <strong id="chk-subtotal-val">$1,471.20</strong>
+              </div>
+              <div class="checkout-price-row" id="chk-discount-row" style="display: none; color: var(--color-success);">
+                <span>Promotion Discount:</span>
+                <strong id="chk-discount-val">-$0.00</strong>
+              </div>
+              <div class="checkout-price-row">
+                <span>Delivery / Shipping:</span>
+                <strong id="chk-shipping-val">FREE</strong>
+              </div>
+              <div class="checkout-price-row">
+                <span>Estimated Tax (8%):</span>
+                <strong id="chk-tax-val">$117.70</strong>
+              </div>
+              
+              <hr class="divider" style="margin-block: var(--space-3);">
+
+              <div class="checkout-price-total-row">
+                <span>Grand Total:</span>
+                <strong class="checkout-grand-total" id="chk-grand-total-val">$1,588.90</strong>
+              </div>
+            </div>
+
+            <div class="checkout-summary-guarantees" style="margin-top: var(--space-5);">
+              <div class="chk-guarantee-item">✓ 100% Genuine Hardware with Factory Seal</div>
+              <div class="chk-guarantee-item">✓ Full 3-Year Official Manufacturer Warranty</div>
+              <div class="chk-guarantee-item">✓ 30-Day Money-Back No-Hassle Returns</div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PAYMENT PROCESSING SIMULATION MODAL -->
+  <div class="checkout-modal-backdrop" id="payment-processing-modal" style="display: none;">
+    <div class="checkout-processing-box">
+      <div class="checkout-spinner"></div>
+      <h3 class="checkout-processing-title">Authorizing Payment...</h3>
+      <p class="checkout-processing-desc">Connecting with secure payment gateway. Please do not refresh or close this browser window.</p>
+      <div class="checkout-progress-strip">
+        <div class="checkout-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simplified Checkout Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-bottom flex-between" style="padding-block: var(--space-4);">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+        <div class="flex gap-4" style="font-size: 0.775rem;">
+          <a href="about.html" style="color: var(--color-text-muted);">Privacy Policy</a>
+          <a href="about.html" style="color: var(--color-text-muted);">Terms of Sale</a>
+          <a href="about.html" style="color: var(--color-text-muted);">Warranty Guarantees</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/checkout-payment.js"></script>
+
+</body>
+</html>

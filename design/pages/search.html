@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results — LUMEN Studio</title>
+  <meta name="description" content="Search results for premium workspace hardware and studio accessories.">
+  
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Site Header & Industry Standard Streamlined Navbar -->
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <button class="icon-btn icon-btn-ghost menu-toggle" aria-label="Open mobile menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+
+        <a href="../index.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <span>LUMEN</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Catalog</a>
+          <a href="products.html?special=true" class="nav-link">Hot Offers</a>
+          <a href="#" class="nav-link">Blogs</a>
+          <a href="#" class="nav-link">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="header-search">
+            <div class="search-input-group">
+              <span class="search-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
+              <input type="search" class="input" id="search-page-input" placeholder="Search gear..." aria-label="Search store">
+            </div>
+            <div class="search-suggestions-panel" role="listbox"></div>
+          </div>
+
+          <div class="header-actions">
+            <a href="wishlist.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+              <span class="badge-count" data-wishlist-count style="display:none;">0</span>
+            </a>
+
+            <a href="cart.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Cart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+              <span class="badge-count" data-cart-count style="display:none;">0</span>
+            </a>
+
+            <a href="account.html" class="icon-btn icon-btn-ghost" aria-label="Customer Account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <div class="breadcrumb-item"><a href="../index.html">Home</a></div>
+        <span class="breadcrumb-separator">/</span>
+        <div class="breadcrumb-item"><span class="breadcrumb-current">Search Results</span></div>
+      </nav>
+
+      <div class="section-header">
+        <div>
+          <h1 class="h2" id="search-title">Search Results</h1>
+          <p id="search-subtitle" class="section-subtitle">Showing all matching items across our catalog.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4" id="search-results-grid">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 LUMEN Studio Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get("q") || "";
+      const searchInput = document.getElementById("search-page-input");
+      if (searchInput) searchInput.value = query;
+
+      const titleEl = document.getElementById("search-title");
+      const subtitleEl = document.getElementById("search-subtitle");
+      const grid = document.getElementById("search-results-grid");
+
+      if (!query.trim()) {
+        titleEl.textContent = "Search Our Catalog";
+        subtitleEl.textContent = "Enter keywords above to find mechanical keyboards, audio, and studio gear.";
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 class="empty-title">Ready to discover gear?</h3>
+            <p class="empty-desc">Try popular searches: <strong>keyboard</strong>, <strong>headphones</strong>, <strong>mouse</strong>, or <strong>display</strong>.</p>
+            <a href="products.html" class="btn btn-primary">Browse All Products</a>
+          </div>
+        `;
+        return;
+      }
+
+      titleEl.innerHTML = `Results for "<span style="color:var(--color-accent);">${query}</span>"`;
+
+      const matches = MOCK_PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(query.toLowerCase()) ||
+        p.brand.toLowerCase().includes(query.toLowerCase()) ||
+        p.category.toLowerCase().includes(query.toLowerCase()) ||
+        p.description.toLowerCase().includes(query.toLowerCase())
+      );
+
+      subtitleEl.textContent = `Found ${matches.length} matching product${matches.length === 1 ? "" : "s"}.`;
+
+      if (matches.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <h3 class="empty-title">No matching products found</h3>
+            <p class="empty-desc">We couldn't find any products matching your search term. Check for spelling errors or try broader terms.</p>
+            <a href="products.html" class="btn btn-outline">Explore Full Catalog</a>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = matches.map(p => UI.renderProductCard(p, "../")).join("");
+      }
+    });
+  </script>
+</body>
+</html>

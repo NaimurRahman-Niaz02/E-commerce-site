@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Offers & Savings Hub — LUMEN Technology</title>
+  <meta name="description"
+    content="Find the best computer hardware discounts, flash deals, builder rebates, and limited-time savings on RTX 50-series GPUs, Ryzen processors, OLED monitors, and mechanical keyboards.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="offers-page-body">
+
+  <!-- Announcement Bar (Commented) -->
+  <!-- <div class="announcement-bar home-announcement" role="region" aria-label="Store Announcement"><div class="container announcement-content"><div class="home-announcement-pill"><span class="home-badge-pulse"></span><span>NEXT-GEN HARDWARE IN STOCK</span></div><div class="home-announcement-text"><span>Free Express Shipping on Orders Over $50</span></div><button class="announcement-close" aria-label="Dismiss Announcement">&times;</button></div></div> -->
+
+  <!-- Header -->
+  <header class="site-header home-header">
+    <div class="container">
+      <div class="navbar home-navbar">
+
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn icon-btn-ghost menu-toggle" aria-label="Open Navigation Menu" id="mobile-menu-open-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+          <div class="brand-icon home-brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <div class="home-brand-text">
+            <span class="home-brand-name">LUMEN</span>
+            <span class="home-brand-tag">HARDWARE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="nav-links home-nav-links" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Catalog</a>
+          <a href="specials.html" class="nav-link">Specials</a>
+          <a href="build-pc.html" class="nav-link home-nav-builder">
+            <span>Build Your PC</span>
+          </a>
+          <a href="blog.html" class="nav-link">Guides & Blog</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="about.html" class="nav-link">About & Trust</a>
+        </nav>
+
+        <!-- Header Right Utilities -->
+        <div class="flex items-center gap-3">
+          <div class="header-search home-header-search">
+            <div class="search-input-group">
+              <span class="search-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <input type="search" class="input home-search-input" placeholder="Search RTX 5080, Ryzen 9, NVMe..."
+                aria-label="Search hardware store" id="global-search-input">
+            </div>
+            <div class="search-suggestions-panel" id="search-suggestions-dropdown" role="listbox"></div>
+          </div>
+
+          <div class="header-actions">
+            <a href="wishlist.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Wishlist" title="Saved Hardware">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+              <span class="badge-count" data-wishlist-count style="display:none;">0</span>
+            </a>
+            <a href="cart.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Cart" title="Cart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" />
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+              </svg>
+              <span class="badge-count" data-cart-count style="display:none;">0</span>
+            </a>
+            <a href="account.html" class="icon-btn icon-btn-ghost" aria-label="Account" title="Account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop">
+    <div class="mobile-drawer">
+      <div class="drawer-header">
+        <a href="../index.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <span>LUMEN HARDWARE</span>
+        </a>
+        <button class="icon-btn icon-btn-ghost drawer-close" aria-label="Close Menu">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="../index.html">Home</a>
+        <a href="products.html">Catalog</a>
+        <a href="specials.html">🌟 Specials</a>
+        <a href="build-pc.html">🛠️ Build Your PC</a>
+        <a href="blog.html">📚 Guides & Blog</a>
+        <a href="events.html">🎪 Events</a>
+        <a href="about.html">🛡️ About & Trust</a>
+        <hr class="divider">
+        <a href="wishlist.html">My Wishlist</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="account.html">Customer Account</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="offers-main-content">
+
+    <!-- Breadcrumb -->
+    <div class="catalog-breadcrumb-wrapper">
+      <div class="container">
+        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li class="catalog-sep">/</li>
+            <li aria-current="page">Best Offers & Deals</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. OFFERS INTRODUCTION (COMPACT & FOCUSED) -->
+    <section class="offers-intro-section">
+      <div class="container">
+        <div class="offers-intro-box">
+          <div class="offers-intro-text-col">
+            <div class="offers-intro-badge">
+              <span class="home-badge-fire">🔥</span>
+              <span>SAVINGS HUB &bull; 42 ACTIVE OFFERS</span>
+            </div>
+            <h1 class="offers-intro-title">Great Hardware. Better Prices.</h1>
+            <p class="offers-intro-desc">
+              Explore limited factory allocations, instant manufacturer rebates, and bundle discounts currently active across our warehouse.
+            </p>
+          </div>
+          <div class="offers-intro-action-col">
+            <a href="#todays-deals" class="btn btn-lg btn-primary">Browse All Deals &darr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DEAL FINDER — SIGNATURE SECTION -->
+    <section class="offers-finder-section" aria-label="Deal Finder">
+      <div class="container">
+        <div class="home-section-box">
+          <div class="home-section-header">
+            <div>
+              <h2 class="home-section-title">What Kind of Deal Are You Looking For?</h2>
+              <span class="home-section-eyebrow">SELECT A SAVINGS CATEGORY</span>
+            </div>
+          </div>
+
+          <div class="offers-finder-grid" id="offers-finder-tags">
+            <button class="offers-finder-card active" data-deal-filter="all">
+              <span class="offers-finder-icon">⚡</span>
+              <strong>All 42 Deals</strong>
+              <small>Complete Savings</small>
+            </button>
+            <button class="offers-finder-card" data-deal-filter="biggest">
+              <span class="offers-finder-icon">💥</span>
+              <strong>Biggest Discounts</strong>
+              <small>Save Up to $200</small>
+            </button>
+            <button class="offers-finder-card" data-deal-filter="value">
+              <span class="offers-finder-icon">💎</span>
+              <strong>Best Value</strong>
+              <small>Top FPS / Dollar</small>
+            </button>
+            <button class="offers-finder-card" data-deal-filter="under100">
+              <span class="offers-finder-icon">💵</span>
+              <strong>Under $100</strong>
+              <small>Budget Essentials</small>
+            </button>
+            <button class="offers-finder-card" data-deal-filter="gaming">
+              <span class="offers-finder-icon">🎮</span>
+              <strong>Gaming Deals</strong>
+              <small>GPUs & Displays</small>
+            </button>
+            <button class="offers-finder-card" data-deal-filter="peripherals">
+              <span class="offers-finder-icon">⌨️</span>
+              <strong>Peripheral Deals</strong>
+              <small>Keyboards & Audio</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED DEAL — MAIN FOCAL POINT -->
+    <section class="offers-featured-section" aria-label="Featured Hardware Deal">
+      <div class="container">
+        <div class="offers-featured-card">
+          <div class="offers-featured-grid">
+
+            <div class="offers-featured-info">
+              <div class="offers-featured-badge-row">
+                <span class="badge badge-error">LIMITED TIME DROP</span>
+                <span class="badge badge-warning">SAVE $100</span>
+              </div>
+              <h2 class="offers-featured-heading">NVIDIA GeForce RTX 5070 12GB GDDR7</h2>
+              <p class="offers-featured-desc">
+                Next-generation Blackwell gaming performance, ultra-fast 28 Gbps GDDR7 memory, 4th Gen Tensor Cores with neural DLSS 4.0, and whisper-quiet triple-fan cooling.
+              </p>
+
+              <div class="offers-featured-price-box">
+                <div class="offers-featured-price-line">
+                  <span class="offers-featured-now">$549.00</span>
+                  <span class="offers-featured-was">$649.00</span>
+                  <span class="offers-save-chip">Instant $100 Rebate</span>
+                </div>
+              </div>
+
+              <!-- Stock & Urgency Progress -->
+              <div class="offers-stock-container">
+                <div class="offers-stock-bar">
+                  <div class="offers-stock-fill" style="width: 82%;"></div>
+                </div>
+                <div class="offers-stock-meta">
+                  <span>Allocation Claimed: <strong>82%</strong></span>
+                  <span class="offers-stock-urgent">Only 6 units left at this price!</span>
+                </div>
+              </div>
+
+              <!-- Live Countdown -->
+              <div class="offers-countdown-wrapper">
+                <span class="offers-countdown-label">OFFER EXPIRES IN:</span>
+                <div class="offers-countdown-digits" id="offers-featured-timer">
+                  <div class="offers-timer-unit"><span>06</span><small>HRS</small></div>
+                  <span class="offers-timer-colon">:</span>
+                  <div class="offers-timer-unit"><span>42</span><small>MIN</small></div>
+                  <span class="offers-timer-colon">:</span>
+                  <div class="offers-timer-unit"><span>18</span><small>SEC</small></div>
+                </div>
+              </div>
+
+              <div class="offers-featured-actions">
+                <button class="btn btn-lg btn-primary" data-action="add-to-cart" data-product-id="prod-1">
+                  <span>Add to Cart &bull; $549</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" />
+                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                  </svg>
+                </button>
+                <a href="product-details.html?id=prod-1" class="btn btn-lg btn-secondary">View Full Specs &rarr;</a>
+              </div>
+            </div>
+
+            <div class="offers-featured-visual">
+              <div class="offers-featured-img-frame">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=900&auto=format&fit=crop&q=80"
+                  alt="NVIDIA GeForce RTX 5070 Graphics Card">
+                <div class="offers-floating-tag">
+                  <strong>⚡ 1440p 240FPS Max</strong>
+                  <span>Ray Tracing Ready</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TODAY'S DEALS (8 FOCUSED PRODUCTS) -->
+    <section class="home-section" id="todays-deals" aria-label="Today's Hardware Deals">
+      <div class="container">
+        <div class="home-section-box">
+          <div class="home-section-header">
+            <div>
+              <h2 class="home-section-title">Today's Deals</h2>
+              <span class="home-section-eyebrow">VERIFIED FACTORY DISCOUNTS</span>
+            </div>
+            <a href="products.html" class="home-view-all-link">Browse Full Catalog &rarr;</a>
+          </div>
+
+          <div class="home-product-grid" id="offers-deals-grid">
+
+            <!-- Deal 1 -->
+            <div class="product-card home-product-card" data-deal-type="biggest gaming">
+              <div class="product-badge-group">
+                <span class="badge badge-error">SAVE $200</span>
+                <span class="badge badge-warning">HOT DEAL</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-1" aria-label="Wishlist RTX 5080">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-1" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&auto=format&fit=crop&q=80"
+                  alt="ASUS ROG RTX 5080" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">ASUS ROG &bull; NVIDIA</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-1">ASUS ROG Strix GeForce RTX 5080 16GB GDDR7</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 85%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 85%</span><span class="home-stock-avail">Only 4 left!</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$999.00</span>
+                    <span class="price-original">$1,199.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-1">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 2 -->
+            <div class="product-card home-product-card" data-deal-type="biggest value">
+              <div class="product-badge-group">
+                <span class="badge badge-error">SAVE $50</span>
+                <span class="badge badge-success">FREE 1TB NVMe</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-2" aria-label="Wishlist Ryzen 9">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-2" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=800&auto=format&fit=crop&q=80"
+                  alt="AMD Ryzen 9 9950X" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">AMD Zen 5</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-2">AMD Ryzen™ 9 9950X 16-Core 32-Thread AM5 CPU</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 70%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 70%</span><span class="home-stock-avail">9 in stock</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$599.00</span>
+                    <span class="price-original">$649.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-2">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 3 -->
+            <div class="product-card home-product-card" data-deal-type="biggest value">
+              <div class="product-badge-group">
+                <span class="badge badge-error">SAVE $60</span>
+                <span class="badge badge-accent">GEN 5 NVMe</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-3" aria-label="Wishlist SSD">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-3" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80"
+                  alt="Samsung 990 EVO SSD" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">Samsung V-NAND</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-3">Samsung 990 EVO Plus 4TB PCIe Gen5 x4 M.2 SSD</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 60%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 60%</span><span class="home-stock-avail">14 left</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$289.00</span>
+                    <span class="price-original">$349.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-3">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 4 -->
+            <div class="product-card home-product-card" data-deal-type="biggest gaming">
+              <div class="product-badge-group">
+                <span class="badge badge-error">SAVE $150</span>
+                <span class="badge badge-warning">240Hz OLED</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-4" aria-label="Wishlist Monitor">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-4" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&auto=format&fit=crop&q=80"
+                  alt="Clarity 4K QD-OLED" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">ViewMaster Tech</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-4">Clarity Pro 32" 4K UHD 240Hz 0.03ms QD-OLED Studio Monitor</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 75%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 75%</span><span class="home-stock-avail">5 units left</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$849.00</span>
+                    <span class="price-original">$999.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-4">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 5 -->
+            <div class="product-card home-product-card" data-deal-type="peripherals">
+              <div class="product-badge-group">
+                <span class="badge badge-error">-20% OFF</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-1" aria-label="Wishlist Keyboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-1" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80"
+                  alt="Apex Pro Keyboard" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">Keychronix</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-1">Apex Pro Solid CNC Aluminum Gasket Wireless Keyboard</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 80%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 80%</span><span class="home-stock-avail">8 left</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$183.20</span>
+                    <span class="price-original">$229.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-1">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 6 -->
+            <div class="product-card home-product-card" data-deal-type="peripherals">
+              <div class="product-badge-group">
+                <span class="badge badge-error">-25% OFF</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-2" aria-label="Wishlist Headset">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-2" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80"
+                  alt="Nova ANC Headset" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">Acoustix Audio</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-2">Nova ANC Spatial Audio 2.4GHz Lossless Gaming Headset</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 65%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 65%</span><span class="home-stock-avail">12 left</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$279.00</span>
+                    <span class="price-original">$329.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-2">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 7 (Under $100) -->
+            <div class="product-card home-product-card" data-deal-type="under100 peripherals">
+              <div class="product-badge-group">
+                <span class="badge badge-success">UNDER $100</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-3" aria-label="Wishlist Mouse">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-3" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&auto=format&fit=crop&q=80"
+                  alt="ErgoFlow Mouse" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">LogiTech</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-3">ErgoFlow 8,000 DPI MagSpeed Darkfield Ergonomic Mouse</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 85%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 85%</span><span class="home-stock-avail">Only 5 left!</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$99.00</span>
+                    <span class="price-original">$119.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-3">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deal 8 (Under $100) -->
+            <div class="product-card home-product-card" data-deal-type="under100 peripherals">
+              <div class="product-badge-group">
+                <span class="badge badge-success">UNDER $100</span>
+              </div>
+              <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-7" aria-label="Wishlist Cable">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </button>
+              <a href="product-details.html?id=prod-7" class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=800&auto=format&fit=crop&q=80"
+                  alt="Aviator Cable" class="product-image" loading="lazy">
+              </a>
+              <div class="product-info">
+                <div class="product-brand">LUMEN Craft</div>
+                <h3 class="product-title"><a href="product-details.html?id=prod-7">Custom GX16 Aviator Braided Fast-Charge USB-C Cable</a></h3>
+                <div class="home-stock-bar-wrapper">
+                  <div class="home-stock-bar"><div class="home-stock-fill" style="width: 50%;"></div></div>
+                  <div class="home-stock-text"><span>Claimed: 50%</span><span class="home-stock-avail">20 in stock</span></div>
+                </div>
+                <div class="product-price-row">
+                  <div>
+                    <span class="price-current">$34.00</span>
+                    <span class="price-original">$42.00</span>
+                  </div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-7">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BEST VALUE (HIGH FPS / DOLLAR SCORE) -->
+    <section class="home-section" aria-label="Best Value Hardware">
+      <div class="container">
+        <div class="home-section-box">
+          <div class="home-section-header">
+            <div>
+              <h2 class="home-section-title">Best Value Hardware</h2>
+              <span class="home-section-eyebrow">HIGHEST PERFORMANCE-PER-DOLLAR RATIO</span>
+            </div>
+          </div>
+
+          <div class="offers-value-grid">
+            
+            <div class="offers-value-card">
+              <div class="offers-value-badge">🏆 TOP GAMING CPU VALUE</div>
+              <div class="offers-value-img-wrap">
+                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=400&auto=format&fit=crop&q=80" alt="Ryzen 7 7800X3D">
+              </div>
+              <div class="offers-value-body">
+                <div class="offers-value-score">Performance / Price Score: <strong>9.9 / 10</strong></div>
+                <h3 class="offers-value-name"><a href="product-details.html?id=prod-2">AMD Ryzen™ 7 7800X3D Gaming Processor</a></h3>
+                <p class="offers-value-why">3D V-Cache delivers world-class gaming 1% lows at half the power draw of flagship CPUs.</p>
+                <div class="offers-value-footer">
+                  <div class="offers-value-price">$349.00 <small>Sweet Spot</small></div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-2">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="offers-value-card">
+              <div class="offers-value-badge">🏆 TOP NVMe STORAGE VALUE</div>
+              <div class="offers-value-img-wrap">
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&auto=format&fit=crop&q=80" alt="Samsung 990 2TB">
+              </div>
+              <div class="offers-value-body">
+                <div class="offers-value-score">Performance / Price Score: <strong>9.7 / 10</strong></div>
+                <h3 class="offers-value-name"><a href="product-details.html?id=prod-3">Samsung 990 EVO Plus 2TB PCIe Gen5 SSD</a></h3>
+                <p class="offers-value-why">14,500 MB/s sequential read throughput at just $0.07 per gigabyte.</p>
+                <div class="offers-value-footer">
+                  <div class="offers-value-price">$149.00 <small>Best Gen5</small></div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-3">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="offers-value-card">
+              <div class="offers-value-badge">🏆 TOP 1440p MONITOR VALUE</div>
+              <div class="offers-value-img-wrap">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&auto=format&fit=crop&q=80" alt="Clarity 27 180Hz">
+              </div>
+              <div class="offers-value-body">
+                <div class="offers-value-score">Performance / Price Score: <strong>9.8 / 10</strong></div>
+                <h3 class="offers-value-name"><a href="product-details.html?id=prod-4">Clarity 27" 1440p Fast IPS 180Hz Display</a></h3>
+                <p class="offers-value-why">Factory calibrated 99% sRGB color accuracy with 0.5ms ultra-low blur for gaming.</p>
+                <div class="offers-value-footer">
+                  <div class="offers-value-price">$199.00 <small>Huge Savings</small></div>
+                  <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-4">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OFFER CATEGORIES (COMPACT TILES) -->
+    <section class="home-section" aria-label="Offer Categories">
+      <div class="container">
+        <div class="home-section-box">
+          <div class="home-section-header">
+            <div>
+              <h2 class="home-section-title">Shop Deals by Component Category</h2>
+              <span class="home-section-eyebrow">DIRECT CATEGORY SAVINGS</span>
+            </div>
+          </div>
+
+          <div class="offers-cat-tiles-grid">
+            <a href="products.html?category=graphics-cards" class="offers-cat-tile">
+              <span class="offers-cat-emoji">🎮</span>
+              <div>
+                <strong>Graphics Card Deals</strong>
+                <small>Up to $200 off RTX & Radeon</small>
+              </div>
+            </a>
+            <a href="products.html?category=processors" class="offers-cat-tile">
+              <span class="offers-cat-emoji">⚡</span>
+              <div>
+                <strong>Processor Deals</strong>
+                <small>Instant CPU rebates & bundles</small>
+              </div>
+            </a>
+            <a href="products.html?category=storage" class="offers-cat-tile">
+              <span class="offers-cat-emoji">💾</span>
+              <div>
+                <strong>NVMe Storage Deals</strong>
+                <small>Gen5 SSDs from $79</small>
+              </div>
+            </a>
+            <a href="products.html?category=displays" class="offers-cat-tile">
+              <span class="offers-cat-emoji">📺</span>
+              <div>
+                <strong>Gaming Monitor Deals</strong>
+                <small>OLED & 4K IPS specials</small>
+              </div>
+            </a>
+            <a href="products.html?category=keyboards" class="offers-cat-tile">
+              <span class="offers-cat-emoji">⌨️</span>
+              <div>
+                <strong>Gaming Gear Deals</strong>
+                <small>Keyboards, mice & headsets</small>
+              </div>
+            </a>
+            <a href="products.html?category=accessories" class="offers-cat-tile">
+              <span class="offers-cat-emoji">🔌</span>
+              <div>
+                <strong>Cables & Mats Deals</strong>
+                <small>Desk mats & aviator cords</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LAST CHANCE (DEALS ENDING SOON) -->
+    <section class="home-section" aria-label="Last Chance Deals">
+      <div class="container">
+        <div class="home-section-box">
+          <div class="home-section-header">
+            <div>
+              <h2 class="home-section-title">Last Chance — Ending Soon</h2>
+              <span class="home-section-eyebrow">FINAL UNITS AT CURRENT PROMOTIONAL PRICING</span>
+            </div>
+          </div>
+
+          <div class="offers-last-chance-grid">
+            
+            <div class="offers-last-chance-item">
+              <span class="offers-urgency-badge">⚡ Ends in 2 hrs</span>
+              <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?w=200&auto=format&fit=crop&q=80" alt="Corsair RAM">
+              <div class="offers-last-chance-info">
+                <strong>Corsair Dominator Titanium 64GB DDR5 7200MHz</strong>
+                <div class="offers-last-chance-price"><span class="price-current">$249.00</span> <span class="price-original">$289.00</span></div>
+                <button class="btn btn-xs btn-primary" data-action="add-to-cart" data-product-id="prod-9">Claim Deal</button>
+              </div>
+            </div>
+
+            <div class="offers-last-chance-item">
+              <span class="offers-urgency-badge">⚡ Only 2 units left</span>
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&auto=format&fit=crop&q=80" alt="ASUS PSU">
+              <div class="offers-last-chance-info">
+                <strong>ASUS ROG Thor 1000W Platinum II Modular PSU</strong>
+                <div class="offers-last-chance-price"><span class="price-current">$329.00</span> <span class="price-original">$369.00</span></div>
+                <button class="btn btn-xs btn-primary" data-action="add-to-cart" data-product-id="prod-10">Claim Deal</button>
+              </div>
+            </div>
+
+            <div class="offers-last-chance-item">
+              <span class="offers-urgency-badge">⚡ Ends in 4 hrs</span>
+              <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=200&auto=format&fit=crop&q=80" alt="NZXT AIO">
+              <div class="offers-last-chance-info">
+                <strong>NZXT Kraken Elite 360 RGB LCD AIO Liquid Cooler</strong>
+                <div class="offers-last-chance-price"><span class="price-current">$279.00</span> <span class="price-original">$309.00</span></div>
+                <button class="btn btn-xs btn-primary" data-action="add-to-cart" data-product-id="prod-11">Claim Deal</button>
+              </div>
+            </div>
+
+            <div class="offers-last-chance-item">
+              <span class="offers-urgency-badge">⚡ Almost Sold Out</span>
+              <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=200&auto=format&fit=crop&q=80" alt="Desk Shelf">
+              <div class="offers-last-chance-info">
+                <strong>Solid American Walnut Dual-Monitor Ergonomic Shelf</strong>
+                <div class="offers-last-chance-price"><span class="price-current">$139.00</span> <span class="price-original">$169.00</span></div>
+                <button class="btn btn-xs btn-primary" data-action="add-to-cart" data-product-id="prod-5">Claim Deal</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-top">
+        <div class="home-footer-brand-col">
+          <a href="../index.html" class="brand-logo home-brand-logo">
+            <div class="brand-icon home-brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <div class="home-brand-text">
+              <span class="home-brand-name">LUMEN</span>
+              <span class="home-brand-tag">HARDWARE</span>
+            </div>
+          </a>
+          <p class="home-footer-about">
+            Authorized retailer of high-performance PC hardware, custom mechanical keyboards, high-refresh studio displays, and precision desktop ergonomics.
+          </p>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Deals & Categories</h4>
+          <ul class="home-footer-links">
+            <li><a href="specials.html">Flash Deals Hub</a></li>
+            <li><a href="specials.html#specials-new">New Arrivals</a></li>
+            <li><a href="build-pc.html">Build Your PC</a></li>
+            <li><a href="products.html">Complete Catalog</a></li>
+          </ul>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Customer Support</h4>
+          <ul class="home-footer-links">
+            <li><a href="account.html">Customer Account</a></li>
+            <li><a href="orders.html">Track Order Status</a></li>
+            <li><a href="addresses.html">Shipping & Delivery Policy</a></li>
+            <li><a href="about.html">Warranty Registration</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="home-footer-bottom">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/best-offers.js"></script>
+
+</body>
+</html>

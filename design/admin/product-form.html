@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Product — LUMEN Admin</title>
+  <meta name="description" content="Configure product details, variants, pricing, inventory, and SEO.">
+  
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .form-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .media-dropzone {
+      border: 2px dashed var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      background-color: var(--color-surface-subtle);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .media-dropzone:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-light);
+    }
+
+    .seo-preview-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-top: var(--space-3);
+    }
+
+    .seo-preview-title {
+      font-size: 1rem;
+      color: #1e40af;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .seo-preview-url {
+      font-size: 0.8rem;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    .seo-preview-desc {
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <div class="mobile-drawer-backdrop" id="admin-backdrop"></div>
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>LUMEN</span>
+      <span class="admin-brand-tag">Admin</span>
+    </div>
+
+    <nav class="admin-nav">
+      <a href="index.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="products.html" class="admin-nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        <span>Products</span>
+      </a>
+      <a href="categories.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        <span>Categories</span>
+      </a>
+      <a href="inventory.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Inventory</span>
+      </a>
+      <a href="orders.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Orders</span>
+      </a>
+      <a href="settings.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Container -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="flex items-center gap-3">
+        <button class="icon-btn icon-btn-ghost menu-toggle" id="admin-sidebar-toggle" aria-label="Toggle navigation">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <span class="body-sm" style="font-weight: 600;">Product Form Builder</span>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <a href="products.html" class="btn btn-sm btn-outline">Cancel</a>
+        <button type="submit" form="product-management-form" class="btn btn-sm btn-primary">Save Product</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      
+      <div class="flex-between" style="margin-bottom: var(--space-6);">
+        <div>
+          <h1 class="h2" id="form-heading">Create New Product</h1>
+          <p class="body-sm">Configure multi-attribute hardware, variants, and warehouse stock.</p>
+        </div>
+      </div>
+
+      <form id="product-management-form" onsubmit="handleSaveProduct(event)">
+        <div class="form-layout-grid">
+          
+          <!-- Left Main Fields -->
+          <div>
+            
+            <!-- Basic Information -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Basic Information</h3>
+              </div>
+              <div style="padding: var(--space-6);">
+                <div class="form-group">
+                  <label class="form-label" for="f-prod-name">Product Name <span class="required">*</span></label>
+                  <input type="text" id="f-prod-name" class="input" placeholder="e.g. Apex Pro Mechanical Wireless Keyboard" required>
+                </div>
+
+                <div class="grid grid-cols-2" style="gap: var(--space-4); margin-bottom: var(--space-4);">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-brand">Brand</label>
+                    <input type="text" id="f-prod-brand" class="input" placeholder="e.g. Keychronix">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-category">Category <span class="required">*</span></label>
+                    <select id="f-prod-category" class="select" required>
+                      <option value="keyboards">Keyboards</option>
+                      <option value="audio">Audio & Headsets</option>
+                      <option value="mice">Mice & Control</option>
+                      <option value="displays">Displays & Hubs</option>
+                      <option value="accessories">Desk Accessories</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="f-prod-desc">Description</label>
+                  <textarea id="f-prod-desc" class="textarea" placeholder="Detailed product craftsmanship, switches, connectivity..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Media -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Media & Images</h3>
+              </div>
+              <div style="padding: var(--space-6);">
+                <div class="media-dropzone" onclick="UI.showToast({ title: 'Image Upload', message: 'Asset dropzone active. Added mock image.', type: 'info' })">
+                  <div style="color: var(--color-accent); margin-bottom: 8px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  </div>
+                  <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 2px;">Click to upload high-res images</div>
+                  <div class="caption">Supports PNG, JPG, WEBP up to 10MB</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing & Inventory -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Pricing & Inventory</h3>
+              </div>
+              <div style="padding: var(--space-6);">
+                <div class="grid grid-cols-3" style="gap: var(--space-4); margin-bottom: var(--space-4);">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-price">Retail Price ($) <span class="required">*</span></label>
+                    <input type="number" step="0.01" id="f-prod-price" class="input" placeholder="189.00" required>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-compare">Compare-at Price ($)</label>
+                    <input type="number" step="0.01" id="f-prod-compare" class="input" placeholder="229.00">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-cost">Cost per item ($)</label>
+                    <input type="number" step="0.01" id="f-prod-cost" class="input" placeholder="95.00">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2" style="gap: var(--space-4);">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-sku">SKU (Stock Keeping Unit)</label>
+                    <input type="text" id="f-prod-sku" class="input" placeholder="KCX-APX-87W">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="f-prod-stock">Quantity in Stock</label>
+                    <input type="number" id="f-prod-stock" class="input" placeholder="28" value="25">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Engine Listing (SEO) -->
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Search Engine Optimization</h3>
+              </div>
+              <div style="padding: var(--space-6);">
+                <div class="seo-preview-box">
+                  <div class="seo-preview-title" id="seo-title-preview">Apex Pro Mechanical Wireless Keyboard — LUMEN Studio</div>
+                  <div class="seo-preview-url">https://lumenstudio.com/products/apex-pro-keyboard</div>
+                  <div class="seo-preview-desc" id="seo-desc-preview">Engineered for tactile supremacy and acoustic fidelity with solid CNC aluminum chassis.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar Attributes -->
+          <div>
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Publishing Status</h3>
+              </div>
+              <div style="padding: var(--space-5);">
+                <div class="form-group">
+                  <label class="form-label">Status</label>
+                  <select class="select">
+                    <option>Active (Visible in Store)</option>
+                    <option>Draft</option>
+                    <option>Archived</option>
+                  </select>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: var(--space-4);">
+                  <label class="checkbox-group">
+                    <input type="checkbox" checked>
+                    <span>Feature on Homepage</span>
+                  </label>
+                  <label class="checkbox-group">
+                    <input type="checkbox" checked>
+                    <span>Mark as Trending</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Shipping & Weight</h3>
+              </div>
+              <div style="padding: var(--space-5);">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Package Weight (kg)</label>
+                  <input type="number" step="0.1" class="input" value="1.2">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-lg btn-primary btn-block">Save Product</button>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/admin.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get("id");
+
+      if (prodId) {
+        const prod = MOCK_PRODUCTS.find(p => p.id === prodId);
+        if (prod) {
+          document.getElementById("form-heading").textContent = `Edit Product: ${prod.name}`;
+          document.getElementById("f-prod-name").value = prod.name;
+          document.getElementById("f-prod-brand").value = prod.brand;
+          document.getElementById("f-prod-category").value = prod.category;
+          document.getElementById("f-prod-desc").value = prod.description;
+          document.getElementById("f-prod-price").value = prod.price;
+          if (prod.compareAtPrice) document.getElementById("f-prod-compare").value = prod.compareAtPrice;
+          document.getElementById("f-prod-sku").value = prod.sku;
+          document.getElementById("f-prod-stock").value = prod.stock;
+        }
+      }
+    });
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      UI.showToast({ title: "Product Saved", message: "Catalog records successfully updated.", type: "success" });
+      setTimeout(() => {
+        window.location.href = "products.html";
+      }, 700);
+    }
+  </script>
+</body>
+</html>

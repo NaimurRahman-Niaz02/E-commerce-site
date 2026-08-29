@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed #ORD-1024 — Secure Checkout — LUMEN Technology</title>
+  <meta name="description" content="Your hardware order has been confirmed. View receipt, delivery window, and live shipment tracking.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="confirmation-page-body">
+
+  <!-- Streamlined Checkout Header -->
+  <header class="checkout-header">
+    <div class="container flex-between" style="height: var(--header-height);">
+      <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+        <div class="brand-icon home-brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <div class="home-brand-text">
+          <span class="home-brand-name">LUMEN</span>
+          <span class="home-brand-tag">CHECKOUT</span>
+        </div>
+      </a>
+
+      <!-- Security Trust Guarantee -->
+      <div class="checkout-trust-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>256-Bit SSL Encrypted &bull; Order Confirmed</span>
+      </div>
+
+      <div class="checkout-help-contact">
+        <span>Need Assistance?</span>
+        <strong>(800) 555-0199</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="confirmation-main-content">
+    <div class="container">
+      
+      <!-- 4-STEP CHECKOUT PROGRESS BAR (ALL COMPLETED) -->
+      <div class="checkout-progress-bar">
+        <div class="checkout-progress-step completed" id="prog-step-1">
+          <div class="checkout-step-circle">✓</div>
+          <span>Delivery</span>
+        </div>
+        <div class="checkout-progress-line completed"></div>
+
+        <div class="checkout-progress-step completed" id="prog-step-2">
+          <div class="checkout-step-circle">✓</div>
+          <span>Review Order</span>
+        </div>
+        <div class="checkout-progress-line completed"></div>
+
+        <div class="checkout-progress-step completed" id="prog-step-3">
+          <div class="checkout-step-circle">✓</div>
+          <span>Payment</span>
+        </div>
+        <div class="checkout-progress-line completed"></div>
+
+        <div class="checkout-progress-step completed active" id="prog-step-4">
+          <div class="checkout-step-circle">✓</div>
+          <span>Confirmation</span>
+        </div>
+      </div>
+
+      <div class="confirmation-card-box">
+        
+        <!-- Header Celebration Badge -->
+        <div class="confirmation-hero-center">
+          <div class="confirmation-check-icon">✓</div>
+          <span class="badge badge-success" style="font-size: 0.8125rem; padding: 4px 14px;">ORDER RECORDED &bull; PAYMENT CONFIRMED</span>
+          <h1 class="confirmation-title">Thank You, Alexander! Your Order is Confirmed.</h1>
+          <p class="confirmation-subtitle">
+            We've received your order and dispatched an itemized confirmation receipt to <strong>alex.rahman@example.com</strong>.
+          </p>
+
+          <div class="confirmation-order-tag-strip">
+            <div class="confirmation-tag-item">
+              <small>ORDER NUMBER</small>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <strong id="conf-order-id">ORD-20260829-1024</strong>
+                <button type="button" class="btn btn-xs btn-outline" id="btn-copy-order-num" title="Copy Order Number">Copy</button>
+              </div>
+            </div>
+            <div class="confirmation-tag-sep">|</div>
+            <div class="confirmation-tag-item">
+              <small>ESTIMATED DELIVERY</small>
+              <strong>September 2 – 4, 2026</strong>
+            </div>
+            <div class="confirmation-tag-sep">|</div>
+            <div class="confirmation-tag-item">
+              <small>PAYMENT STATUS</small>
+              <strong style="color: var(--color-success);">PAID ($1,588.90)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Stage Fulfillment Timeline -->
+        <div class="confirmation-timeline-card">
+          <h3 class="confirmation-section-heading">Fulfillment Progress</h3>
+          
+          <div class="confirmation-timeline-steps">
+            <div class="conf-step completed">
+              <div class="conf-step-circle">✓</div>
+              <strong>Order Placed</strong>
+              <small>Aug 29, 12:15 PM</small>
+            </div>
+            <div class="conf-timeline-bar completed"></div>
+
+            <div class="conf-step active">
+              <div class="conf-step-circle">2</div>
+              <strong>Warehouse Allocation</strong>
+              <small>In Progress</small>
+            </div>
+            <div class="conf-timeline-bar"></div>
+
+            <div class="conf-step">
+              <div class="conf-step-circle">3</div>
+              <strong>FedEx Express Air</strong>
+              <small>Pending Carrier</small>
+            </div>
+            <div class="conf-timeline-bar"></div>
+
+            <div class="conf-step">
+              <div class="conf-step-circle">4</div>
+              <strong>Delivered</strong>
+              <small>Expected Sep 2</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Details Summary -->
+        <div class="confirmation-details-grid">
+          
+          <!-- Shipping & Delivery Snapshot -->
+          <div class="confirmation-info-block">
+            <h3 class="confirmation-subheading">Shipping & Delivery Destination</h3>
+            <p><strong>Alexander Rahman</strong></p>
+            <p>742 Evergreen Terrace, Apt 4B</p>
+            <p>San Francisco, CA 94107, United States</p>
+            <p class="conf-info-phone">Phone: +1 (555) 234-5678</p>
+
+            <hr class="divider" style="margin-block: var(--space-3);">
+
+            <h3 class="confirmation-subheading">Shipping Method</h3>
+            <p>Standard Carbon-Neutral Delivery (3–5 Business Days)</p>
+            <small class="conf-carrier-info">Carrier: FedEx Ground &bull; Insured Anti-Static Box</small>
+          </div>
+
+          <!-- Payment & Price Summary -->
+          <div class="confirmation-info-block">
+            <h3 class="confirmation-subheading">Payment Information</h3>
+            <p><strong>Credit Card ending in •••• 4242</strong></p>
+            <p>Billing Address: Same as Shipping</p>
+            <small style="color: var(--color-text-muted);">Transaction Ref: TXN-89421098 &bull; Authenticated via 3D Secure</small>
+
+            <hr class="divider" style="margin-block: var(--space-3);">
+
+            <h3 class="confirmation-subheading">Order Price Summary</h3>
+            <div class="conf-price-row"><span>Items Subtotal:</span><strong>$1,471.20</strong></div>
+            <div class="conf-price-row"><span>Delivery:</span><strong>FREE</strong></div>
+            <div class="conf-price-row"><span>Estimated Tax:</span><strong>$117.70</strong></div>
+            <div class="conf-price-total"><span>Grand Total:</span><strong>$1,588.90</strong></div>
+          </div>
+
+        </div>
+
+        <!-- Ordered Items Snapshot -->
+        <div class="confirmation-items-card">
+          <h3 class="confirmation-section-heading">Ordered Components (3 Items)</h3>
+
+          <div class="confirmation-items-list">
+            
+            <div class="conf-item-row">
+              <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=300&auto=format&fit=crop&q=80" alt="RTX 5080">
+              <div class="conf-item-details">
+                <strong>ASUS ROG Strix GeForce RTX 5080 16GB GDDR7</strong>
+                <small>Graphics Cards &bull; 16GB GDDR7 &bull; DLSS 4.0</small>
+                <div class="conf-item-warranty">🛡️ 3-Year Official Manufacturer Warranty</div>
+              </div>
+              <div class="conf-item-qty">Qty: <strong>1</strong></div>
+              <strong class="conf-item-price">$999.00</strong>
+            </div>
+
+            <div class="conf-item-row">
+              <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=300&auto=format&fit=crop&q=80" alt="Samsung 990 EVO Plus SSD">
+              <div class="conf-item-details">
+                <strong>Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe M.2 SSD</strong>
+                <small>Storage &bull; 14,500 MB/s &bull; 4TB Capacity</small>
+                <div class="conf-item-warranty">🛡️ 5-Year Official Manufacturer Warranty</div>
+              </div>
+              <div class="conf-item-qty">Qty: <strong>1</strong></div>
+              <strong class="conf-item-price">$289.00</strong>
+            </div>
+
+            <div class="conf-item-row">
+              <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&auto=format&fit=crop&q=80" alt="Apex Pro Keyboard">
+              <div class="conf-item-details">
+                <strong>Keychronix Apex Pro Tri-Mode Mechanical Wireless Keyboard</strong>
+                <small>Peripherals &bull; CNC Aluminum &bull; Gasket Mount</small>
+                <div class="conf-item-warranty">🛡️ 2-Year Official Manufacturer Warranty</div>
+              </div>
+              <div class="conf-item-qty">Qty: <strong>1</strong></div>
+              <strong class="conf-item-price">$183.20</strong>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="confirmation-actions-row">
+          <a href="order-details.html?id=ORD-1024" class="btn btn-lg btn-primary">
+            <span>📦 View Full Order Details & Invoice &rarr;</span>
+          </a>
+          <a href="orders.html" class="btn btn-lg btn-outline">
+            <span>View All My Orders</span>
+          </a>
+          <a href="products.html" class="btn btn-lg btn-secondary">
+            <span>Continue Shopping</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Simplified Checkout Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-bottom flex-between" style="padding-block: var(--space-4);">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+        <div class="flex gap-4" style="font-size: 0.775rem;">
+          <a href="about.html" style="color: var(--color-text-muted);">Privacy Policy</a>
+          <a href="about.html" style="color: var(--color-text-muted);">Terms of Sale</a>
+          <a href="about.html" style="color: var(--color-text-muted);">Warranty Guarantees</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const copyBtn = document.getElementById("btn-copy-order-num");
+      const orderNumEl = document.getElementById("conf-order-id");
+
+      if (copyBtn && orderNumEl) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(orderNumEl.textContent.trim()).then(() => {
+            copyBtn.textContent = "✓ Copied";
+            setTimeout(() => copyBtn.textContent = "Copy", 2000);
+            if (window.UI && window.UI.showToast) {
+              window.UI.showToast({
+                title: "Order Number Copied",
+                message: `${orderNumEl.textContent.trim()} copied to clipboard.`,
+                type: "info"
+              });
+            }
+          });
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery & Shipping — Secure Checkout — LUMEN Technology</title>
+  <meta name="description" content="Select your shipping destination and delivery speed with encrypted 256-bit SSL secure checkout.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="checkout-page-body">
+
+  <!-- Streamlined Checkout Header -->
+  <header class="checkout-header">
+    <div class="container flex-between" style="height: var(--header-height);">
+      <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+        <div class="brand-icon home-brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <div class="home-brand-text">
+          <span class="home-brand-name">LUMEN</span>
+          <span class="home-brand-tag">CHECKOUT</span>
+        </div>
+      </a>
+
+      <!-- Security Trust Guarantee -->
+      <div class="checkout-trust-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>256-Bit SSL Encrypted &bull; Bank-Grade Security</span>
+      </div>
+
+      <div class="checkout-help-contact">
+        <span>Need Assistance?</span>
+        <strong>(800) 555-0199</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-main-content">
+    <div class="container">
+
+      <!-- 4-STEP CHECKOUT PROGRESS BAR (STEP 01 ACTIVE) -->
+      <div class="checkout-progress-bar">
+        <div class="checkout-progress-step active" id="prog-step-1">
+          <div class="checkout-step-circle">01</div>
+          <span>Delivery</span>
+        </div>
+        <div class="checkout-progress-line"></div>
+
+        <div class="checkout-progress-step" id="prog-step-2">
+          <div class="checkout-step-circle">02</div>
+          <span>Review Order</span>
+        </div>
+        <div class="checkout-progress-line"></div>
+
+        <div class="checkout-progress-step" id="prog-step-3">
+          <div class="checkout-step-circle">03</div>
+          <span>Payment</span>
+        </div>
+        <div class="checkout-progress-line"></div>
+
+        <div class="checkout-progress-step" id="prog-step-4">
+          <div class="checkout-step-circle">04</div>
+          <span>Confirmation</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Delivery Layout -->
+      <div class="checkout-layout-grid">
+
+        <!-- LEFT COLUMN: SHIPPING ADDRESS & DELIVERY METHOD -->
+        <div class="checkout-steps-col">
+
+          <!-- 1. SHIPPING ADDRESS SECTION -->
+          <section class="checkout-card-section" id="section-shipping-address">
+            <div class="checkout-section-title-row">
+              <div class="checkout-step-indicator">1</div>
+              <div>
+                <h1 class="checkout-section-heading">Shipping Address</h1>
+                <span class="checkout-section-hint">Where should we deliver your computer hardware?</span>
+              </div>
+            </div>
+
+            <!-- Saved Addresses Radio Cards -->
+            <div class="checkout-saved-addresses-grid" id="checkout-saved-addresses">
+              
+              <label class="checkout-addr-card selected" data-id="addr-1">
+                <div class="checkout-addr-top">
+                  <input type="radio" name="shipping-address-choice" value="addr-1" checked>
+                  <span class="badge badge-accent">PRIMARY HOME</span>
+                </div>
+                <strong class="checkout-addr-name">Alexander Rahman</strong>
+                <span class="checkout-addr-phone">+1 (555) 234-5678</span>
+                <p class="checkout-addr-text">742 Evergreen Terrace, Apt 4B<br>San Francisco, CA 94107, United States</p>
+                <div class="checkout-addr-actions" style="margin-top: 6px; display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-xs btn-outline btn-edit-addr">Edit</button>
+                  <button type="button" class="btn btn-xs btn-ghost btn-delete-addr">Delete</button>
+                </div>
+              </label>
+
+              <label class="checkout-addr-card" data-id="addr-2">
+                <div class="checkout-addr-top">
+                  <input type="radio" name="shipping-address-choice" value="addr-2">
+                  <span class="badge badge-primary">TECH STUDIO</span>
+                </div>
+                <strong class="checkout-addr-name">Alexander Rahman (LUMEN Labs)</strong>
+                <span class="checkout-addr-phone">+1 (555) 876-5432</span>
+                <p class="checkout-addr-text">500 Howard Street, Suite 1200<br>San Francisco, CA 94105, United States</p>
+                <div class="checkout-addr-actions" style="margin-top: 6px; display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-xs btn-outline btn-edit-addr">Edit</button>
+                  <button type="button" class="btn btn-xs btn-ghost btn-delete-addr">Delete</button>
+                </div>
+              </label>
+
+            </div>
+
+            <button type="button" class="btn btn-sm btn-outline" id="btn-toggle-new-addr" style="margin-top: var(--space-4);">
+              <span>+ Add a New Address</span>
+            </button>
+
+            <!-- New Address Form (Collapsible) -->
+            <div class="checkout-new-addr-form" id="checkout-new-addr-panel" style="display: none;">
+              <h3 class="checkout-subheading">New Shipping Destination</h3>
+              
+              <div class="checkout-form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-ship-name">Recipient Full Name *</label>
+                  <input type="text" id="new-ship-name" class="input" placeholder="e.g. Alexander Rahman">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-ship-phone">Mobile Phone Number *</label>
+                  <input type="tel" id="new-ship-phone" class="input" placeholder="+1 (555) 000-0000">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="new-ship-street">Street Address & House Number *</label>
+                <input type="text" id="new-ship-street" class="input" placeholder="e.g. 742 Evergreen Terrace">
+              </div>
+
+              <div class="checkout-form-row three-col">
+                <div class="form-group">
+                  <label class="form-label" for="new-ship-apt">Apartment / Suite</label>
+                  <input type="text" id="new-ship-apt" class="input" placeholder="Suite 4B">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-ship-city">City *</label>
+                  <input type="text" id="new-ship-city" class="input" placeholder="San Francisco">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-ship-zip">Postal Code *</label>
+                  <input type="text" id="new-ship-zip" class="input" placeholder="94107">
+                </div>
+              </div>
+
+              <div class="checkout-checkbox-row">
+                <label class="checkbox-group">
+                  <input type="checkbox" id="save-address-check" checked>
+                  <span>Save this address to my profile address book</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. SHIPPING METHOD SECTION -->
+          <section class="checkout-card-section" id="section-delivery-method">
+            <div class="checkout-section-title-row">
+              <div class="checkout-step-indicator">2</div>
+              <div>
+                <h2 class="checkout-section-heading">Delivery Method & Packaging</h2>
+                <span class="checkout-section-hint">Insured shipping with anti-static protective boxing</span>
+              </div>
+            </div>
+
+            <div class="checkout-delivery-options">
+              
+              <label class="checkout-delivery-card selected" data-shipping="0.00">
+                <div class="checkout-delivery-left">
+                  <input type="radio" name="shipping-speed" value="standard" checked>
+                  <div>
+                    <strong>Standard Carbon-Neutral Delivery</strong>
+                    <p>Delivered in 3–5 business days via FedEx Ground with full transit insurance.</p>
+                    <small class="delivery-est-date">Estimated Delivery: Sep 2 – Sep 4, 2026</small>
+                  </div>
+                </div>
+                <div class="checkout-delivery-price free">FREE</div>
+              </label>
+
+              <label class="checkout-delivery-card" data-shipping="14.99">
+                <div class="checkout-delivery-left">
+                  <input type="radio" name="shipping-speed" value="express">
+                  <div>
+                    <strong>Express Priority Air (Recommended for GPUs)</strong>
+                    <p>Delivered in 1–2 business days with signature requirement and tamper-evident seal.</p>
+                    <small class="delivery-est-date">Estimated Delivery: Aug 30 – Aug 31, 2026</small>
+                  </div>
+                </div>
+                <div class="checkout-delivery-price">$14.99</div>
+              </label>
+
+              <label class="checkout-delivery-card" data-shipping="24.99">
+                <div class="checkout-delivery-left">
+                  <input type="radio" name="shipping-speed" value="sameday">
+                  <div>
+                    <strong>Same-Day Priority Courier (Bay Area Only)</strong>
+                    <p>Guaranteed direct delivery within 6 hours from our local distribution hub.</p>
+                    <small class="delivery-est-date">Estimated Delivery: Today by 7:00 PM</small>
+                  </div>
+                </div>
+                <div class="checkout-delivery-price">$24.99</div>
+              </label>
+
+            </div>
+
+            <!-- Continue Button -->
+            <div class="checkout-step-footer flex-between" style="margin-top: var(--space-6);">
+              <a href="cart.html" class="btn btn-outline">&larr; Return to Cart</a>
+              <button type="button" class="btn btn-lg btn-primary" id="btn-submit-delivery">
+                <span>Continue to Review Order &rarr;</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: DELIVERY SUMMARY -->
+        <aside class="checkout-summary-col" aria-label="Delivery Summary">
+          <div class="checkout-summary-card">
+            
+            <h3 class="checkout-summary-title">Delivery Summary</h3>
+            <span class="checkout-summary-sub" id="checkout-flow-label">Cart Flow (3 Items)</span>
+
+            <!-- Compact Product Line Items List -->
+            <div class="checkout-cart-items-preview" id="checkout-cart-items-preview">
+              <!-- Dynamically populated -->
+            </div>
+
+            <hr class="divider" style="margin-block: var(--space-4);">
+
+            <div class="checkout-delivery-snapshot-box">
+              <span class="checkout-subheading">DELIVERING TO:</span>
+              <strong id="deliv-dest-preview">Alexander Rahman</strong>
+              <p id="deliv-addr-preview" style="font-size: 0.775rem; color: var(--color-text-secondary);">742 Evergreen Terrace, Apt 4B, San Francisco, CA 94107</p>
+              <div style="margin-top: 6px;">
+                <span class="checkout-subheading">SHIPPING SPEED:</span>
+                <p id="deliv-speed-preview" style="font-size: 0.775rem; color: var(--color-text-primary); font-weight: 700;">Standard Carbon-Neutral Delivery (FREE)</p>
+              </div>
+            </div>
+
+            <div class="checkout-summary-guarantees" style="margin-top: var(--space-4);">
+              <div class="chk-guarantee-item">✓ 100% Genuine Hardware with Factory Seal</div>
+              <div class="chk-guarantee-item">✓ Full 3-Year Official Manufacturer Warranty</div>
+              <div class="chk-guarantee-item">✓ 30-Day Money-Back No-Hassle Returns</div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Delete Address Confirmation Modal -->
+  <div class="checkout-modal-backdrop" id="modal-delete-addr" style="display: none;">
+    <div class="order-modal-box" style="max-width: 400px;">
+      <div class="order-modal-header">
+        <h3 class="order-modal-title">Delete Address?</h3>
+        <button type="button" class="order-modal-close" data-close-del>&times;</button>
+      </div>
+      <div class="order-modal-body">
+        <p style="font-size: 0.875rem; color: var(--color-text-secondary);">Are you sure you want to remove this saved shipping destination from your account?</p>
+      </div>
+      <div class="order-modal-footer flex-between">
+        <button type="button" class="btn btn-outline" data-close-del>Cancel</button>
+        <button type="button" class="btn btn-error" id="btn-confirm-del-addr">Delete Address</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simplified Checkout Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-bottom flex-between" style="padding-block: var(--space-4);">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+        <div class="flex gap-4" style="font-size: 0.775rem;">
+          <a href="about.html" style="color: var(--color-text-muted);">Privacy Policy</a>
+          <a href="about.html" style="color: var(--color-text-muted);">Terms of Sale</a>
+          <a href="about.html" style="color: var(--color-text-muted);">Warranty Guarantees</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/checkout-delivery.js"></script>
+
+</body>
+</html>

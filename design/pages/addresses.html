@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Addresses — LUMEN Technology</title>
+  <meta name="description" content="Manage your saved shipping addresses for fast and insured hardware checkout.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="account-page-body">
+
+  <!-- Announcement Bar -->
+  <!-- <div class="announcement-bar home-announcement" role="region" aria-label="Store Announcement"><div class="container announcement-content"><div class="home-announcement-pill"><span class="home-badge-pulse"></span><span>NEXT-GEN HARDWARE IN STOCK</span></div><div class="home-announcement-text"><span>Free Express Shipping on Orders Over 0</span></div><button class="announcement-close" aria-label="Dismiss Announcement">&times;</button></div></div> -->
+
+  <!-- Header -->
+  <header class="site-header home-header">
+    <div class="container">
+      <div class="navbar home-navbar">
+        <button class="icon-btn icon-btn-ghost menu-toggle" aria-label="Open Navigation Menu" id="mobile-menu-open-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+
+        <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+          <div class="brand-icon home-brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="home-brand-text"><span class="home-brand-name">LUMEN</span><span class="home-brand-tag">HARDWARE</span></div>
+        </a>
+
+        <nav class="nav-links home-nav-links" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Catalog</a>
+          <a href="specials.html" class="nav-link">Specials</a>
+          <a href="build-pc.html" class="nav-link home-nav-builder">
+            <span>Build Your PC</span>
+          </a>
+          <a href="blog.html" class="nav-link">Guides & Blog</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="about.html" class="nav-link">About & Trust</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="header-actions">
+            <a href="wishlist.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></a>
+            <a href="cart.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></a>
+            <a href="account.html" class="icon-btn icon-btn-ghost active" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- Breadcrumb -->
+    <div class="catalog-breadcrumb-wrapper">
+      <div class="container">
+        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li class="catalog-sep">/</li>
+            <li><a href="account.html">Account</a></li>
+            <li class="catalog-sep">/</li>
+            <li aria-current="page">Shipping Addresses</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Account Main Layout -->
+    <section class="account-main-section">
+      <div class="container">
+        
+        <div class="account-layout">
+          
+          <!-- Unified Sidebar -->
+          <aside class="account-sidebar" aria-label="Account Navigation">
+            <div class="account-user-card">
+              <div class="account-avatar">AR</div>
+              <div class="account-user-info">
+                <strong class="account-user-name">Alex Rahman</strong>
+                <span class="account-user-email">alex.rahman@example.com</span>
+              </div>
+            </div>
+
+            <nav class="account-nav-list">
+              <a href="account.html" class="account-nav-item">
+                <span class="account-nav-icon">📊</span>
+                <span>Dashboard Overview</span>
+              </a>
+              <a href="orders.html" class="account-nav-item">
+                <span class="account-nav-icon">📦</span>
+                <span>My Orders (24)</span>
+              </a>
+              <a href="wishlist.html" class="account-nav-item">
+                <span class="account-nav-icon">💙</span>
+                <span>Saved Hardware (6)</span>
+              </a>
+              <a href="addresses.html" class="account-nav-item active">
+                <span class="account-nav-icon">📍</span>
+                <span>Shipping Addresses (2)</span>
+              </a>
+              <a href="profile.html#profile" class="account-nav-item">
+                <span class="account-nav-icon">👤</span>
+                <span>Profile & Personal Info</span>
+              </a>
+              <a href="profile.html#reviews" class="account-nav-item">
+                <span class="account-nav-icon">⭐</span>
+                <span>My Reviews (5)</span>
+              </a>
+              <a href="profile.html#security" class="account-nav-item">
+                <span class="account-nav-icon">🔒</span>
+                <span>Password & Security</span>
+              </a>
+              <a href="profile.html#support" class="account-nav-item">
+                <span class="account-nav-icon">💬</span>
+                <span>Help & Support</span>
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Main Addresses Content -->
+          <div class="account-content-col">
+            
+            <div class="account-card-section">
+              <div class="account-section-header">
+                <div>
+                  <h1 class="account-section-title" style="font-size: 1.35rem;">Saved Shipping Addresses</h1>
+                  <span class="account-section-subtitle">Manage where your hardware packages are delivered</span>
+                </div>
+                <button class="btn btn-primary" id="add-address-trigger-btn">+ Add New Address</button>
+              </div>
+
+              <!-- Address Cards Grid -->
+              <div class="addresses-grid-list" id="addresses-cards-list">
+                
+                <!-- ADDRESS 1 (DEFAULT) -->
+                <div class="address-card default-address" id="addr-card-1">
+                  <div class="address-card-header">
+                    <div class="flex items-center gap-2">
+                      <strong class="address-label">Home & Studio</strong>
+                      <span class="badge badge-success">DEFAULT</span>
+                    </div>
+                  </div>
+                  <div class="address-card-body">
+                    <p class="address-recipient"><strong>Alex Rahman</strong></p>
+                    <p>742 Tech Ridge Blvd, Suite 400</p>
+                    <p>Austin, TX 78701</p>
+                    <p>United States</p>
+                    <p class="address-phone">Phone: +1 (555) 234-5678</p>
+                  </div>
+                  <div class="address-card-footer">
+                    <button class="btn btn-xs btn-outline edit-address-btn" data-label="Home & Studio" data-name="Alex Rahman" data-street="742 Tech Ridge Blvd, Suite 400" data-city="Austin" data-state="TX" data-zip="78701" data-phone="+1 (555) 234-5678">Edit</button>
+                  </div>
+                </div>
+
+                <!-- ADDRESS 2 -->
+                <div class="address-card" id="addr-card-2">
+                  <div class="address-card-header">
+                    <strong class="address-label">Hardware Benchmark Lab</strong>
+                  </div>
+                  <div class="address-card-body">
+                    <p class="address-recipient"><strong>Alex Rahman (Lab B)</strong></p>
+                    <p>1200 Innovation Way, Building 3</p>
+                    <p>Austin, TX 78759</p>
+                    <p>United States</p>
+                    <p class="address-phone">Phone: +1 (555) 890-1234</p>
+                  </div>
+                  <div class="address-card-footer">
+                    <button class="btn btn-xs btn-outline edit-address-btn" data-label="Hardware Benchmark Lab" data-name="Alex Rahman (Lab B)" data-street="1200 Innovation Way, Building 3" data-city="Austin" data-state="TX" data-zip="78759" data-phone="+1 (555) 890-1234">Edit</button>
+                    <button class="btn btn-xs btn-ghost text-muted set-default-btn">Set Default</button>
+                    <button class="btn btn-xs btn-ghost text-error delete-address-btn" data-id="addr-card-2">Delete</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD / EDIT ADDRESS MODAL -->
+  <div class="account-modal-backdrop" id="address-modal-backdrop" style="display: none;">
+    <div class="account-modal-box address-modal-box">
+      <div class="account-modal-header">
+        <h3 class="account-modal-title" id="address-modal-title">Add New Address</h3>
+        <button class="account-modal-close" id="address-modal-close">&times;</button>
+      </div>
+      <form class="address-modal-form" id="address-form" onsubmit="event.preventDefault(); document.getElementById('address-modal-backdrop').style.display='none'; UI.showToast({title:'Address Saved', message:'Your shipping address book has been updated.', type:'success'});">
+        <div class="form-group">
+          <label class="form-label" for="addr-label-input">Address Label (e.g. Home, Office, Lab)</label>
+          <input type="text" id="addr-label-input" class="input" placeholder="Home & Studio" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addr-name-input">Recipient Full Name</label>
+          <input type="text" id="addr-name-input" class="input" placeholder="Alex Rahman" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addr-phone-input">Contact Phone</label>
+          <input type="tel" id="addr-phone-input" class="input" placeholder="+1 (555) 234-5678" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addr-street-input">Street Address & Suite / Unit</label>
+          <input type="text" id="addr-street-input" class="input" placeholder="742 Tech Ridge Blvd, Suite 400" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="addr-city-input">City</label>
+            <input type="text" id="addr-city-input" class="input" placeholder="Austin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addr-state-input">State / Region</label>
+            <input type="text" id="addr-state-input" class="input" placeholder="TX" required>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="addr-zip-input">Postal Code</label>
+            <input type="text" id="addr-zip-input" class="input" placeholder="78701" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addr-country-input">Country</label>
+            <select id="addr-country-input" class="input">
+              <option>United States</option>
+              <option>Canada</option>
+              <option>United Kingdom</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label" style="display:flex; align-items:center; gap:8px; font-size:0.8125rem;">
+            <input type="checkbox" id="addr-default-check">
+            <span>Set as default shipping address</span>
+          </label>
+        </div>
+        <div class="account-modal-footer">
+          <button type="button" class="btn btn-secondary" id="address-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="account-modal-backdrop" id="delete-modal-backdrop" style="display: none;">
+    <div class="account-modal-box">
+      <div class="account-modal-header">
+        <h3 class="account-modal-title">Delete Address?</h3>
+        <button class="account-modal-close" id="delete-modal-close">&times;</button>
+      </div>
+      <p class="account-modal-body">Are you sure you want to permanently remove this address from your account?</p>
+      <div class="account-modal-footer">
+        <button class="btn btn-secondary" id="delete-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="delete-confirm-btn" style="background:var(--color-error); border-color:var(--color-error);">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-top">
+        <div class="home-footer-brand-col">
+          <a href="../index.html" class="brand-logo home-brand-logo">
+            <div class="brand-icon home-brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="home-brand-text"><span class="home-brand-name">LUMEN</span><span class="home-brand-tag">HARDWARE</span></div>
+          </a>
+          <p class="home-footer-about">Authorized retailer of high-performance PC hardware and desktop ergonomics.</p>
+        </div>
+        <div class="home-footer-col">
+          <h4 class="home-footer-heading">Customer Support</h4>
+          <ul class="home-footer-links">
+            <li><a href="account.html">Customer Account</a></li>
+            <li><a href="orders.html">Track Order Status</a></li>
+            <li><a href="addresses.html">Shipping Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="home-footer-bottom">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/account.js"></script>
+
+</body>
+</html>

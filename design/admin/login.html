@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal Login — LUMEN Studio</title>
+  <meta name="description" content="Administrative access portal for LUMEN store management.">
+  
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .admin-login-stage {
+      min-height: 100vh;
+      background-color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+
+    .admin-login-card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-xl);
+      padding: clamp(var(--space-6), 4vw, var(--space-10));
+      width: 100%;
+      max-width: 420px;
+      color: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-login-stage">
+    <div class="admin-login-card">
+      <div class="text-center" style="margin-bottom: var(--space-6);">
+        <div style="display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.4rem; color: #ffffff; margin-bottom: 8px;">
+          <div style="width: 32px; height: 32px; background: var(--color-accent); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span>LUMEN <span class="admin-brand-tag">Admin</span></span>
+        </div>
+        <p class="caption" style="color: #94a3b8;">Restricted store administration console.</p>
+      </div>
+
+      <form onsubmit="handleAdminAuth(event)">
+        <div class="form-group">
+          <label class="form-label" style="color: #cbd5e1;">Admin Email</label>
+          <input type="email" class="input" value="admin@lumenstudio.com" style="background: #0f172a; border-color: #334155; color: #ffffff;" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="color: #cbd5e1;">Master Key / Password</label>
+          <input type="password" class="input" value="supersecretadmin" style="background: #0f172a; border-color: #334155; color: #ffffff;" required>
+        </div>
+
+        <button type="submit" id="admin-login-btn" class="btn btn-lg btn-accent btn-block" style="margin-top: var(--space-6);">
+          Authenticate to Console &rarr;
+        </button>
+
+        <div class="text-center" style="margin-top: var(--space-6);">
+          <a href="../index.html" class="caption" style="color: #94a3b8;">&larr; Back to Customer Storefront</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/components.js"></script>
+  <script>
+    function handleAdminAuth(e) {
+      e.preventDefault();
+      const btn = document.getElementById("admin-login-btn");
+      btn.classList.add("btn-loading");
+
+      setTimeout(() => {
+        btn.classList.remove("btn-loading");
+        sessionStorage.setItem("admin_authenticated", "true");
+        window.location.href = "index.html";
+      }, 500);
+    }
+  </script>
+</body>
+</html>

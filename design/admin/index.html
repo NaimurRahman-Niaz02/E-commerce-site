@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — LUMEN Studio</title>
+  <meta name="description" content="Administrative dashboard overview, revenue metrics, orders, and inventory monitoring.">
+  
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+
+  <!-- Mobile Backdrop -->
+  <div class="mobile-drawer-backdrop" id="admin-backdrop"></div>
+
+  <!-- ADMIN SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>LUMEN</span>
+      <span class="admin-brand-tag">Admin</span>
+    </div>
+
+    <nav class="admin-nav">
+      <a href="index.html" class="admin-nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="admin-nav-header">Catalog</div>
+      <a href="products.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        <span>Products</span>
+        <span class="admin-nav-badge">8</span>
+      </a>
+      <a href="categories.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        <span>Categories</span>
+      </a>
+      <a href="inventory.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Inventory</span>
+      </a>
+
+      <div class="admin-nav-header">Sales & Customers</div>
+      <a href="orders.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Orders</span>
+        <span class="admin-nav-badge" style="background-color: var(--color-accent);">3</span>
+      </a>
+      <a href="customers.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Customers</span>
+      </a>
+      <a href="reviews.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Reviews</span>
+      </a>
+      <a href="coupons.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        <span>Coupons</span>
+      </a>
+
+      <div class="admin-nav-header">System</div>
+      <a href="settings.html" class="admin-nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="admin-user-footer">
+      <div class="admin-user-avatar">MV</div>
+      <div class="admin-user-info" style="flex-grow: 1;">
+        <span class="admin-user-name">Marcus Vance</span>
+        <span class="admin-user-role">Super Admin</span>
+      </div>
+      <button class="icon-btn icon-btn-ghost icon-btn-sm" data-admin-logout title="Sign Out" style="color: #ef4444;" aria-label="Sign out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN ADMIN CONTENT -->
+  <main class="admin-main">
+    
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="flex items-center gap-3">
+        <button class="icon-btn icon-btn-ghost menu-toggle" id="admin-sidebar-toggle" aria-label="Toggle navigation">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <div class="admin-search input-wrapper">
+          <span class="input-icon-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" class="input input-sm" placeholder="Search orders, SKU, customers...">
+        </div>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <a href="../index.html" class="btn btn-sm btn-outline" target="_blank">
+          <span>Live Storefront</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+        </a>
+        <button class="btn btn-sm btn-ghost" data-admin-logout style="color: var(--color-error); gap: 6px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Area -->
+    <div class="admin-content">
+      
+      <div class="flex-between" style="margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4);">
+        <div>
+          <h1 class="h2">Dashboard Overview</h1>
+          <p class="body-sm">Welcome back. Here is what is happening in your store today.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <select class="select" style="padding-block: 6px; font-size: 0.85rem; width: 160px;">
+            <option>Last 30 Days</option>
+            <option>This Quarter</option>
+            <option>Year to Date</option>
+          </select>
+          <a href="product-form.html" class="btn btn-primary btn-sm">+ Add Product</a>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-title">Total Revenue</span>
+            <div class="stat-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+          </div>
+          <div class="stat-card-value">$48,250.00</div>
+          <div class="stat-card-trend trend-up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            <span>+14.2% vs last month</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-title">Total Orders</span>
+            <div class="stat-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+          </div>
+          <div class="stat-card-value">348</div>
+          <div class="stat-card-trend trend-up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            <span>+8.5% new orders</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-title">Active Customers</span>
+            <div class="stat-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+          </div>
+          <div class="stat-card-value">1,290</div>
+          <div class="stat-card-trend trend-up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            <span>+12.0% signups</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-title">Inventory Health</span>
+            <div class="stat-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </div>
+          </div>
+          <div class="stat-card-value">98.4%</div>
+          <div class="stat-card-trend trend-neutral">
+            <span>2 products low stock</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales & Revenue CSS Bar Chart Card -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div>
+            <h2 class="admin-card-title">Monthly Revenue Analytics</h2>
+            <span class="caption">Consolidated 2026 sales performance</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="badge badge-accent">Average $42.5k / mo</span>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 45%;" title="Jan: $22,400"></div></div>
+            <span class="chart-bar-label">Jan</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 55%;" title="Feb: $28,100"></div></div>
+            <span class="chart-bar-label">Feb</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 68%;" title="Mar: $34,500"></div></div>
+            <span class="chart-bar-label">Mar</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 75%;" title="Apr: $39,200"></div></div>
+            <span class="chart-bar-label">Apr</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 82%;" title="May: $42,000"></div></div>
+            <span class="chart-bar-label">May</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 78%;" title="Jun: $40,100"></div></div>
+            <span class="chart-bar-label">Jun</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 88%;" title="Jul: $45,800"></div></div>
+            <span class="chart-bar-label">Jul</span>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="height: 95%;" title="Aug: $48,250"></div></div>
+            <span class="chart-bar-label">Aug</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split Layout: Recent Orders & Stock Alerts -->
+      <div class="grid grid-cols-2" style="gap: var(--space-6);">
+        
+        <!-- Recent Orders -->
+        <div class="admin-card" style="margin-bottom: 0;">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">Recent Orders</h3>
+            <a href="orders.html" class="caption" style="color: var(--color-accent); font-weight: 600;">View All &rarr;</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-orders-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Low Stock Alerts & Fast Restock -->
+        <div class="admin-card" style="margin-bottom: 0;">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">Low Stock Alerts</h3>
+            <a href="inventory.html" class="caption" style="color: var(--color-accent); font-weight: 600;">Manage Inventory &rarr;</a>
+          </div>
+          <div style="padding: var(--space-4);">
+            <div style="display: flex; flex-direction: column; gap: var(--space-3);" id="low-stock-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/admin.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Populate Recent Orders
+      const ordersTbody = document.getElementById("admin-recent-orders-tbody");
+      if (ordersTbody) {
+        const orders = window.StoreState.getOrders().slice(0, 4);
+        ordersTbody.innerHTML = orders.map(o => `
+          <tr>
+            <td>
+              <a href="order-details.html?id=${o.id}" style="font-weight:700; color:var(--color-primary); font-family:var(--font-family-mono);">${o.id}</a>
+              <div class="caption">${o.date}</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">${o.customer ? o.customer.name : "Guest Customer"}</div>
+              <div class="caption">${o.items.length} items</div>
+            </td>
+            <td style="font-weight:700;">$${o.total.toFixed(2)}</td>
+            <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      // 2. Populate Low Stock
+      const stockList = document.getElementById("low-stock-list");
+      if (stockList) {
+        const lowProducts = MOCK_PRODUCTS.filter(p => p.stock <= 10).slice(0, 3);
+        stockList.innerHTML = lowProducts.map(p => `
+          <div class="flex-between" style="padding: 10px; background-color: var(--color-surface-subtle); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+            <div class="flex items-center gap-3">
+              <img src="${p.images[0]}" alt="${p.name}" style="width:36px; height:36px; border-radius:var(--radius-xs); object-fit:cover;">
+              <div>
+                <div style="font-weight:600; font-size:0.85rem;" class="truncate">${p.name}</div>
+                <div class="caption" style="color:var(--color-error); font-weight:700;">${p.stock === 0 ? "Out of Stock" : `Only ${p.stock} units remaining`}</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="UI.showToast({ title: 'Restock Requested', message: 'PO generated for 50 units of ${p.name}', type: 'success' })">
+              Restock
+            </button>
+          </div>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+</html>

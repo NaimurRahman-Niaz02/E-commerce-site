@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order #ORD-1024 Details — LUMEN Technology</title>
+  <meta name="description" content="View line items, tracking status, shipping address, and printable invoice for order #ORD-1024.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="account-page-body">
+
+  <!-- Header -->
+  <header class="site-header home-header">
+    <div class="container">
+      <div class="navbar home-navbar">
+        <button class="icon-btn icon-btn-ghost menu-toggle" aria-label="Open Navigation Menu" id="mobile-menu-open-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+
+        <a href="../index.html" class="brand-logo home-brand-logo" aria-label="LUMEN Hardware Homepage">
+          <div class="brand-icon home-brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <div class="home-brand-text">
+            <span class="home-brand-name">LUMEN</span>
+            <span class="home-brand-tag">HARDWARE</span>
+          </div>
+        </a>
+
+        <nav class="nav-links home-nav-links" aria-label="Primary Navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Catalog</a>
+          <a href="specials.html" class="nav-link">Specials</a>
+          <a href="build-pc.html" class="nav-link home-nav-builder">
+            <span>Build Your PC</span>
+          </a>
+          <a href="blog.html" class="nav-link">Guides & Blog</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="about.html" class="nav-link">About & Trust</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="header-actions">
+            <a href="wishlist.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></a>
+            <a href="cart.html" class="icon-btn icon-btn-ghost action-badge-wrapper" aria-label="View Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></a>
+            <a href="account.html" class="icon-btn icon-btn-ghost active" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop">
+    <div class="mobile-drawer">
+      <div class="drawer-header">
+        <a href="../index.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span>LUMEN HARDWARE</span>
+        </a>
+        <button class="icon-btn icon-btn-ghost drawer-close" aria-label="Close Menu">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="../index.html">Home</a>
+        <a href="products.html">Catalog</a>
+        <a href="specials.html">🌟 Specials</a>
+        <a href="build-pc.html">🛠️ Build Your PC</a>
+        <a href="blog.html">📚 Guides & Blog</a>
+        <a href="events.html">🎪 Events</a>
+        <a href="about.html">🛡️ About & Trust</a>
+        <hr class="divider">
+        <a href="wishlist.html">My Wishlist</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="account.html" class="active">Customer Account</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    
+    <!-- Breadcrumb -->
+    <div class="catalog-breadcrumb-wrapper">
+      <div class="container">
+        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li class="catalog-sep">/</li>
+            <li><a href="account.html">Account</a></li>
+            <li class="catalog-sep">/</li>
+            <li><a href="orders.html">Orders</a></li>
+            <li class="catalog-sep">/</li>
+            <li aria-current="page">Order #ORD-1024</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Order Details Section -->
+    <section class="account-main-section">
+      <div class="container">
+        
+        <div class="account-layout">
+          
+          <!-- Unified Sidebar -->
+          <aside class="account-sidebar" aria-label="Account Navigation">
+            <div class="account-user-card">
+              <div class="account-avatar">AR</div>
+              <div class="account-user-info">
+                <strong class="account-user-name">Alex Rahman</strong>
+                <span class="account-user-email">alex.rahman@example.com</span>
+              </div>
+            </div>
+
+            <nav class="account-nav-list">
+              <a href="account.html" class="account-nav-item">
+                <span class="account-nav-icon">📊</span>
+                <span>Dashboard Overview</span>
+              </a>
+              <a href="orders.html" class="account-nav-item active">
+                <span class="account-nav-icon">📦</span>
+                <span>My Orders (24)</span>
+              </a>
+              <a href="wishlist.html" class="account-nav-item">
+                <span class="account-nav-icon">💙</span>
+                <span>Saved Hardware (6)</span>
+              </a>
+              <a href="addresses.html" class="account-nav-item">
+                <span class="account-nav-icon">📍</span>
+                <span>Shipping Addresses (2)</span>
+              </a>
+              <a href="profile.html#profile" class="account-nav-item">
+                <span class="account-nav-icon">👤</span>
+                <span>Profile & Personal Info</span>
+              </a>
+              <a href="profile.html#reviews" class="account-nav-item">
+                <span class="account-nav-icon">⭐</span>
+                <span>My Reviews (5)</span>
+              </a>
+              <a href="profile.html#security" class="account-nav-item">
+                <span class="account-nav-icon">🔒</span>
+                <span>Password & Security</span>
+              </a>
+              <a href="profile.html#support" class="account-nav-item">
+                <span class="account-nav-icon">💬</span>
+                <span>Help & Support</span>
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Order Details Main Column -->
+          <div class="account-content-col">
+            
+            <!-- Order Header Card -->
+            <div class="order-details-header-card">
+              <div class="order-details-meta">
+                <div>
+                  <a href="orders.html" class="order-back-link">&larr; Back to All Orders</a>
+                  <h1 class="order-details-title">Order #ORD-1024</h1>
+                  <span class="order-details-placed">Placed on August 29, 2026 at 11:45 AM EST</span>
+                </div>
+                <div class="order-status-badge-wrap">
+                  <span class="badge badge-warning" id="order-status-badge" style="font-size: 0.85rem; padding: 6px 14px;">Processing in Warehouse</span>
+                </div>
+              </div>
+
+              <!-- Quick Order Action Bar -->
+              <div class="order-actions-top-bar">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-open-tracking">
+                  <span>🚚 Track Shipment Live</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline" id="btn-open-invoice">
+                  <span>📄 Print Official Invoice</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline" id="btn-open-cancel">
+                  <span>Cancel Order</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btn-open-return">
+                  <span>Request Return / RMA</span>
+                </button>
+              </div>
+
+              <!-- 5-Step Order Status Timeline -->
+              <div class="order-timeline-box">
+                <div class="order-timeline-step completed">
+                  <div class="order-timeline-dot">✓</div>
+                  <div class="order-timeline-text">
+                    <strong>Order Placed</strong>
+                    <small>Aug 29, 11:45 AM</small>
+                  </div>
+                </div>
+                <div class="order-timeline-line completed"></div>
+
+                <div class="order-timeline-step completed">
+                  <div class="order-timeline-dot">✓</div>
+                  <div class="order-timeline-text">
+                    <strong>Payment Confirmed</strong>
+                    <small>Aug 29, 11:46 AM</small>
+                  </div>
+                </div>
+                <div class="order-timeline-line completed"></div>
+
+                <div class="order-timeline-step active">
+                  <div class="order-timeline-dot">3</div>
+                  <div class="order-timeline-text">
+                    <strong>Processing</strong>
+                    <small>Allocating Stock</small>
+                  </div>
+                </div>
+                <div class="order-timeline-line"></div>
+
+                <div class="order-timeline-step">
+                  <div class="order-timeline-dot">4</div>
+                  <div class="order-timeline-text">
+                    <strong>Shipped (FedEx)</strong>
+                    <small>Pending Carrier</small>
+                  </div>
+                </div>
+                <div class="order-timeline-line"></div>
+
+                <div class="order-timeline-step">
+                  <div class="order-timeline-dot">5</div>
+                  <div class="order-timeline-text">
+                    <strong>Delivered</strong>
+                    <small>Expected Sep 2</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ordered Items List Card -->
+            <div class="account-card-section" style="margin-top: var(--space-6);">
+              <h2 class="account-section-title" style="font-size: 1.25rem; margin-bottom: var(--space-4);">Ordered Components (3 Items)</h2>
+
+              <div class="order-items-table">
+                
+                <!-- Item 1: RTX 5080 -->
+                <div class="order-item-row">
+                  <div class="order-item-img">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=300&auto=format&fit=crop&q=80" alt="RTX 5080 GPU">
+                  </div>
+                  <div class="order-item-info">
+                    <span class="order-item-brand">ASUS Republic of Gamers</span>
+                    <h3 class="order-item-name">ASUS ROG Strix GeForce RTX 5080 16GB GDDR7</h3>
+                    <div class="order-item-specs-strip">
+                      <span>16GB GDDR7</span>
+                      <span>DLSS 4.0</span>
+                      <span>PCIe 5.0</span>
+                      <span>Triple Axial-Tech Fans</span>
+                    </div>
+                    <div class="order-item-meta-row">
+                      <span class="order-item-warranty">🛡️ 3-Year Official Warranty</span>
+                      <span>&bull;</span>
+                      <span class="order-item-serial">Serial: <strong>SN-5080-9948271</strong></span>
+                    </div>
+                  </div>
+                  <div class="order-item-qty">Qty: <strong>1</strong></div>
+                  <div class="order-item-price-col">
+                    <strong class="order-item-total-price">$999.00</strong>
+                    <small class="order-item-unit-price">$999.00 each</small>
+                  </div>
+                  <div class="order-item-actions">
+                    <a href="product-details.html?id=prod-1" class="btn btn-xs btn-outline">View Product</a>
+                    <a href="checkout.html?buynow=prod-1" class="btn btn-xs btn-secondary">Buy Again</a>
+                  </div>
+                </div>
+
+                <!-- Item 2: Samsung 990 EVO Plus SSD -->
+                <div class="order-item-row">
+                  <div class="order-item-img">
+                    <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=300&auto=format&fit=crop&q=80" alt="Samsung 990 EVO Plus SSD">
+                  </div>
+                  <div class="order-item-info">
+                    <span class="order-item-brand">Samsung Semiconductor</span>
+                    <h3 class="order-item-name">Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe M.2 SSD</h3>
+                    <div class="order-item-specs-strip">
+                      <span>14,500 MB/s Read</span>
+                      <span>4TB Capacity</span>
+                      <span>DirectStorage 1.2</span>
+                      <span>M.2 2280</span>
+                    </div>
+                    <div class="order-item-meta-row">
+                      <span class="order-item-warranty">🛡️ 5-Year Official Warranty</span>
+                      <span>&bull;</span>
+                      <span class="order-item-serial">Serial: <strong>SN-990E-4819024</strong></span>
+                    </div>
+                  </div>
+                  <div class="order-item-qty">Qty: <strong>1</strong></div>
+                  <div class="order-item-price-col">
+                    <strong class="order-item-total-price">$289.00</strong>
+                    <small class="order-item-unit-price">$289.00 each</small>
+                  </div>
+                  <div class="order-item-actions">
+                    <a href="product-details.html?id=prod-3" class="btn btn-xs btn-outline">View Product</a>
+                    <a href="checkout.html?buynow=prod-3" class="btn btn-xs btn-secondary">Buy Again</a>
+                  </div>
+                </div>
+
+                <!-- Item 3: Apex Pro Keyboard -->
+                <div class="order-item-row">
+                  <div class="order-item-img">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&auto=format&fit=crop&q=80" alt="Apex Pro Keyboard">
+                  </div>
+                  <div class="order-item-info">
+                    <span class="order-item-brand">Keychronix Custom</span>
+                    <h3 class="order-item-name">Apex Pro Tri-Mode Mechanical Wireless Keyboard</h3>
+                    <div class="order-item-specs-strip">
+                      <span>CNC Aluminum</span>
+                      <span>Gasket Mount</span>
+                      <span>Hot-Swappable</span>
+                      <span>RGB Backlit</span>
+                    </div>
+                    <div class="order-item-meta-row">
+                      <span class="order-item-warranty">🛡️ 2-Year Official Warranty</span>
+                      <span>&bull;</span>
+                      <span class="order-item-serial">Serial: <strong>SN-APEX-1029384</strong></span>
+                    </div>
+                  </div>
+                  <div class="order-item-qty">Qty: <strong>1</strong></div>
+                  <div class="order-item-price-col">
+                    <strong class="order-item-total-price">$183.20</strong>
+                    <small class="order-item-unit-price">$183.20 each</small>
+                  </div>
+                  <div class="order-item-actions">
+                    <a href="product-details.html?id=prod-2" class="btn btn-xs btn-outline">View Product</a>
+                    <a href="checkout.html?buynow=prod-2" class="btn btn-xs btn-secondary">Buy Again</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 2-Column Info Grid: Shipping & Payment Snapshot -->
+            <div class="order-info-columns-grid" style="margin-top: var(--space-6);">
+              
+              <!-- Historical Shipping Address Snapshot -->
+              <div class="account-card-section">
+                <h3 class="account-section-title" style="font-size: 1.1rem; margin-bottom: var(--space-3);">Shipping & Delivery Snapshot</h3>
+                <div class="order-snapshot-content">
+                  <strong>Alexander Rahman</strong>
+                  <p>742 Evergreen Terrace, Apt 4B</p>
+                  <p>San Francisco, CA 94107, United States</p>
+                  <p class="order-snapshot-phone">Phone: +1 (555) 234-5678</p>
+                  
+                  <hr class="divider" style="margin-block: var(--space-3);">
+                  
+                  <div class="order-carrier-row">
+                    <span>Delivery Method:</span>
+                    <strong>Standard Carbon-Neutral Delivery</strong>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Carrier:</span>
+                    <strong>FedEx Ground (Insured)</strong>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Tracking Number:</span>
+                    <strong class="order-track-code">TRK-982341908</strong>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Estimated Arrival:</span>
+                    <strong style="color: var(--color-success);">Sep 2 – Sep 4, 2026</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment & Price Summary Snapshot -->
+              <div class="account-card-section">
+                <h3 class="account-section-title" style="font-size: 1.1rem; margin-bottom: var(--space-3);">Payment & Price Summary</h3>
+                <div class="order-snapshot-content">
+                  <div class="order-carrier-row">
+                    <span>Payment Method:</span>
+                    <strong>Credit Card (•••• 4242)</strong>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Payment Status:</span>
+                    <span class="badge badge-success">PAID ($1,588.90)</span>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Transaction ID:</span>
+                    <small style="font-family: var(--font-family-mono);">TXN-89421098</small>
+                  </div>
+
+                  <hr class="divider" style="margin-block: var(--space-3);">
+
+                  <div class="order-carrier-row">
+                    <span>Items Subtotal:</span>
+                    <strong>$1,471.20</strong>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Shipping Fee:</span>
+                    <strong style="color: var(--color-success);">FREE</strong>
+                  </div>
+                  <div class="order-carrier-row">
+                    <span>Estimated Tax (8%):</span>
+                    <strong>$117.70</strong>
+                  </div>
+                  <div class="order-carrier-row total" style="margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-border);">
+                    <strong style="font-size: 1.1rem;">Grand Total Paid:</strong>
+                    <strong class="order-grand-price" style="font-size: 1.25rem; color: var(--color-accent); font-family: var(--font-family-mono);">$1,588.90</strong>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODALS FOR TRACKING, INVOICE, CANCEL, AND RETURN
+       ========================================================================= -->
+
+  <!-- 1. LIVE TRACKING MODAL -->
+  <div class="checkout-modal-backdrop" id="modal-tracking" style="display: none;">
+    <div class="order-modal-box">
+      <div class="order-modal-header">
+        <div>
+          <h3 class="order-modal-title">Live Shipment Tracking</h3>
+          <span class="order-modal-sub">Order #ORD-1024 &bull; FedEx Tracking: <strong>TRK-982341908</strong></span>
+        </div>
+        <button type="button" class="order-modal-close" data-close-modal="modal-tracking">&times;</button>
+      </div>
+
+      <div class="order-modal-body">
+        <div class="order-track-hero">
+          <div class="order-track-eta">
+            <small>ESTIMATED DELIVERY</small>
+            <strong>Wednesday, Sep 2 by 4:30 PM</strong>
+          </div>
+          <span class="badge badge-success">ON SCHEDULE</span>
+        </div>
+
+        <div class="order-track-timeline">
+          <div class="order-track-event completed">
+            <div class="order-track-dot">✓</div>
+            <div class="order-track-info">
+              <strong>Order Placed & Verified</strong>
+              <p>LUMEN Technology E-Commerce &bull; San Francisco, CA</p>
+              <small>Aug 29, 2026 &bull; 11:45 AM</small>
+            </div>
+          </div>
+
+          <div class="order-track-event active">
+            <div class="order-track-dot">●</div>
+            <div class="order-track-info">
+              <strong>Component Scanning & Anti-Static Packing</strong>
+              <p>LUMEN Logistics Hub 1 &bull; Hayward, CA</p>
+              <small>Aug 29, 2026 &bull; 1:20 PM</small>
+            </div>
+          </div>
+
+          <div class="order-track-event">
+            <div class="order-track-dot">○</div>
+            <div class="order-track-info">
+              <strong>FedEx Express Air Handover</strong>
+              <p>Oakland International Freight Terminal &bull; Oakland, CA</p>
+              <small>Pending Carrier Scan</small>
+            </div>
+          </div>
+
+          <div class="order-track-event">
+            <div class="order-track-dot">○</div>
+            <div class="order-track-info">
+              <strong>Out for Delivery</strong>
+              <p>Local FedEx Delivery Van</p>
+              <small>Expected Sep 2</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-tracking">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PRINTABLE INVOICE MODAL -->
+  <div class="checkout-modal-backdrop" id="modal-invoice" style="display: none;">
+    <div class="order-modal-box invoice-box" style="max-width: 740px;">
+      <div class="order-modal-header">
+        <div>
+          <h3 class="order-modal-title">Official Tax Invoice</h3>
+          <span class="order-modal-sub">Invoice #INV-2026-89421 &bull; LUMEN Hardware Technologies</span>
+        </div>
+        <button type="button" class="order-modal-close" data-close-modal="modal-invoice">&times;</button>
+      </div>
+
+      <div class="order-modal-body" id="printable-invoice-content">
+        <div class="invoice-company-row">
+          <div>
+            <strong style="font-size: 1.25rem; color: var(--color-text-primary);">LUMEN HARDWARE TECHNOLOGIES INC.</strong>
+            <p style="font-size: 0.775rem; color: var(--color-text-secondary);">500 Howard Street, Suite 1200<br>San Francisco, CA 94105, United States<br>Tax ID: US-894210984-EX</p>
+          </div>
+          <div style="text-align: right;">
+            <strong style="color: var(--color-accent);">INVOICE</strong>
+            <p style="font-size: 0.775rem;">Invoice No: <strong>#INV-2026-89421</strong><br>Date: Aug 29, 2026<br>Order ID: #ORD-1024</p>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin-block: var(--space-4);">
+
+        <div class="invoice-bill-row">
+          <div>
+            <strong style="font-size: 0.8125rem;">BILLED TO / SHIP TO:</strong>
+            <p style="font-size: 0.8125rem;">Alexander Rahman<br>742 Evergreen Terrace, Apt 4B<br>San Francisco, CA 94107</p>
+          </div>
+          <div style="text-align: right;">
+            <strong style="font-size: 0.8125rem;">PAYMENT INFO:</strong>
+            <p style="font-size: 0.8125rem;">Credit Card •••• 4242<br>Status: <span style="color: var(--color-success); font-weight: 700;">PAID IN FULL</span></p>
+          </div>
+        </div>
+
+        <table class="invoice-table" style="width: 100%; margin-top: var(--space-4); border-collapse: collapse; font-size: 0.8125rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--color-border); text-align: left;">
+              <th style="padding: 8px 4px;">Item Description</th>
+              <th style="padding: 8px 4px;">Serial Number</th>
+              <th style="padding: 8px 4px; text-align: center;">Qty</th>
+              <th style="padding: 8px 4px; text-align: right;">Rate</th>
+              <th style="padding: 8px 4px; text-align: right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 8px 4px;">ASUS ROG Strix RTX 5080 16GB GDDR7</td>
+              <td style="padding: 8px 4px; font-family: monospace;">SN-5080-9948271</td>
+              <td style="padding: 8px 4px; text-align: center;">1</td>
+              <td style="padding: 8px 4px; text-align: right;">$999.00</td>
+              <td style="padding: 8px 4px; text-align: right;"><strong>$999.00</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 8px 4px;">Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe</td>
+              <td style="padding: 8px 4px; font-family: monospace;">SN-990E-4819024</td>
+              <td style="padding: 8px 4px; text-align: center;">1</td>
+              <td style="padding: 8px 4px; text-align: right;">$289.00</td>
+              <td style="padding: 8px 4px; text-align: right;"><strong>$289.00</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 8px 4px;">Apex Pro Tri-Mode Mechanical Wireless Keyboard</td>
+              <td style="padding: 8px 4px; font-family: monospace;">SN-APEX-1029384</td>
+              <td style="padding: 8px 4px; text-align: center;">1</td>
+              <td style="padding: 8px 4px; text-align: right;">$183.20</td>
+              <td style="padding: 8px 4px; text-align: right;"><strong>$183.20</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-4);">
+          <div style="width: 240px; font-size: 0.8125rem;">
+            <div class="flex-between" style="margin-bottom: 4px;"><span>Subtotal:</span><strong>$1,471.20</strong></div>
+            <div class="flex-between" style="margin-bottom: 4px;"><span>Shipping:</span><strong>$0.00</strong></div>
+            <div class="flex-between" style="margin-bottom: 4px;"><span>Tax (8%):</span><strong>$117.70</strong></div>
+            <hr class="divider" style="margin-block: 6px;">
+            <div class="flex-between" style="font-size: 1rem; color: var(--color-accent);"><span>Total Paid:</span><strong>$1,588.90</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-modal-footer flex-between">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-invoice">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print();">🖨️ Print Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CANCEL ORDER MODAL -->
+  <div class="checkout-modal-backdrop" id="modal-cancel" style="display: none;">
+    <div class="order-modal-box">
+      <div class="order-modal-header">
+        <h3 class="order-modal-title">Cancel Order #ORD-1024</h3>
+        <button type="button" class="order-modal-close" data-close-modal="modal-cancel">&times;</button>
+      </div>
+
+      <div class="order-modal-body">
+        <div class="checkout-security-box" style="margin-bottom: var(--space-4);">
+          ⚠️ Since this order is currently <strong>Processing in Warehouse</strong>, cancellation is eligible for immediate 100% refund.
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Please select a reason for cancellation *</label>
+          <select class="input" id="cancel-reason-select">
+            <option value="mistake">Ordered items by mistake</option>
+            <option value="price">Found a lower price elsewhere</option>
+            <option value="address">Need to change delivery address</option>
+            <option value="delay">Delivery time is too long</option>
+            <option value="other">Other reason</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Additional Comments (Optional)</label>
+          <textarea class="input" rows="2" placeholder="Tell us more about your cancellation..."></textarea>
+        </div>
+      </div>
+
+      <div class="order-modal-footer flex-between">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-cancel">Keep Order</button>
+        <button type="button" class="btn btn-error" id="btn-confirm-cancel">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RETURN / RMA REQUEST MODAL -->
+  <div class="checkout-modal-backdrop" id="modal-return" style="display: none;">
+    <div class="order-modal-box">
+      <div class="order-modal-header">
+        <h3 class="order-modal-title">Request Return / Warranty RMA</h3>
+        <button type="button" class="order-modal-close" data-close-modal="modal-return">&times;</button>
+      </div>
+
+      <div class="order-modal-body">
+        <div class="form-group">
+          <label class="form-label">Select Item for Return *</label>
+          <select class="input" id="return-item-select">
+            <option value="item-1">ASUS ROG Strix RTX 5080 16GB ($999.00)</option>
+            <option value="item-2">Samsung 990 EVO Plus 4TB SSD ($289.00)</option>
+            <option value="item-3">Apex Pro Mechanical Keyboard ($183.20)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Reason for Return *</label>
+          <select class="input" id="return-reason-select">
+            <option value="defective">Hardware Defect / DOA (Dead on Arrival)</option>
+            <option value="damaged">Damaged packaging in transit</option>
+            <option value="incompatible">Component incompatible with my build</option>
+            <option value="wrong">Received wrong item</option>
+            <option value="unsatisfied">Not as expected</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Hardware Serial Number Verification *</label>
+          <input type="text" class="input" placeholder="e.g. SN-5080-9948271" value="SN-5080-9948271">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description of Issue</label>
+          <textarea class="input" rows="2" placeholder="Explain the symptoms or reasons for return..."></textarea>
+        </div>
+      </div>
+
+      <div class="order-modal-footer flex-between">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-return">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-submit-return">Submit Return Request &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer home-footer" role="contentinfo">
+    <div class="container">
+      <div class="home-footer-bottom">
+        <div class="home-footer-copy">&copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/order-details.js"></script>
+
+</body>
+</html>
