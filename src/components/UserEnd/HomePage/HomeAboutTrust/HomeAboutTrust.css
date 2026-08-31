@@ -1,0 +1,36 @@
+
+.home-trust-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: transform var(--transition-fast);
+}
+
+.home-trust-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+.home-trust-icon {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.home-trust-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.home-trust-text {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  margin: 0;
+}
+

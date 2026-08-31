@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 import './responsive.css'
+import './components.css'
 import AnnouncementBar from './components/Common/AnnouncementBar/AnnouncementBar';
 import Navbar from './components/UserEnd/Navbar/Navbar';
 import Home from './components/UserEnd/HomePage/Home';
