@@ -1,2034 +1,1767 @@
 import React from 'react';
+import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNavigation';
+import BuildPCStage from './BuildPCStage/BuildPCStage';
 
 const BuildPC = () => {
+    const breadcrumbSections = [
+        "Home",
+        "Custom PC Builder"
+    ];
+
+    const pcBuilderData = {
+        stages: [
+            // ==========================================
+            // STAGE 1: CPU
+            // ==========================================
+            {
+                id: "stage-cpu",
+                stepNumber: 1,
+                title: "Processor (CPU)",
+                hint: "Socket AM5 • LGA1851 • LGA1700",
+                availableCount: "9 processors available",
+                status: { id: "status-cpu", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search CPUs (e.g. 7800X3D, Ultra 9, i7)...",
+                    pills: [
+                        { group: "brand", value: "all", label: "All Brands", isActive: true },
+                        { group: "brand", value: "amd", label: "AMD", isActive: false },
+                        { group: "brand", value: "intel", label: "Intel", isActive: false },
+                        { group: "socket", value: "am5", label: "AM5", isActive: false },
+                        { group: "socket", value: "lga1851", label: "LGA1851", isActive: false },
+                        { group: "socket", value: "lga1700", label: "LGA1700", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "cpu-1",
+                        category: "cpu",
+                        dataName: "AMD Ryzen 7 7800X3D",
+                        price: 349.00,
+                        watts: 120,
+                        socket: "AM5",
+                        brand: "amd",
+                        isSelected: true,
+                        badge: { type: "accent", text: "GAMING #1" },
+                        displayPrice: "$349.00",
+                        title: "AMD Ryzen™ 7 7800X3D 8-Core 3D V-Cache",
+                        chips: ["8C / 16T", "5.0 GHz Boost", "120W TDP", "AM5 Socket"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Compatible" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "cpu-2",
+                        category: "cpu",
+                        dataName: "AMD Ryzen 9 9950X",
+                        price: 599.00,
+                        watts: 170,
+                        socket: "AM5",
+                        brand: "amd",
+                        isSelected: false,
+                        badge: { type: "success", text: "ZEN 5 FLAGSHIP" },
+                        displayPrice: "$599.00",
+                        title: "AMD Ryzen™ 9 9950X 16-Core 32-Thread",
+                        chips: ["16C / 32T", "5.7 GHz Boost", "170W TDP", "AM5 Socket"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Compatible" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-3",
+                        category: "cpu",
+                        dataName: "AMD Ryzen 9 9900X",
+                        price: 449.00,
+                        watts: 120,
+                        socket: "AM5",
+                        brand: "amd",
+                        isSelected: false,
+                        badge: { type: "primary", text: "CREATOR PICK" },
+                        displayPrice: "$449.00",
+                        title: "AMD Ryzen™ 9 9900X 12-Core 24-Thread",
+                        chips: ["12C / 24T", "5.6 GHz Boost", "120W TDP", "AM5 Socket"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Compatible" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-4",
+                        category: "cpu",
+                        dataName: "AMD Ryzen 7 9700X",
+                        price: 359.00,
+                        watts: 65,
+                        socket: "AM5",
+                        brand: "amd",
+                        isSelected: false,
+                        badge: { type: "success", text: "65W EFFICIENCY" },
+                        displayPrice: "$359.00",
+                        title: "AMD Ryzen™ 7 9700X 8-Core 16-Thread",
+                        chips: ["8C / 16T", "5.5 GHz Boost", "65W TDP", "AM5 Socket"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Compatible" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-5",
+                        category: "cpu",
+                        dataName: "AMD Ryzen 5 7600X",
+                        price: 199.00,
+                        watts: 105,
+                        socket: "AM5",
+                        brand: "amd",
+                        isSelected: false,
+                        badge: { type: "warning", text: "SWEET VALUE" },
+                        displayPrice: "$199.00",
+                        title: "AMD Ryzen™ 5 7600X 6-Core 12-Thread",
+                        chips: ["6C / 12T", "5.3 GHz Boost", "105W TDP", "AM5 Socket"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Compatible" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-6",
+                        category: "cpu",
+                        dataName: "Intel Core Ultra 9 285K",
+                        price: 589.00,
+                        watts: 125,
+                        socket: "LGA1851",
+                        brand: "intel",
+                        isSelected: false,
+                        badge: { type: "accent", text: "ARROW LAKE FLAGSHIP" },
+                        displayPrice: "$589.00",
+                        title: "Intel® Core™ Ultra 9 285K 24-Core Desktop",
+                        chips: ["24C (8P+16E)", "5.7 GHz Boost", "125W Base", "LGA1851"],
+                        compatibility: { isMatch: false, text: "LGA1851 Socket" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-7",
+                        category: "cpu",
+                        dataName: "Intel Core Ultra 7 265K",
+                        price: 399.00,
+                        watts: 125,
+                        socket: "LGA1851",
+                        brand: "intel",
+                        isSelected: false,
+                        badge: { type: "primary", text: "HYBRID PERFORMANCE" },
+                        displayPrice: "$399.00",
+                        title: "Intel® Core™ Ultra 7 265K 20-Core Desktop",
+                        chips: ["20C (8P+12E)", "5.5 GHz Boost", "125W Base", "LGA1851"],
+                        compatibility: { isMatch: false, text: "LGA1851 Socket" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-8",
+                        category: "cpu",
+                        dataName: "Intel Core i7-14700K",
+                        price: 369.00,
+                        watts: 125,
+                        socket: "LGA1700",
+                        brand: "intel",
+                        isSelected: false,
+                        badge: { type: "success", text: "RAPTOR LAKE" },
+                        displayPrice: "$369.00",
+                        title: "Intel® Core™ i7-14700K 20-Core 28-Thread",
+                        chips: ["20C (8P+12E)", "5.6 GHz Boost", "125W TDP", "LGA1700"],
+                        compatibility: { isMatch: false, text: "LGA1700 Socket" },
+                        button: { text: "Select CPU", type: "outline" }
+                    },
+                    {
+                        id: "cpu-9",
+                        category: "cpu",
+                        dataName: "Intel Core i5-14600K",
+                        price: 269.00,
+                        watts: 125,
+                        socket: "LGA1700",
+                        brand: "intel",
+                        isSelected: false,
+                        badge: { type: "warning", text: "MID-TIER KING" },
+                        displayPrice: "$269.00",
+                        title: "Intel® Core™ i5-14600K 14-Core 20-Thread",
+                        chips: ["14C (6P+8E)", "5.3 GHz Boost", "125W TDP", "LGA1700"],
+                        compatibility: { isMatch: false, text: "LGA1700 Socket" },
+                        button: { text: "Select CPU", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 2: MOTHERBOARD
+            // ==========================================
+            {
+                id: "stage-mobo",
+                stepNumber: 2,
+                title: "Motherboard",
+                hint: "AM5 • LGA1851 • LGA1700 Chipsets",
+                availableCount: "9 boards available",
+                status: { id: "status-mobo", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search motherboards (e.g. B650, X870, Z890, Wi-Fi 7)...",
+                    pills: [
+                        { group: "socket", value: "all", label: "All Sockets", isActive: true },
+                        { group: "socket", value: "am5", label: "AM5 (AMD)", isActive: false },
+                        { group: "socket", value: "lga1851", label: "LGA1851 (Intel)", isActive: false },
+                        { group: "socket", value: "lga1700", label: "LGA1700 (Intel)", isActive: false },
+                        { group: "form", value: "atx", label: "ATX", isActive: false },
+                        { group: "form", value: "matx", label: "Micro-ATX", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "mobo-1",
+                        category: "mobo",
+                        dataName: "MSI MAG B650 Tomahawk WiFi",
+                        price: 199.00,
+                        watts: 40,
+                        socket: "AM5",
+                        form: "atx",
+                        isSelected: true,
+                        badge: { type: "success", text: "BEST SELLER" },
+                        displayPrice: "$199.00",
+                        title: "MSI MAG B650 Tomahawk WiFi AM5 ATX",
+                        chips: ["AM5 Socket", "DDR5 7600+", "PCIe 5.0 M.2", "Wi-Fi 6E"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Socket Match" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "mobo-2",
+                        category: "mobo",
+                        dataName: "ASUS ROG Strix X870-E Gaming WiFi 7",
+                        price: 389.00,
+                        watts: 50,
+                        socket: "AM5",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "accent", text: "FLAGSHIP X870" },
+                        displayPrice: "$389.00",
+                        title: "ASUS ROG Strix X870-E Gaming WiFi 7 ATX",
+                        chips: ["AM5 Socket", "DDR5 8000+", "Dual USB4 40G", "Wi-Fi 7"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Socket Match" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-3",
+                        category: "mobo",
+                        dataName: "Gigabyte B650 AORUS Elite AX",
+                        price: 189.00,
+                        watts: 40,
+                        socket: "AM5",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "primary", text: "TOP VALUE" },
+                        displayPrice: "$189.00",
+                        title: "Gigabyte B650 AORUS Elite AX V2 ATX",
+                        chips: ["AM5 Socket", "DDR5 7200", "12+2+2 VRM", "Wi-Fi 6E"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Socket Match" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-4",
+                        category: "mobo",
+                        dataName: "ASRock B650M Pro RS WiFi",
+                        price: 149.00,
+                        watts: 35,
+                        socket: "AM5",
+                        form: "matx",
+                        isSelected: false,
+                        badge: { type: "warning", text: "COMPACT MATX" },
+                        displayPrice: "$149.00",
+                        title: "ASRock B650M Pro RS WiFi Micro-ATX",
+                        chips: ["AM5 Socket", "DDR5 7200+", "PCIe 5.0 M.2", "Micro-ATX"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Socket Match" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-5",
+                        category: "mobo",
+                        dataName: "ASUS ROG Crosshair X670E Hero",
+                        price: 599.00,
+                        watts: 50,
+                        socket: "AM5",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "accent", text: "EXTREME OC" },
+                        displayPrice: "$599.00",
+                        title: "ASUS ROG Crosshair X670E Hero Flagship ATX",
+                        chips: ["AM5 Socket", "18+2+2 Power", "PCIe 5.0 Slots", "Polymo Lighting"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Socket Match" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-6",
+                        category: "mobo",
+                        dataName: "ASUS ROG Maximus Z890 Hero",
+                        price: 649.00,
+                        watts: 50,
+                        socket: "LGA1851",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "accent", text: "LGA1851 HERO" },
+                        displayPrice: "$649.00",
+                        title: "ASUS ROG Maximus Z890 Hero Thunderbolt 4",
+                        chips: ["LGA1851", "DDR5 8400+", "Thunderbolt 4", "Wi-Fi 7"],
+                        compatibility: { isMatch: false, text: "Intel Socket" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-7",
+                        category: "mobo",
+                        dataName: "MSI MAG Z890 Tomahawk WiFi",
+                        price: 279.00,
+                        watts: 45,
+                        socket: "LGA1851",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "success", text: "Z890 VALUE" },
+                        displayPrice: "$279.00",
+                        title: "MSI MAG Z890 Tomahawk WiFi ATX",
+                        chips: ["LGA1851", "DDR5 8000+", "PCIe 5.0", "5G LAN"],
+                        compatibility: { isMatch: false, text: "Intel Socket" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-8",
+                        category: "mobo",
+                        dataName: "Gigabyte Z790 AORUS Master X",
+                        price: 399.00,
+                        watts: 50,
+                        socket: "LGA1700",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "primary", text: "Z790 PRO" },
+                        displayPrice: "$399.00",
+                        title: "Gigabyte Z790 AORUS Master X WiFi 7 ATX",
+                        chips: ["LGA1700", "DDR5 8266+", "10G LAN", "10 M.2 Slots"],
+                        compatibility: { isMatch: false, text: "Intel Socket" },
+                        button: { text: "Select Board", type: "outline" }
+                    },
+                    {
+                        id: "mobo-9",
+                        category: "mobo",
+                        dataName: "MSI PRO Z790-A MAX WiFi",
+                        price: 219.00,
+                        watts: 40,
+                        socket: "LGA1700",
+                        form: "atx",
+                        isSelected: false,
+                        badge: { type: "warning", text: "Z790 MID-TIER" },
+                        displayPrice: "$219.00",
+                        title: "MSI PRO Z790-A MAX WiFi ATX",
+                        chips: ["LGA1700", "DDR5 7200", "PCIe 5.0", "Wi-Fi 7"],
+                        compatibility: { isMatch: false, text: "Intel Socket" },
+                        button: { text: "Select Board", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 3: CPU COOLER
+            // ==========================================
+            {
+                id: "stage-cooler",
+                stepNumber: 3,
+                title: "CPU Cooler",
+                hint: "AIO Liquid • Dual-Tower Air",
+                availableCount: "8 coolers available",
+                status: { id: "status-cooler", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search coolers (e.g. Kraken, Liquid Freezer, Peerless Assassin)...",
+                    pills: [
+                        { group: "type", value: "all", label: "All Coolers", isActive: true },
+                        { group: "type", value: "aio", label: "AIO Liquid (360/240mm)", isActive: false },
+                        { group: "type", value: "air", label: "Air Coolers", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "cooler-1",
+                        category: "cooler",
+                        dataName: "NZXT Kraken Elite 360 RGB LCD",
+                        price: 279.00,
+                        watts: 15,
+                        type: "aio",
+                        isSelected: true,
+                        badge: { type: "accent", text: "PREMIUM LCD" },
+                        displayPrice: "$279.00",
+                        title: "NZXT Kraken Elite 360 RGB LCD Liquid Cooler",
+                        chips: ["360mm Radiator", "2.36\" 60Hz LCD", "F120 RGB Core", "AM5 & LGA1851"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "cooler-2",
+                        category: "cooler",
+                        dataName: "Corsair iCUE LINK Titan 360 RX",
+                        price: 249.00,
+                        watts: 18,
+                        type: "aio",
+                        isSelected: false,
+                        badge: { type: "success", text: "FLOWDRIVE PUMP" },
+                        displayPrice: "$249.00",
+                        title: "Corsair iCUE LINK Titan 360 RX RGB AIO",
+                        chips: ["360mm Radiator", "Single-Cable Hub", "RX120 Magnetic", "CapSwap System"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    },
+                    {
+                        id: "cooler-3",
+                        category: "cooler",
+                        dataName: "Arctic Liquid Freezer III 360",
+                        price: 129.00,
+                        watts: 12,
+                        type: "aio",
+                        isSelected: false,
+                        badge: { type: "primary", text: "BEST THERMAL VALUE" },
+                        displayPrice: "$129.00",
+                        title: "Arctic Liquid Freezer III 360 High-Pressure AIO",
+                        chips: ["38mm Thick Rad", "Integrated VRM Fan", "P12 PWM Fans", "Offset Mounting"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    },
+                    {
+                        id: "cooler-4",
+                        category: "cooler",
+                        dataName: "DeepCool LT720 360mm AIO",
+                        price: 119.00,
+                        watts: 14,
+                        type: "aio",
+                        isSelected: false,
+                        badge: { type: "warning", text: "INFINITY MIRROR" },
+                        displayPrice: "$119.00",
+                        title: "DeepCool LT720 360mm High-Performance AIO",
+                        chips: ["360mm Radiator", "4th Gen Dual-Pump", "FK120 FDB Fans", "Leak-Free Tech"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    },
+                    {
+                        id: "cooler-5",
+                        category: "cooler",
+                        dataName: "NZXT Kraken 240 RGB",
+                        price: 149.00,
+                        watts: 10,
+                        type: "aio",
+                        isSelected: false,
+                        badge: { type: "success", text: "COMPACT 240MM" },
+                        displayPrice: "$149.00",
+                        title: "NZXT Kraken 240 RGB Liquid CPU Cooler",
+                        chips: ["240mm Radiator", "1.54\" LCD Screen", "Dual F120 RGB", "Micro-ATX Fit"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    },
+                    {
+                        id: "cooler-6",
+                        category: "cooler",
+                        dataName: "Thermalright Peerless Assassin 120 SE",
+                        price: 38.00,
+                        watts: 5,
+                        type: "air",
+                        isSelected: false,
+                        badge: { type: "warning", text: "LEGENDARY AIR VALUE" },
+                        displayPrice: "$38.00",
+                        title: "Thermalright Peerless Assassin 120 SE Dual Tower",
+                        chips: ["Dual 120mm Fans", "6 Heatpipes", "245W TDP Rated", "Zero Pump Noise"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    },
+                    {
+                        id: "cooler-7",
+                        category: "cooler",
+                        dataName: "Noctua NH-D15 chromax.black",
+                        price: 119.00,
+                        watts: 6,
+                        type: "air",
+                        isSelected: false,
+                        badge: { type: "primary", text: "WHISPER QUIET" },
+                        displayPrice: "$119.00",
+                        title: "Noctua NH-D15 chromax.black Dual-Tower Air Cooler",
+                        chips: ["Dual NF-A15 140mm", "SecuFirm2 System", "6-Yr Warranty", "Matte Black"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    },
+                    {
+                        id: "cooler-8",
+                        category: "cooler",
+                        dataName: "be quiet! Dark Rock Pro 5",
+                        price: 89.00,
+                        watts: 6,
+                        type: "air",
+                        isSelected: false,
+                        badge: { type: "success", text: "GERMAN ACOUSTICS" },
+                        displayPrice: "$89.00",
+                        title: "be quiet! Dark Rock Pro 5 Silent Dual-Tower",
+                        chips: ["270W TDP Capable", "Silent Wings Fans", "Speed Switch", "Stealth Top Cover"],
+                        compatibility: { isMatch: true, text: "✓ AM5 Bracket Included" },
+                        button: { text: "Select Cooler", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 4: MEMORY (RAM)
+            // ==========================================
+            {
+                id: "stage-ram",
+                stepNumber: 4,
+                title: "Memory (RAM)",
+                hint: "DDR5 Dual-Channel • EXPO & XMP Ready",
+                availableCount: "9 memory kits available",
+                status: { id: "status-ram", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search RAM (e.g. 32GB, 64GB, 6000MHz, Dominator)...",
+                    pills: [
+                        { group: "capacity", value: "all", label: "All Capacities", isActive: true },
+                        { group: "capacity", value: "32gb", label: "32GB (2x16GB)", isActive: false },
+                        { group: "capacity", value: "64gb", label: "64GB (2x32GB)", isActive: false },
+                        { group: "capacity", value: "96gb", label: "96GB (2x48GB)", isActive: false },
+                        { group: "speed", value: "6000", label: "6000 MT/s", isActive: false },
+                        { group: "speed", value: "7200", label: "7200 MT/s", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "ram-1",
+                        category: "ram",
+                        dataName: "G.Skill Trident Z5 RGB 32GB DDR5 6000",
+                        price: 119.00,
+                        watts: 15,
+                        capacity: "32gb",
+                        speed: "6000",
+                        isSelected: true,
+                        badge: { type: "success", text: "EXPO READY" },
+                        displayPrice: "$119.00",
+                        title: "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5 6000 CL30",
+                        chips: ["32GB (2x16GB)", "6000 MT/s", "CL30 Low Latency", "AMD EXPO / XMP"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "ram-2",
+                        category: "ram",
+                        dataName: "Corsair Dominator Titanium 64GB DDR5 7200",
+                        price: 249.00,
+                        watts: 20,
+                        capacity: "64gb",
+                        speed: "7200",
+                        isSelected: false,
+                        badge: { type: "accent", text: "CREATOR 64GB" },
+                        displayPrice: "$249.00",
+                        title: "Corsair Dominator Titanium 64GB (2x32GB) DDR5 7200",
+                        chips: ["64GB (2x32GB)", "7200 MT/s", "CL34 Timing", "Forged Aluminum"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-3",
+                        category: "ram",
+                        dataName: "Corsair Vengeance RGB 32GB DDR5 6000",
+                        price: 109.00,
+                        watts: 15,
+                        capacity: "32gb",
+                        speed: "6000",
+                        isSelected: false,
+                        badge: { type: "primary", text: "BEST SELLER" },
+                        displayPrice: "$109.00",
+                        title: "Corsair Vengeance RGB 32GB (2x16GB) DDR5 6000 CL30",
+                        chips: ["32GB (2x16GB)", "6000 MT/s", "CL30 Low-Latency", "Ten-Zone RGB"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-4",
+                        category: "ram",
+                        dataName: "TeamGroup T-Force Delta RGB 32GB DDR5 6400",
+                        price: 115.00,
+                        watts: 15,
+                        capacity: "32gb",
+                        speed: "6400",
+                        isSelected: false,
+                        badge: { type: "warning", text: "SPEED DEMON" },
+                        displayPrice: "$115.00",
+                        title: "TeamGroup T-Force Delta RGB 32GB DDR5 6400 CL32",
+                        chips: ["32GB (2x16GB)", "6400 MT/s", "CL32 Timing", "120° Wide Angle"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-5",
+                        category: "ram",
+                        dataName: "Kingston Fury Beast 32GB DDR5 5600",
+                        price: 95.00,
+                        watts: 12,
+                        capacity: "32gb",
+                        speed: "5600",
+                        isSelected: false,
+                        badge: { type: "success", text: "PLUG & PLAY" },
+                        displayPrice: "$95.00",
+                        title: "Kingston Fury Beast 32GB (2x16GB) DDR5 5600 CL36",
+                        chips: ["32GB (2x16GB)", "5600 MT/s", "Low-Profile Heat", "JEDEC Stable"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-6",
+                        category: "ram",
+                        dataName: "G.Skill Ripjaws S5 64GB DDR5 6000",
+                        price: 199.00,
+                        watts: 20,
+                        capacity: "64gb",
+                        speed: "6000",
+                        isSelected: false,
+                        badge: { type: "primary", text: "STEALTH 64GB" },
+                        displayPrice: "$199.00",
+                        title: "G.Skill Ripjaws S5 64GB (2x32GB) DDR5 6000 CL30",
+                        chips: ["64GB (2x32GB)", "6000 MT/s", "33mm Low Profile", "Non-RGB Stealth"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-7",
+                        category: "ram",
+                        dataName: "Corsair Dominator Titanium 96GB DDR5 6600",
+                        price: 389.00,
+                        watts: 25,
+                        capacity: "96gb",
+                        speed: "6600",
+                        isSelected: false,
+                        badge: { type: "accent", text: "ULTIMATE 96GB" },
+                        displayPrice: "$389.00",
+                        title: "Corsair Dominator Titanium 96GB (2x48GB) DDR5 6600",
+                        chips: ["96GB (2x48GB)", "6600 MT/s", "24GB Die Density", "Workstation RAM"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-8",
+                        category: "ram",
+                        dataName: "G.Skill Trident Z5 Neo 32GB DDR5 6000",
+                        price: 125.00,
+                        watts: 15,
+                        capacity: "32gb",
+                        speed: "6000",
+                        isSelected: false,
+                        badge: { type: "success", text: "AM5 OPTIMIZED" },
+                        displayPrice: "$125.00",
+                        title: "G.Skill Trident Z5 Neo RGB 32GB (2x16GB) DDR5 6000",
+                        chips: ["32GB (2x16GB)", "6000 MT/s", "CL30-38-38-96", "Ryzen EXPO Tuned"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    },
+                    {
+                        id: "ram-9",
+                        category: "ram",
+                        dataName: "Crucial Pro 32GB DDR5 5600",
+                        price: 84.00,
+                        watts: 10,
+                        capacity: "32gb",
+                        speed: "5600",
+                        isSelected: false,
+                        badge: { type: "warning", text: "BUDGET PICK" },
+                        displayPrice: "$84.00",
+                        title: "Crucial Pro 32GB (2x16GB) DDR5 5600 UDIMM",
+                        chips: ["32GB (2x16GB)", "5600 MT/s", "Black Anodized", "Plug & Play"],
+                        compatibility: { isMatch: true, text: "✓ DDR5 Motherboard Match" },
+                        button: { text: "Select RAM", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 5: GRAPHICS CARD (GPU)
+            // ==========================================
+            {
+                id: "stage-gpu",
+                stepNumber: 5,
+                title: "Graphics Card (GPU)",
+                hint: "NVIDIA RTX 50 & 40 Series • AMD Radeon",
+                availableCount: "9 GPUs available",
+                status: { id: "status-gpu", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search GPUs (e.g. RTX 5080, 5070, RX 7900 XTX, 16GB)...",
+                    pills: [
+                        { group: "brand", value: "all", label: "All GPUs", isActive: true },
+                        { group: "brand", value: "rtx50", label: "RTX 50-Series", isActive: false },
+                        { group: "brand", value: "rtx40", label: "RTX 40-Series", isActive: false },
+                        { group: "brand", value: "radeon", label: "AMD Radeon", isActive: false },
+                        { group: "vram", value: "16gb", label: "16GB+ VRAM", isActive: false },
+                        { group: "vram", value: "12gb", label: "12GB VRAM", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "gpu-1",
+                        category: "gpu",
+                        dataName: "NVIDIA RTX 5070 12GB",
+                        price: 549.00,
+                        watts: 220,
+                        length: 280,
+                        brand: "rtx50",
+                        vram: "12gb",
+                        isSelected: true,
+                        badge: { type: "warning", text: "SWEET SPOT" },
+                        displayPrice: "$549.00",
+                        title: "NVIDIA GeForce RTX 5070 12GB GDDR7",
+                        chips: ["12GB GDDR7", "DLSS 4.0", "220W TGP", "280mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (280mm < 435mm)" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "gpu-2",
+                        category: "gpu",
+                        dataName: "NVIDIA RTX 5070 Ti 16GB",
+                        price: 749.00,
+                        watts: 285,
+                        length: 305,
+                        brand: "rtx50",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "success", text: "1440P ULTRA KING" },
+                        displayPrice: "$749.00",
+                        title: "NVIDIA GeForce RTX 5070 Ti 16GB GDDR7",
+                        chips: ["16GB GDDR7", "DLSS 4.0 Ultra", "285W TGP", "305mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (305mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-3",
+                        category: "gpu",
+                        dataName: "ASUS ROG Strix RTX 5080 16GB",
+                        price: 999.00,
+                        watts: 360,
+                        length: 336,
+                        brand: "rtx50",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "accent", text: "FLAGSHIP 4K" },
+                        displayPrice: "$999.00",
+                        title: "ASUS ROG Strix GeForce RTX 5080 16GB GDDR7",
+                        chips: ["16GB GDDR7", "Blackwell 4K", "360W TGP", "336mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (336mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-4",
+                        category: "gpu",
+                        dataName: "MSI Gaming X Trio RTX 5080 16GB",
+                        price: 1049.00,
+                        watts: 360,
+                        length: 330,
+                        brand: "rtx50",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "accent", text: "FACTORY OVERCLOCK" },
+                        displayPrice: "$1049.00",
+                        title: "MSI Gaming X Trio RTX 5080 16GB GDDR7",
+                        chips: ["16GB GDDR7", "Tri-Frozr 3 Fan", "360W TGP", "330mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (330mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-5",
+                        category: "gpu",
+                        dataName: "Gigabyte RTX 4070 Ti Super 16GB",
+                        price: 789.00,
+                        watts: 285,
+                        length: 300,
+                        brand: "rtx40",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "primary", text: "16GB VRAM PRO" },
+                        displayPrice: "$789.00",
+                        title: "Gigabyte GeForce RTX 4070 Ti Super 16GB",
+                        chips: ["16GB GDDR6X", "DLSS 3.5 & Frame Gen", "285W TGP", "300mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (300mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-6",
+                        category: "gpu",
+                        dataName: "Sapphire Nitro+ RX 7900 XTX 24GB",
+                        price: 899.00,
+                        watts: 355,
+                        length: 320,
+                        brand: "radeon",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "error", text: "24GB VRAM BEAST" },
+                        displayPrice: "$899.00",
+                        title: "Sapphire Nitro+ AMD Radeon RX 7900 XTX 24GB",
+                        chips: ["24GB GDDR6", "Vapor-X Cooling", "355W TGP", "320mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (320mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-7",
+                        category: "gpu",
+                        dataName: "PowerColor Hellhound RX 7800 XT 16GB",
+                        price: 489.00,
+                        watts: 263,
+                        length: 322,
+                        brand: "radeon",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "success", text: "1440P VALUE PICK" },
+                        displayPrice: "$489.00",
+                        title: "PowerColor Hellhound AMD Radeon RX 7800 XT 16GB",
+                        chips: ["16GB GDDR6", "Dual BIOS", "263W TGP", "322mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (322mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-8",
+                        category: "gpu",
+                        dataName: "Zotac Gaming RTX 4060 Ti 16GB",
+                        price: 449.00,
+                        watts: 165,
+                        length: 225,
+                        brand: "rtx40",
+                        vram: "16gb",
+                        isSelected: false,
+                        badge: { type: "warning", text: "COMPACT 16GB" },
+                        displayPrice: "$449.00",
+                        title: "Zotac Gaming GeForce RTX 4060 Ti 16GB Twin Edge",
+                        chips: ["16GB GDDR6", "Dual Fan Compact", "165W TGP", "225mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (225mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    },
+                    {
+                        id: "gpu-9",
+                        category: "gpu",
+                        dataName: "ASUS Dual RTX 4060 8GB",
+                        price: 299.00,
+                        watts: 115,
+                        length: 227,
+                        brand: "rtx40",
+                        vram: "8gb",
+                        isSelected: false,
+                        badge: { type: "primary", text: "1080P BUDGET" },
+                        displayPrice: "$299.00",
+                        title: "ASUS Dual GeForce RTX 4060 8GB GDDR6",
+                        chips: ["8GB GDDR6", "Axial-Tech Fans", "115W TGP", "227mm Length"],
+                        compatibility: { isMatch: true, text: "✓ Fits Case (227mm < 435mm)" },
+                        button: { text: "Select GPU", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 6: STORAGE (NVMe SSD)
+            // ==========================================
+            {
+                id: "stage-ssd",
+                stepNumber: 6,
+                title: "Storage (PCIe NVMe SSD)",
+                hint: "PCIe Gen5 & Gen4 M.2 Solid State Drives",
+                availableCount: "8 SSDs available",
+                status: { id: "status-ssd", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search SSDs (e.g. 990 PRO, Gen5, 2TB, 4TB)...",
+                    pills: [
+                        { group: "gen", value: "all", label: "All Generations", isActive: true },
+                        { group: "gen", value: "gen5", label: "PCIe Gen5 (14,500 MB/s)", isActive: false },
+                        { group: "gen", value: "gen4", label: "PCIe Gen4 (7,450 MB/s)", isActive: false },
+                        { group: "cap", value: "2tb", label: "2TB", isActive: false },
+                        { group: "cap", value: "4tb", label: "4TB", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "ssd-1",
+                        category: "ssd",
+                        dataName: "Samsung 990 EVO Plus 2TB",
+                        price: 149.00,
+                        watts: 8,
+                        gen: "gen5",
+                        capacity: "2tb",
+                        isSelected: true,
+                        badge: { type: "success", text: "FAST 2TB GEN5" },
+                        displayPrice: "$149.00",
+                        title: "Samsung 990 EVO Plus 2TB PCIe Gen5 NVMe",
+                        chips: ["14,500 MB/s Read", "2TB M.2 2280", "DirectStorage 1.2", "V-NAND V8"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "ssd-2",
+                        category: "ssd",
+                        dataName: "Samsung 990 EVO Plus 4TB",
+                        price: 289.00,
+                        watts: 10,
+                        gen: "gen5",
+                        capacity: "4tb",
+                        isSelected: false,
+                        badge: { type: "accent", text: "MASSIVE 4TB" },
+                        displayPrice: "$289.00",
+                        title: "Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe",
+                        chips: ["14,500 MB/s Read", "4TB Capacity", "2400 TBW Lifespan", "5-Yr Warranty"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    },
+                    {
+                        id: "ssd-3",
+                        category: "ssd",
+                        dataName: "Crucial T705 2TB PCIe 5.0 Heatsink",
+                        price: 189.00,
+                        watts: 11,
+                        gen: "gen5",
+                        capacity: "2tb",
+                        isSelected: false,
+                        badge: { type: "warning", text: "MAX SPEED GEN5" },
+                        displayPrice: "$189.00",
+                        title: "Crucial T705 2TB PCIe 5.0 with Premium Heatsink",
+                        chips: ["14,500 MB/s Read", "Copper Heatsink", "Phison E26", "Micron 232-Layer"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    },
+                    {
+                        id: "ssd-4",
+                        category: "ssd",
+                        dataName: "WD_BLACK SN850X 2TB NVMe",
+                        price: 139.00,
+                        watts: 7,
+                        gen: "gen4",
+                        capacity: "2tb",
+                        isSelected: false,
+                        badge: { type: "primary", text: "GAMER FAVORITE" },
+                        displayPrice: "$139.00",
+                        title: "WD_BLACK SN850X 2TB PCIe Gen4 NVMe M.2",
+                        chips: ["7,300 MB/s Read", "Game Mode 2.0", "Low Latency", "2TB Capacity"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    },
+                    {
+                        id: "ssd-5",
+                        category: "ssd",
+                        dataName: "Samsung 990 PRO 2TB with Heatsink",
+                        price: 159.00,
+                        watts: 8,
+                        gen: "gen4",
+                        capacity: "2tb",
+                        isSelected: false,
+                        badge: { type: "success", text: "PRO HEATSINK" },
+                        displayPrice: "$159.00",
+                        title: "Samsung 990 PRO 2TB PCIe Gen4 with Heatsink",
+                        chips: ["7,450 MB/s Read", "Integrated Heatsink", "Pascal Controller", "PS5 Compatible"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    },
+                    {
+                        id: "ssd-6",
+                        category: "ssd",
+                        dataName: "Kingston KC3000 2TB NVMe",
+                        price: 129.00,
+                        watts: 7,
+                        gen: "gen4",
+                        capacity: "2tb",
+                        isSelected: false,
+                        badge: { type: "warning", text: "VALUE GEN4" },
+                        displayPrice: "$129.00",
+                        title: "Kingston KC3000 2TB PCIe Gen4 NVMe M.2",
+                        chips: ["7,000 MB/s Read", "Graphene Spreader", "1600 TBW", "2TB Storage"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    },
+                    {
+                        id: "ssd-7",
+                        category: "ssd",
+                        dataName: "Crucial P3 Plus 1TB NVMe",
+                        price: 64.00,
+                        watts: 5,
+                        gen: "gen4",
+                        capacity: "1tb",
+                        isSelected: false,
+                        badge: { type: "primary", text: "BUDGET 1TB" },
+                        displayPrice: "$64.00",
+                        title: "Crucial P3 Plus 1TB PCIe Gen4 NVMe M.2",
+                        chips: ["5,000 MB/s Read", "1TB Capacity", "Affordable OS Drive", "Gen4 Speed"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    },
+                    {
+                        id: "ssd-8",
+                        category: "ssd",
+                        dataName: "Seagate FireCuda 530 4TB NVMe",
+                        price: 329.00,
+                        watts: 9,
+                        gen: "gen4",
+                        capacity: "4tb",
+                        isSelected: false,
+                        badge: { type: "accent", text: "ENDURANCE 4TB" },
+                        displayPrice: "$329.00",
+                        title: "Seagate FireCuda 530 4TB PCIe Gen4 NVMe",
+                        chips: ["7,300 MB/s Read", "5100 TBW Extreme", "Rescue Recovery", "4TB Workstation"],
+                        compatibility: { isMatch: true, text: "✓ M.2 Slot Compatible" },
+                        button: { text: "Select SSD", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 7: POWER SUPPLY (PSU)
+            // ==========================================
+            {
+                id: "stage-psu",
+                stepNumber: 7,
+                title: "Power Supply (PSU)",
+                hint: "ATX 3.1 • 80-Plus Gold & Platinum • 12V-2x6 Cable",
+                availableCount: "8 PSUs available",
+                status: { id: "status-psu", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search PSUs (e.g. 850W, 1000W, RM850x, Seasonic)...",
+                    pills: [
+                        { group: "wattage", value: "all", label: "All Wattages", isActive: true },
+                        { group: "wattage", value: "1000w", label: "1000W+", isActive: false },
+                        { group: "wattage", value: "850w", label: "850W", isActive: false },
+                        { group: "wattage", value: "750w", label: "750W", isActive: false },
+                        { group: "wattage", value: "650w", label: "650W", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "psu-1",
+                        category: "psu",
+                        dataName: "Corsair RM850x 850W Gold ATX 3.1",
+                        price: 139.00,
+                        capacity: 850,
+                        wattage: "850w",
+                        isSelected: true,
+                        badge: { type: "success", text: "850 WATTS" },
+                        displayPrice: "$139.00",
+                        title: "Corsair RM850x 850W 80+ Gold Modular ATX 3.1",
+                        chips: ["850W Output", "80+ Gold", "12V-2x6 GPU Cable", "Zero RPM Fan"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "psu-2",
+                        category: "psu",
+                        dataName: "ASUS ROG Thor 1000W Platinum II",
+                        price: 329.00,
+                        capacity: 1000,
+                        wattage: "1000w",
+                        isSelected: false,
+                        badge: { type: "accent", text: "1000W PLATINUM" },
+                        displayPrice: "$329.00",
+                        title: "ASUS ROG Thor 1000W Platinum II Modular PSU",
+                        chips: ["1000W Output", "80+ Platinum", "OLED Power Display", "10-Yr Warranty"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    },
+                    {
+                        id: "psu-3",
+                        category: "psu",
+                        dataName: "Seasonic Vertex GX-1000 ATX 3.1",
+                        price: 189.00,
+                        capacity: 1000,
+                        wattage: "1000w",
+                        isSelected: false,
+                        badge: { type: "primary", text: "TIER-1 SEASONIC" },
+                        displayPrice: "$189.00",
+                        title: "Seasonic Vertex GX-1000 1000W 80+ Gold ATX 3.1",
+                        chips: ["1000W Gold", "Native PCIe 5.1", "135mm FDB Fan", "12-Yr Warranty"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    },
+                    {
+                        id: "psu-4",
+                        category: "psu",
+                        dataName: "be quiet! Straight Power 12 850W",
+                        price: 159.00,
+                        capacity: 850,
+                        wattage: "850w",
+                        isSelected: false,
+                        badge: { type: "success", text: "SILENT PLATINUM" },
+                        displayPrice: "$159.00",
+                        title: "be quiet! Straight Power 12 850W Platinum ATX 3.1",
+                        chips: ["850W Output", "80+ Platinum 94%", "Silent Wings 135mm", "Single-Rail 12V"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    },
+                    {
+                        id: "psu-5",
+                        category: "psu",
+                        dataName: "Corsair RM1000x 1000W Gold",
+                        price: 179.00,
+                        capacity: 1000,
+                        wattage: "1000w",
+                        isSelected: false,
+                        badge: { type: "accent", text: "HIGH CAPACITY" },
+                        displayPrice: "$179.00",
+                        title: "Corsair RM1000x 1000W 80+ Gold Modular ATX 3.1",
+                        chips: ["1000W Gold", "105°C Japanese Caps", "Magnetic Levitation", "10-Yr Warranty"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    },
+                    {
+                        id: "psu-6",
+                        category: "psu",
+                        dataName: "MSI MAG A750GL 750W Gold",
+                        price: 99.00,
+                        capacity: 750,
+                        wattage: "750w",
+                        isSelected: false,
+                        badge: { type: "warning", text: "COMPACT 140MM" },
+                        displayPrice: "$99.00",
+                        title: "MSI MAG A750GL 750W 80+ Gold Modular ATX 3.0",
+                        chips: ["750W Output", "80+ Gold", "Dual-Color 16-Pin", "Compact Depth"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    },
+                    {
+                        id: "psu-7",
+                        category: "psu",
+                        dataName: "Corsair RM750e 750W Gold",
+                        price: 89.00,
+                        capacity: 750,
+                        wattage: "750w",
+                        isSelected: false,
+                        badge: { type: "primary", text: "BUDGET GOLD" },
+                        displayPrice: "$89.00",
+                        title: "Corsair RM750e 750W 80+ Gold Modular ATX 3.0",
+                        chips: ["750W Output", "80+ Gold Rated", "Low Noise Level", "7-Yr Warranty"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    },
+                    {
+                        id: "psu-8",
+                        category: "psu",
+                        dataName: "Seasonic Focus GX-650 650W",
+                        price: 85.00,
+                        capacity: 650,
+                        wattage: "650w",
+                        isSelected: false,
+                        badge: { type: "success", text: "650W VALUE" },
+                        displayPrice: "$85.00",
+                        title: "Seasonic Focus GX-650 650W 80+ Gold Modular",
+                        chips: ["650W Gold", "Fluid Dynamic Bearing", "Cable-Free Design", "10-Yr Warranty"],
+                        compatibility: { isMatch: true, text: "✓ Exceeds 415W System Load" },
+                        button: { text: "Select PSU", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 8: PC CASE (CHASSIS)
+            // ==========================================
+            {
+                id: "stage-case",
+                stepNumber: 8,
+                title: "PC Case (Chassis)",
+                hint: "Dual-Chamber Panoramic • High Airflow Mid-Tower",
+                availableCount: "8 cases available",
+                status: { id: "status-case", text: "Selected ✓", isSelected: true },
+                filters: {
+                    searchPlaceholder: "Search cases (e.g. H9 Flow, Fractal North, O11 Vision, 4000D)...",
+                    pills: [
+                        { group: "style", value: "all", label: "All Styles", isActive: true },
+                        { group: "style", value: "dual", label: "Panoramic Dual-Chamber", isActive: false },
+                        { group: "style", value: "airflow", label: "High-Airflow Mesh", isActive: false },
+                        { group: "style", value: "itx", label: "Mini-ITX SFF", isActive: false }
+                    ]
+                },
+                components: [
+                    {
+                        id: "case-1",
+                        category: "case",
+                        dataName: "NZXT H9 Flow Panoramic Glass",
+                        price: 159.00,
+                        gpuClearance: 435,
+                        style: "dual",
+                        isSelected: true,
+                        badge: { type: "success", text: "DUAL CHAMBER" },
+                        displayPrice: "$159.00",
+                        title: "NZXT H9 Flow Dual-Chamber Panoramic Glass ATX Case",
+                        chips: ["ATX Support", "Up to 360mm Rad", "435mm GPU Clearance", "Mesh Top Panel"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Selected ✓", type: "primary" }
+                    },
+                    {
+                        id: "case-2",
+                        category: "case",
+                        dataName: "Fractal Design North Charcoal Mesh",
+                        price: 139.00,
+                        gpuClearance: 355,
+                        style: "airflow",
+                        isSelected: false,
+                        badge: { type: "accent", text: "REAL WALNUT WOOD" },
+                        displayPrice: "$139.00",
+                        title: "Fractal Design North Charcoal Black Mesh ATX Case",
+                        chips: ["Real Walnut Front", "355mm GPU Space", "Dual Aspect 140mm", "Fine Mesh Side"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Select Case", type: "outline" }
+                    },
+                    {
+                        id: "case-3",
+                        category: "case",
+                        dataName: "Lian Li O11 Vision Chrome",
+                        price: 139.00,
+                        gpuClearance: 455,
+                        style: "dual",
+                        isSelected: false,
+                        badge: { type: "primary", text: "TRIPLE GLASS" },
+                        displayPrice: "$139.00",
+                        title: "Lian Li O11 Vision Chrome Seamless Glass ATX Case",
+                        chips: ["Seamless 3-Sided Glass", "455mm GPU Space", "Dual 360mm Rads", "Mirror Finish"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Select Case", type: "outline" }
+                    },
+                    {
+                        id: "case-4",
+                        category: "case",
+                        dataName: "Corsair 4000D Airflow High-Airflow",
+                        price: 89.00,
+                        gpuClearance: 360,
+                        style: "airflow",
+                        isSelected: false,
+                        badge: { type: "success", text: "AIRFLOW CLASSIC" },
+                        displayPrice: "$89.00",
+                        title: "Corsair 4000D Airflow High-Airflow Mid-Tower ATX",
+                        chips: ["RapidRoute Cables", "360mm Rad Space", "Dual AirGuide Fans", "Steel Front Panel"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Select Case", type: "outline" }
+                    },
+                    {
+                        id: "case-5",
+                        category: "case",
+                        dataName: "Hyte Y70 Touch Infinite Panoramic",
+                        price: 379.00,
+                        gpuClearance: 422,
+                        style: "dual",
+                        isSelected: false,
+                        badge: { type: "accent", text: "4K TOUCHSCREEN" },
+                        displayPrice: "$379.00",
+                        title: "Hyte Y70 Touch Infinite Panoramic ATX Chassis",
+                        chips: ["14.5\" 4K 60Hz Display", "PCIe 4.0 Luxury Riser", "422mm GPU Space", "Cold Floor Cooling"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Select Case", type: "outline" }
+                    },
+                    {
+                        id: "case-6",
+                        category: "case",
+                        dataName: "Lian Li LANCOOL 216 RGB",
+                        price: 99.00,
+                        gpuClearance: 392,
+                        style: "airflow",
+                        isSelected: false,
+                        badge: { type: "warning", text: "DUAL 160MM FANS" },
+                        displayPrice: "$99.00",
+                        title: "Lian Li LANCOOL 216 RGB High-Airflow Mid-Tower",
+                        chips: ["Dual 160mm ARGB Fans", "392mm GPU Space", "Continuous Mesh", "Rear PCIe Fan Bracket"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Select Case", type: "outline" }
+                    },
+                    {
+                        id: "case-7",
+                        category: "case",
+                        dataName: "Fractal Design Terra Jade SFF",
+                        price: 179.00,
+                        gpuClearance: 322,
+                        style: "itx",
+                        isSelected: false,
+                        badge: { type: "primary", text: "PREMIUM SFF" },
+                        displayPrice: "$179.00",
+                        title: "Fractal Design Terra Jade Anodized Mini-ITX Case",
+                        chips: ["10.4L SFF Volume", "Real Walnut Accent", "PCIe 4.0 Riser Cable", "Micro-Footprint"],
+                        compatibility: { isMatch: false, text: "Mini-ITX Only" },
+                        button: { text: "Select Case", type: "outline" }
+                    },
+                    {
+                        id: "case-8",
+                        category: "case",
+                        dataName: "NZXT H5 Flow Compact ATX",
+                        price: 84.00,
+                        gpuClearance: 365,
+                        style: "airflow",
+                        isSelected: false,
+                        badge: { type: "success", text: "COMPACT VALUE" },
+                        displayPrice: "$84.00",
+                        title: "NZXT H5 Flow Compact High-Airflow ATX Case",
+                        chips: ["Dedicated GPU Air Duct", "365mm GPU Space", "Perforated Panels", "Ultra-Clean Cables"],
+                        compatibility: { isMatch: true, text: "✓ Fits ATX Motherboard" },
+                        button: { text: "Select Case", type: "outline" }
+                    }
+                ]
+            },
+
+            // ==========================================
+            // STAGE 9: CASE FANS & CUSTOM EXTRAS
+            // ==========================================
+            {
+                id: "stage-extras",
+                stepNumber: 9,
+                title: "Case Fans & Custom Accessories (Optional)",
+                hint: "RGB Fan Kits • Custom Sleeved Cables • Acoustic Mats",
+                availableCount: "6 items available",
+                status: { id: "status-extras", text: "Optional", isSelected: false },
+                filters: null, // No search/pills present in Stage 9 HTML
+                components: [
+                    {
+                        id: "extra-1",
+                        category: "extras",
+                        dataName: "Lian Li UNI FAN TL LCD 120 (3-Pack)",
+                        price: 139.00,
+                        watts: 10,
+                        isSelected: false,
+                        badge: { type: "accent", text: "LCD SCREEN FANS" },
+                        displayPrice: "$139.00",
+                        title: "Lian Li UNI FAN TL LCD 120 Wireless 3-Pack",
+                        chips: ["1.6\" IPS LCD Display", "Wireless Chain Link", "L-Connect 3 Control"],
+                        compatibility: null,
+                        button: { text: "Add Fans", type: "outline" }
+                    },
+                    {
+                        id: "extra-2",
+                        category: "extras",
+                        dataName: "Corsair iCUE LINK QX120 RGB (3-Pack)",
+                        price: 119.00,
+                        watts: 10,
+                        isSelected: false,
+                        badge: { type: "success", text: "SINGLE CABLE LINK" },
+                        displayPrice: "$119.00",
+                        title: "Corsair iCUE LINK QX120 RGB 3-Pack with Hub",
+                        chips: ["34 RGB LEDs Per Fan", "Magnetic Dome Bearing", "iCUE Link Hub"],
+                        compatibility: null,
+                        button: { text: "Add Fans", type: "outline" }
+                    },
+                    {
+                        id: "extra-3",
+                        category: "extras",
+                        dataName: "Noctua NF-A12x25 chromax (120mm)",
+                        price: 34.00,
+                        watts: 2,
+                        isSelected: false,
+                        badge: { type: "primary", text: "REFERENCE FAN" },
+                        displayPrice: "$34.00",
+                        title: "Noctua NF-A12x25 PWM chromax.black 120mm Fan",
+                        chips: ["Sterrox® LCP Material", "0.5mm Tip Clearance", "Ultra-Quiet 2000 RPM"],
+                        compatibility: null,
+                        button: { text: "Add Fan", type: "outline" }
+                    },
+                    {
+                        id: "extra-4",
+                        category: "extras",
+                        dataName: "Arctic P12 Max 120mm (5-Pack)",
+                        price: 39.00,
+                        watts: 6,
+                        isSelected: false,
+                        badge: { type: "warning", text: "BEST VALUE PACK" },
+                        displayPrice: "$39.00",
+                        title: "Arctic P12 Max High-Pressure 120mm 5-Pack",
+                        chips: ["3300 RPM High Static", "0dB Zero RPM Mode", "Dual Ball Bearing"],
+                        compatibility: null,
+                        button: { text: "Add Fans", type: "outline" }
+                    },
+                    {
+                        id: "extra-5",
+                        category: "extras",
+                        dataName: "Custom Sleeved 12V-2x6 & 24-Pin Cables",
+                        price: 49.00,
+                        watts: 0,
+                        isSelected: false,
+                        badge: { type: "accent", text: "PRO CABLING" },
+                        displayPrice: "$49.00",
+                        title: "Custom GX16 Aviator Sleeved Cable Extension Kit",
+                        chips: ["16AWG High Current", "Braided Paracord", "Stealth Cable Combs"],
+                        compatibility: null,
+                        button: { text: "Add Cables", type: "outline" }
+                    },
+                    {
+                        id: "extra-6",
+                        category: "extras",
+                        dataName: "Merino Wool XXL Acoustic Desk Mat",
+                        price: 45.00,
+                        watts: 0,
+                        isSelected: false,
+                        badge: { type: "primary", text: "DESK ERGONOMICS" },
+                        displayPrice: "$45.00",
+                        title: "Natural Merino Wool XXL Acoustic Desk Mat",
+                        chips: ["900 x 400mm Surface", "Vibration Damping", "Anti-Slip Cork Base"],
+                        compatibility: null,
+                        button: { text: "Add Mat", type: "outline" }
+                    }
+                ]
+            }
+        ]
+    };
+
+
+
     return (
 
-  <main class="build-main-content">
-
-    {/* Breadcrumb --> */}
-    <div class="catalog-breadcrumb-wrapper">
-      <div class="container">
-        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../index.html">Home</a></li>
-            <li class="catalog-sep">/</li>
-            <li aria-current="page">Custom PC Builder</li>
-          </ol>
-        </nav>
-      </div>
-    </div>
-
-    {/* 1. BUILDER INTRODUCTION --> */}
-    <section class="build-intro-section">
-      <div class="container">
-        <div class="build-intro-box">
-          <div class="build-intro-text-col">
-            <div class="build-intro-badge">
-              <span class="home-badge-icon">🛠️</span>
-              <span>100% COMPATIBILITY GUARANTEE &bull; SYSTEM CONFIGURATOR</span>
-            </div>
-            <h1 class="build-intro-title">Build Your Dream PC Component by Component</h1>
-            <p class="build-intro-desc">
-              Select perfectly matched hardware with real-time socket validation, power supply wattage calculations, and physical case clearance verification.
-            </p>
-          </div>
-          <div class="build-intro-action-col">
-            <a href="#pc-builder-workbench" class="btn btn-lg btn-primary">Start System Build &darr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* 2. CHOOSE YOUR PURPOSE --> */}
-    <section class="build-purpose-section" aria-label="Select Workload Purpose">
-      <div class="container">
-        <div class="home-section-box">
-          <div class="home-section-header">
-            <div>
-              <h2 class="home-section-title">What Are You Building For?</h2>
-              <span class="home-section-eyebrow">STEP 1: SELECT YOUR PRIMARY WORKLOAD</span>
-            </div>
-          </div>
-
-          <div class="build-purpose-grid" id="build-purpose-options">
-            <button class="build-purpose-card active" data-purpose="gaming">
-              <span class="build-purpose-icon">🎮</span>
-              <strong>Gaming & Esports</strong>
-              <small>High FPS & Low Latency</small>
-            </button>
-            <button class="build-purpose-card" data-purpose="creation">
-              <span class="build-purpose-icon">🎨</span>
-              <strong>3D & 4K Creation</strong>
-              <small>Blender, Premiere & CAD</small>
-            </button>
-            <button class="build-purpose-card" data-purpose="streaming">
-              <span class="build-purpose-icon">📡</span>
-              <strong>Streaming & Broadcast</strong>
-              <small>Dual AV1 Encoding</small>
-            </button>
-            <button class="build-purpose-card" data-purpose="coding">
-              <span class="build-purpose-icon">💻</span>
-              <strong>Software & Compiling</strong>
-              <small>Multi-Threaded Workloads</small>
-            </button>
-            <button class="build-purpose-card" data-purpose="ai">
-              <span class="build-purpose-icon">🤖</span>
-              <strong>AI & Machine Learning</strong>
-              <small>High VRAM & Tensor Compute</small>
-            </button>
-            <button class="build-purpose-card" data-purpose="productivity">
-              <span class="build-purpose-icon">🏢</span>
-              <strong>Office & Productivity</strong>
-              <small>Silent & Multi-Display</small>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* 3. CHOOSE YOUR BUDGET --> */}
-    <section class="build-budget-section" aria-label="Select Target Budget">
-      <div class="container">
-        <div class="home-section-box">
-          <div class="home-section-header">
-            <div>
-              <h2 class="home-section-title">What's Your Target Budget?</h2>
-              <span class="home-section-eyebrow">STEP 2: SELECT SYSTEM INVESTMENT LEVEL</span>
-            </div>
-          </div>
-
-          <div class="build-budget-grid" id="build-budget-options">
-            <button class="build-budget-card" data-budget="under600">
-              <strong>Under $600</strong>
-              <small>Entry Esports</small>
-            </button>
-            <button class="build-budget-card" data-budget="600-900">
-              <strong>$600 – $900</strong>
-              <small>1080p Ultra</small>
-            </button>
-            <button class="build-budget-card active" data-budget="900-1200">
-              <strong>$900 – $1,200</strong>
-              <small>1440p Sweet Spot</small>
-            </button>
-            <button class="build-budget-card" data-budget="1200-1500">
-              <strong>$1,200 – $1,500</strong>
-              <small>High FPS 1440p</small>
-            </button>
-            <button class="build-budget-card" data-budget="1500-2000">
-              <strong>$1,500 – $2,000</strong>
-              <small>4K Enthusiast</small>
-            </button>
-            <button class="build-budget-card" data-budget="2000plus">
-              <strong>$2,000+</strong>
-              <small>Ultimate Flagship</small>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* 4. MAIN PC BUILDER WORKBENCH (2-COLUMN INTERFACE) --> */}
-        {/* 4. MAIN PC BUILDER WORKBENCH (2-COLUMN INTERFACE) --> */}
-    <section class="build-workbench-section" id="pc-builder-workbench" aria-label="Interactive PC Builder">
-      <div class="container">
-        
-        <div class="build-workbench-layout">
-          
-          {/* LEFT COLUMN: COMPONENT SELECTION STAGES --> */}
-          <div class="build-stages-col">
-            
-            {/* STAGE 1: CPU --> */}
-            <div class="build-stage-card" id="stage-cpu">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">1</span>
-                  <div>
-                    <h3 class="build-stage-name">Processor (CPU)</h3>
-                    <small class="build-stage-hint">Socket AM5 &bull; LGA1851 &bull; LGA1700</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">9 processors available</span>
-                  <span class="build-stage-status selected" id="status-cpu">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search CPUs (e.g. 7800X3D, Ultra 9, i7)..." data-stage="cpu"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="brand" data-filter="all">All Brands</button>
-                  <button class="build-pill" data-filter-group="brand" data-filter="amd">AMD</button>
-                  <button class="build-pill" data-filter-group="brand" data-filter="intel">Intel</button>
-                  <span class="build-filter-sep">|</span>
-                  <button class="build-pill" data-filter-group="socket" data-filter="am5">AM5</button>
-                  <button class="build-pill" data-filter-group="socket" data-filter="lga1851">LGA1851</button>
-                  <button class="build-pill" data-filter-group="socket" data-filter="lga1700">LGA1700</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-cpu">
-                
-                <div class="build-part-card selected" data-category="cpu" data-id="cpu-1" data-name="AMD Ryzen 7 7800X3D" data-price="349.00" data-watts="120" data-socket="AM5" data-brand="amd">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">GAMING #1</span>
-                    <span class="build-part-price">$349.00</span>
-                  </div>
-                  <strong class="build-part-title">AMD Ryzen™ 7 7800X3D 8-Core 3D V-Cache</strong>
-                  <div class="build-part-chips">
-                    <span>8C / 16T</span>
-                    <span>5.0 GHz Boost</span>
-                    <span>120W TDP</span>
-                    <span class="chip-socket">AM5 Socket</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Compatible</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-2" data-name="AMD Ryzen 9 9950X" data-price="599.00" data-watts="170" data-socket="AM5" data-brand="amd">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">ZEN 5 FLAGSHIP</span>
-                    <span class="build-part-price">$599.00</span>
-                  </div>
-                  <strong class="build-part-title">AMD Ryzen™ 9 9950X 16-Core 32-Thread</strong>
-                  <div class="build-part-chips">
-                    <span>16C / 32T</span>
-                    <span>5.7 GHz Boost</span>
-                    <span>170W TDP</span>
-                    <span class="chip-socket">AM5 Socket</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-3" data-name="AMD Ryzen 9 9900X" data-price="449.00" data-watts="120" data-socket="AM5" data-brand="amd">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">CREATOR PICK</span>
-                    <span class="build-part-price">$449.00</span>
-                  </div>
-                  <strong class="build-part-title">AMD Ryzen™ 9 9900X 12-Core 24-Thread</strong>
-                  <div class="build-part-chips">
-                    <span>12C / 24T</span>
-                    <span>5.6 GHz Boost</span>
-                    <span>120W TDP</span>
-                    <span class="chip-socket">AM5 Socket</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-4" data-name="AMD Ryzen 7 9700X" data-price="359.00" data-watts="65" data-socket="AM5" data-brand="amd">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">65W EFFICIENCY</span>
-                    <span class="build-part-price">$359.00</span>
-                  </div>
-                  <strong class="build-part-title">AMD Ryzen™ 7 9700X 8-Core 16-Thread</strong>
-                  <div class="build-part-chips">
-                    <span>8C / 16T</span>
-                    <span>5.5 GHz Boost</span>
-                    <span>65W TDP</span>
-                    <span class="chip-socket">AM5 Socket</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-5" data-name="AMD Ryzen 5 7600X" data-price="199.00" data-watts="105" data-socket="AM5" data-brand="amd">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">SWEET VALUE</span>
-                    <span class="build-part-price">$199.00</span>
-                  </div>
-                  <strong class="build-part-title">AMD Ryzen™ 5 7600X 6-Core 12-Thread</strong>
-                  <div class="build-part-chips">
-                    <span>6C / 12T</span>
-                    <span>5.3 GHz Boost</span>
-                    <span>105W TDP</span>
-                    <span class="chip-socket">AM5 Socket</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-6" data-name="Intel Core Ultra 9 285K" data-price="589.00" data-watts="125" data-socket="LGA1851" data-brand="intel">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">ARROW LAKE FLAGSHIP</span>
-                    <span class="build-part-price">$589.00</span>
-                  </div>
-                  <strong class="build-part-title">Intel® Core™ Ultra 9 285K 24-Core Desktop</strong>
-                  <div class="build-part-chips">
-                    <span>24C (8P+16E)</span>
-                    <span>5.7 GHz Boost</span>
-                    <span>125W Base</span>
-                    <span class="chip-socket">LGA1851</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">LGA1851 Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-7" data-name="Intel Core Ultra 7 265K" data-price="399.00" data-watts="125" data-socket="LGA1851" data-brand="intel">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">HYBRID PERFORMANCE</span>
-                    <span class="build-part-price">$399.00</span>
-                  </div>
-                  <strong class="build-part-title">Intel® Core™ Ultra 7 265K 20-Core Desktop</strong>
-                  <div class="build-part-chips">
-                    <span>20C (8P+12E)</span>
-                    <span>5.5 GHz Boost</span>
-                    <span>125W Base</span>
-                    <span class="chip-socket">LGA1851</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">LGA1851 Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-8" data-name="Intel Core i7-14700K" data-price="369.00" data-watts="125" data-socket="LGA1700" data-brand="intel">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">RAPTOR LAKE</span>
-                    <span class="build-part-price">$369.00</span>
-                  </div>
-                  <strong class="build-part-title">Intel® Core™ i7-14700K 20-Core 28-Thread</strong>
-                  <div class="build-part-chips">
-                    <span>20C (8P+12E)</span>
-                    <span>5.6 GHz Boost</span>
-                    <span>125W TDP</span>
-                    <span class="chip-socket">LGA1700</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">LGA1700 Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cpu" data-id="cpu-9" data-name="Intel Core i5-14600K" data-price="269.00" data-watts="125" data-socket="LGA1700" data-brand="intel">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">MID-TIER KING</span>
-                    <span class="build-part-price">$269.00</span>
-                  </div>
-                  <strong class="build-part-title">Intel® Core™ i5-14600K 14-Core 20-Thread</strong>
-                  <div class="build-part-chips">
-                    <span>14C (6P+8E)</span>
-                    <span>5.3 GHz Boost</span>
-                    <span>125W TDP</span>
-                    <span class="chip-socket">LGA1700</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">LGA1700 Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select CPU</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 2: MOTHERBOARD --> */}
-            <div class="build-stage-card" id="stage-mobo">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">2</span>
-                  <div>
-                    <h3 class="build-stage-name">Motherboard</h3>
-                    <small class="build-stage-hint">AM5 &bull; LGA1851 &bull; LGA1700 Chipsets</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">9 boards available</span>
-                  <span class="build-stage-status selected" id="status-mobo">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search motherboards (e.g. B650, X870, Z890, Wi-Fi 7)..." data-stage="mobo"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="socket" data-filter="all">All Sockets</button>
-                  <button class="build-pill" data-filter-group="socket" data-filter="am5">AM5 (AMD)</button>
-                  <button class="build-pill" data-filter-group="socket" data-filter="lga1851">LGA1851 (Intel)</button>
-                  <button class="build-pill" data-filter-group="socket" data-filter="lga1700">LGA1700 (Intel)</button>
-                  <span class="build-filter-sep">|</span>
-                  <button class="build-pill" data-filter-group="form" data-filter="atx">ATX</button>
-                  <button class="build-pill" data-filter-group="form" data-filter="matx">Micro-ATX</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-mobo">
-                
-                <div class="build-part-card selected" data-category="mobo" data-id="mobo-1" data-name="MSI MAG B650 Tomahawk WiFi" data-price="199.00" data-watts="40" data-socket="AM5" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">BEST SELLER</span>
-                    <span class="build-part-price">$199.00</span>
-                  </div>
-                  <strong class="build-part-title">MSI MAG B650 Tomahawk WiFi AM5 ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">AM5 Socket</span>
-                    <span>DDR5 7600+</span>
-                    <span>PCIe 5.0 M.2</span>
-                    <span>Wi-Fi 6E</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Socket Match</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-2" data-name="ASUS ROG Strix X870-E Gaming WiFi 7" data-price="389.00" data-watts="50" data-socket="AM5" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">FLAGSHIP X870</span>
-                    <span class="build-part-price">$389.00</span>
-                  </div>
-                  <strong class="build-part-title">ASUS ROG Strix X870-E Gaming WiFi 7 ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">AM5 Socket</span>
-                    <span>DDR5 8000+</span>
-                    <span>Dual USB4 40G</span>
-                    <span>Wi-Fi 7</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Socket Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-3" data-name="Gigabyte B650 AORUS Elite AX" data-price="189.00" data-watts="40" data-socket="AM5" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">TOP VALUE</span>
-                    <span class="build-part-price">$189.00</span>
-                  </div>
-                  <strong class="build-part-title">Gigabyte B650 AORUS Elite AX V2 ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">AM5 Socket</span>
-                    <span>DDR5 7200</span>
-                    <span>12+2+2 VRM</span>
-                    <span>Wi-Fi 6E</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Socket Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-4" data-name="ASRock B650M Pro RS WiFi" data-price="149.00" data-watts="35" data-socket="AM5" data-form="matx">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">COMPACT MATX</span>
-                    <span class="build-part-price">$149.00</span>
-                  </div>
-                  <strong class="build-part-title">ASRock B650M Pro RS WiFi Micro-ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">AM5 Socket</span>
-                    <span>DDR5 7200+</span>
-                    <span>PCIe 5.0 M.2</span>
-                    <span>Micro-ATX</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Socket Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-5" data-name="ASUS ROG Crosshair X670E Hero" data-price="599.00" data-watts="50" data-socket="AM5" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">EXTREME OC</span>
-                    <span class="build-part-price">$599.00</span>
-                  </div>
-                  <strong class="build-part-title">ASUS ROG Crosshair X670E Hero Flagship ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">AM5 Socket</span>
-                    <span>18+2+2 Power</span>
-                    <span>PCIe 5.0 Slots</span>
-                    <span>Polymo Lighting</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Socket Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-6" data-name="ASUS ROG Maximus Z890 Hero" data-price="649.00" data-watts="50" data-socket="LGA1851" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">LGA1851 HERO</span>
-                    <span class="build-part-price">$649.00</span>
-                  </div>
-                  <strong class="build-part-title">ASUS ROG Maximus Z890 Hero Thunderbolt 4</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">LGA1851</span>
-                    <span>DDR5 8400+</span>
-                    <span>Thunderbolt 4</span>
-                    <span>Wi-Fi 7</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">Intel Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-7" data-name="MSI MAG Z890 Tomahawk WiFi" data-price="279.00" data-watts="45" data-socket="LGA1851" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">Z890 VALUE</span>
-                    <span class="build-part-price">$279.00</span>
-                  </div>
-                  <strong class="build-part-title">MSI MAG Z890 Tomahawk WiFi ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">LGA1851</span>
-                    <span>DDR5 8000+</span>
-                    <span>PCIe 5.0</span>
-                    <span>5G LAN</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">Intel Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-8" data-name="Gigabyte Z790 AORUS Master X" data-price="399.00" data-watts="50" data-socket="LGA1700" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">Z790 PRO</span>
-                    <span class="build-part-price">$399.00</span>
-                  </div>
-                  <strong class="build-part-title">Gigabyte Z790 AORUS Master X WiFi 7 ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">LGA1700</span>
-                    <span>DDR5 8266+</span>
-                    <span>10G LAN</span>
-                    <span>10 M.2 Slots</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">Intel Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="mobo" data-id="mobo-9" data-name="MSI PRO Z790-A MAX WiFi" data-price="219.00" data-watts="40" data-socket="LGA1700" data-form="atx">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">Z790 MID-TIER</span>
-                    <span class="build-part-price">$219.00</span>
-                  </div>
-                  <strong class="build-part-title">MSI PRO Z790-A MAX WiFi ATX</strong>
-                  <div class="build-part-chips">
-                    <span class="chip-socket">LGA1700</span>
-                    <span>DDR5 7200</span>
-                    <span>PCIe 5.0</span>
-                    <span>Wi-Fi 7</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">Intel Socket</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Board</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 3: CPU COOLER --> */}
-            <div class="build-stage-card" id="stage-cooler">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">3</span>
-                  <div>
-                    <h3 class="build-stage-name">CPU Cooler</h3>
-                    <small class="build-stage-hint">AIO Liquid &bull; Dual-Tower Air</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">8 coolers available</span>
-                  <span class="build-stage-status selected" id="status-cooler">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search coolers (e.g. Kraken, Liquid Freezer, Peerless Assassin)..." data-stage="cooler"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="type" data-filter="all">All Coolers</button>
-                  <button class="build-pill" data-filter-group="type" data-filter="aio">AIO Liquid (360/240mm)</button>
-                  <button class="build-pill" data-filter-group="type" data-filter="air">Air Coolers</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-cooler">
-                
-                <div class="build-part-card selected" data-category="cooler" data-id="cooler-1" data-name="NZXT Kraken Elite 360 RGB LCD" data-price="279.00" data-watts="15" data-type="aio">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">PREMIUM LCD</span>
-                    <span class="build-part-price">$279.00</span>
-                  </div>
-                  <strong class="build-part-title">NZXT Kraken Elite 360 RGB LCD Liquid Cooler</strong>
-                  <div class="build-part-chips">
-                    <span>360mm Radiator</span>
-                    <span>2.36" 60Hz LCD</span>
-                    <span>F120 RGB Core</span>
-                    <span>AM5 & LGA1851</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-2" data-name="Corsair iCUE LINK Titan 360 RX" data-price="249.00" data-watts="18" data-type="aio">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">FLOWDRIVE PUMP</span>
-                    <span class="build-part-price">$249.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair iCUE LINK Titan 360 RX RGB AIO</strong>
-                  <div class="build-part-chips">
-                    <span>360mm Radiator</span>
-                    <span>Single-Cable Hub</span>
-                    <span>RX120 Magnetic</span>
-                    <span>CapSwap System</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-3" data-name="Arctic Liquid Freezer III 360" data-price="129.00" data-watts="12" data-type="aio">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">BEST THERMAL VALUE</span>
-                    <span class="build-part-price">$129.00</span>
-                  </div>
-                  <strong class="build-part-title">Arctic Liquid Freezer III 360 High-Pressure AIO</strong>
-                  <div class="build-part-chips">
-                    <span>38mm Thick Rad</span>
-                    <span>Integrated VRM Fan</span>
-                    <span>P12 PWM Fans</span>
-                    <span>Offset Mounting</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-4" data-name="DeepCool LT720 360mm AIO" data-price="119.00" data-watts="14" data-type="aio">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">INFINITY MIRROR</span>
-                    <span class="build-part-price">$119.00</span>
-                  </div>
-                  <strong class="build-part-title">DeepCool LT720 360mm High-Performance AIO</strong>
-                  <div class="build-part-chips">
-                    <span>360mm Radiator</span>
-                    <span>4th Gen Dual-Pump</span>
-                    <span>FK120 FDB Fans</span>
-                    <span>Leak-Free Tech</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-5" data-name="NZXT Kraken 240 RGB" data-price="149.00" data-watts="10" data-type="aio">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">COMPACT 240MM</span>
-                    <span class="build-part-price">$149.00</span>
-                  </div>
-                  <strong class="build-part-title">NZXT Kraken 240 RGB Liquid CPU Cooler</strong>
-                  <div class="build-part-chips">
-                    <span>240mm Radiator</span>
-                    <span>1.54" LCD Screen</span>
-                    <span>Dual F120 RGB</span>
-                    <span>Micro-ATX Fit</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-6" data-name="Thermalright Peerless Assassin 120 SE" data-price="38.00" data-watts="5" data-type="air">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">LEGENDARY AIR VALUE</span>
-                    <span class="build-part-price">$38.00</span>
-                  </div>
-                  <strong class="build-part-title">Thermalright Peerless Assassin 120 SE Dual Tower</strong>
-                  <div class="build-part-chips">
-                    <span>Dual 120mm Fans</span>
-                    <span>6 Heatpipes</span>
-                    <span>245W TDP Rated</span>
-                    <span>Zero Pump Noise</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-7" data-name="Noctua NH-D15 chromax.black" data-price="119.00" data-watts="6" data-type="air">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">WHISPER QUIET</span>
-                    <span class="build-part-price">$119.00</span>
-                  </div>
-                  <strong class="build-part-title">Noctua NH-D15 chromax.black Dual-Tower Air Cooler</strong>
-                  <div class="build-part-chips">
-                    <span>Dual NF-A15 140mm</span>
-                    <span>SecuFirm2 System</span>
-                    <span>6-Yr Warranty</span>
-                    <span>Matte Black</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="cooler" data-id="cooler-8" data-name="be quiet! Dark Rock Pro 5" data-price="89.00" data-watts="6" data-type="air">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">GERMAN ACOUSTICS</span>
-                    <span class="build-part-price">$89.00</span>
-                  </div>
-                  <strong class="build-part-title">be quiet! Dark Rock Pro 5 Silent Dual-Tower</strong>
-                  <div class="build-part-chips">
-                    <span>270W TDP Capable</span>
-                    <span>Silent Wings Fans</span>
-                    <span>Speed Switch</span>
-                    <span>Stealth Top Cover</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ AM5 Bracket Included</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Cooler</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 4: MEMORY (RAM) --> */}
-            <div class="build-stage-card" id="stage-ram">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">4</span>
-                  <div>
-                    <h3 class="build-stage-name">Memory (RAM)</h3>
-                    <small class="build-stage-hint">DDR5 Dual-Channel &bull; EXPO & XMP Ready</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">9 memory kits available</span>
-                  <span class="build-stage-status selected" id="status-ram">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search RAM (e.g. 32GB, 64GB, 6000MHz, Dominator)..." data-stage="ram"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="capacity" data-filter="all">All Capacities</button>
-                  <button class="build-pill" data-filter-group="capacity" data-filter="32gb">32GB (2x16GB)</button>
-                  <button class="build-pill" data-filter-group="capacity" data-filter="64gb">64GB (2x32GB)</button>
-                  <button class="build-pill" data-filter-group="capacity" data-filter="96gb">96GB (2x48GB)</button>
-                  <span class="build-filter-sep">|</span>
-                  <button class="build-pill" data-filter-group="speed" data-filter="6000">6000 MT/s</button>
-                  <button class="build-pill" data-filter-group="speed" data-filter="7200">7200 MT/s</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-ram">
-                
-                <div class="build-part-card selected" data-category="ram" data-id="ram-1" data-name="G.Skill Trident Z5 RGB 32GB DDR5 6000" data-price="119.00" data-watts="15" data-capacity="32gb" data-speed="6000">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">EXPO READY</span>
-                    <span class="build-part-price">$119.00</span>
-                  </div>
-                  <strong class="build-part-title">G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5 6000 CL30</strong>
-                  <div class="build-part-chips">
-                    <span>32GB (2x16GB)</span>
-                    <span>6000 MT/s</span>
-                    <span>CL30 Low Latency</span>
-                    <span>AMD EXPO / XMP</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-2" data-name="Corsair Dominator Titanium 64GB DDR5 7200" data-price="249.00" data-watts="20" data-capacity="64gb" data-speed="7200">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">CREATOR 64GB</span>
-                    <span class="build-part-price">$249.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair Dominator Titanium 64GB (2x32GB) DDR5 7200</strong>
-                  <div class="build-part-chips">
-                    <span>64GB (2x32GB)</span>
-                    <span>7200 MT/s</span>
-                    <span>CL34 Timing</span>
-                    <span>Forged Aluminum</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-3" data-name="Corsair Vengeance RGB 32GB DDR5 6000" data-price="109.00" data-watts="15" data-capacity="32gb" data-speed="6000">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">BEST SELLER</span>
-                    <span class="build-part-price">$109.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair Vengeance RGB 32GB (2x16GB) DDR5 6000 CL30</strong>
-                  <div class="build-part-chips">
-                    <span>32GB (2x16GB)</span>
-                    <span>6000 MT/s</span>
-                    <span>CL30 Low-Latency</span>
-                    <span>Ten-Zone RGB</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-4" data-name="TeamGroup T-Force Delta RGB 32GB DDR5 6400" data-price="115.00" data-watts="15" data-capacity="32gb" data-speed="6400">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">SPEED DEMON</span>
-                    <span class="build-part-price">$115.00</span>
-                  </div>
-                  <strong class="build-part-title">TeamGroup T-Force Delta RGB 32GB DDR5 6400 CL32</strong>
-                  <div class="build-part-chips">
-                    <span>32GB (2x16GB)</span>
-                    <span>6400 MT/s</span>
-                    <span>CL32 Timing</span>
-                    <span>120° Wide Angle</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-5" data-name="Kingston Fury Beast 32GB DDR5 5600" data-price="95.00" data-watts="12" data-capacity="32gb" data-speed="5600">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">PLUG & PLAY</span>
-                    <span class="build-part-price">$95.00</span>
-                  </div>
-                  <strong class="build-part-title">Kingston Fury Beast 32GB (2x16GB) DDR5 5600 CL36</strong>
-                  <div class="build-part-chips">
-                    <span>32GB (2x16GB)</span>
-                    <span>5600 MT/s</span>
-                    <span>Low-Profile Heat</span>
-                    <span>JEDEC Stable</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-6" data-name="G.Skill Ripjaws S5 64GB DDR5 6000" data-price="199.00" data-watts="20" data-capacity="64gb" data-speed="6000">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">STEALTH 64GB</span>
-                    <span class="build-part-price">$199.00</span>
-                  </div>
-                  <strong class="build-part-title">G.Skill Ripjaws S5 64GB (2x32GB) DDR5 6000 CL30</strong>
-                  <div class="build-part-chips">
-                    <span>64GB (2x32GB)</span>
-                    <span>6000 MT/s</span>
-                    <span>33mm Low Profile</span>
-                    <span>Non-RGB Stealth</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-7" data-name="Corsair Dominator Titanium 96GB DDR5 6600" data-price="389.00" data-watts="25" data-capacity="96gb" data-speed="6600">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">ULTIMATE 96GB</span>
-                    <span class="build-part-price">$389.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair Dominator Titanium 96GB (2x48GB) DDR5 6600</strong>
-                  <div class="build-part-chips">
-                    <span>96GB (2x48GB)</span>
-                    <span>6600 MT/s</span>
-                    <span>24GB Die Density</span>
-                    <span>Workstation RAM</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-8" data-name="G.Skill Trident Z5 Neo 32GB DDR5 6000" data-price="125.00" data-watts="15" data-capacity="32gb" data-speed="6000">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">AM5 OPTIMIZED</span>
-                    <span class="build-part-price">$125.00</span>
-                  </div>
-                  <strong class="build-part-title">G.Skill Trident Z5 Neo RGB 32GB (2x16GB) DDR5 6000</strong>
-                  <div class="build-part-chips">
-                    <span>32GB (2x16GB)</span>
-                    <span>6000 MT/s</span>
-                    <span>CL30-38-38-96</span>
-                    <span>Ryzen EXPO Tuned</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ram" data-id="ram-9" data-name="Crucial Pro 32GB DDR5 5600" data-price="84.00" data-watts="10" data-capacity="32gb" data-speed="5600">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">BUDGET PICK</span>
-                    <span class="build-part-price">$84.00</span>
-                  </div>
-                  <strong class="build-part-title">Crucial Pro 32GB (2x16GB) DDR5 5600 UDIMM</strong>
-                  <div class="build-part-chips">
-                    <span>32GB (2x16GB)</span>
-                    <span>5600 MT/s</span>
-                    <span>Black Anodized</span>
-                    <span>Plug & Play</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ DDR5 Motherboard Match</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select RAM</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 5: GRAPHICS CARD (GPU) --> */}
-            <div class="build-stage-card" id="stage-gpu">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">5</span>
-                  <div>
-                    <h3 class="build-stage-name">Graphics Card (GPU)</h3>
-                    <small class="build-stage-hint">NVIDIA RTX 50 & 40 Series &bull; AMD Radeon</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">9 GPUs available</span>
-                  <span class="build-stage-status selected" id="status-gpu">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search GPUs (e.g. RTX 5080, 5070, RX 7900 XTX, 16GB)..." data-stage="gpu"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="brand" data-filter="all">All GPUs</button>
-                  <button class="build-pill" data-filter-group="brand" data-filter="rtx50">RTX 50-Series</button>
-                  <button class="build-pill" data-filter-group="brand" data-filter="rtx40">RTX 40-Series</button>
-                  <button class="build-pill" data-filter-group="brand" data-filter="radeon">AMD Radeon</button>
-                  <span class="build-filter-sep">|</span>
-                  <button class="build-pill" data-filter-group="vram" data-filter="16gb">16GB+ VRAM</button>
-                  <button class="build-pill" data-filter-group="vram" data-filter="12gb">12GB VRAM</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-gpu">
-                
-                <div class="build-part-card selected" data-category="gpu" data-id="gpu-1" data-name="NVIDIA RTX 5070 12GB" data-price="549.00" data-watts="220" data-length="280" data-brand="rtx50" data-vram="12gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">SWEET SPOT</span>
-                    <span class="build-part-price">$549.00</span>
-                  </div>
-                  <strong class="build-part-title">NVIDIA GeForce RTX 5070 12GB GDDR7</strong>
-                  <div class="build-part-chips">
-                    <span>12GB GDDR7</span>
-                    <span>DLSS 4.0</span>
-                    <span>220W TGP</span>
-                    <span>280mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (280mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-2" data-name="NVIDIA RTX 5070 Ti 16GB" data-price="749.00" data-watts="285" data-length="305" data-brand="rtx50" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">1440P ULTRA KING</span>
-                    <span class="build-part-price">$749.00</span>
-                  </div>
-                  <strong class="build-part-title">NVIDIA GeForce RTX 5070 Ti 16GB GDDR7</strong>
-                  <div class="build-part-chips">
-                    <span>16GB GDDR7</span>
-                    <span>DLSS 4.0 Ultra</span>
-                    <span>285W TGP</span>
-                    <span>305mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (305mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-3" data-name="ASUS ROG Strix RTX 5080 16GB" data-price="999.00" data-watts="360" data-length="336" data-brand="rtx50" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">FLAGSHIP 4K</span>
-                    <span class="build-part-price">$999.00</span>
-                  </div>
-                  <strong class="build-part-title">ASUS ROG Strix GeForce RTX 5080 16GB GDDR7</strong>
-                  <div class="build-part-chips">
-                    <span>16GB GDDR7</span>
-                    <span>Blackwell 4K</span>
-                    <span>360W TGP</span>
-                    <span>336mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (336mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-4" data-name="MSI Gaming X Trio RTX 5080 16GB" data-price="1049.00" data-watts="360" data-length="330" data-brand="rtx50" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">FACTORY OVERCLOCK</span>
-                    <span class="build-part-price">$1,049.00</span>
-                  </div>
-                  <strong class="build-part-title">MSI Gaming X Trio RTX 5080 16GB GDDR7</strong>
-                  <div class="build-part-chips">
-                    <span>16GB GDDR7</span>
-                    <span>Tri-Frozr 3 Fan</span>
-                    <span>360W TGP</span>
-                    <span>330mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (330mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-5" data-name="Gigabyte RTX 4070 Ti Super 16GB" data-price="789.00" data-watts="285" data-length="300" data-brand="rtx40" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">16GB VRAM PRO</span>
-                    <span class="build-part-price">$789.00</span>
-                  </div>
-                  <strong class="build-part-title">Gigabyte GeForce RTX 4070 Ti Super 16GB</strong>
-                  <div class="build-part-chips">
-                    <span>16GB GDDR6X</span>
-                    <span>DLSS 3.5 & Frame Gen</span>
-                    <span>285W TGP</span>
-                    <span>300mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (300mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-6" data-name="Sapphire Nitro+ RX 7900 XTX 24GB" data-price="899.00" data-watts="355" data-length="320" data-brand="radeon" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-error">24GB VRAM BEAST</span>
-                    <span class="build-part-price">$899.00</span>
-                  </div>
-                  <strong class="build-part-title">Sapphire Nitro+ AMD Radeon RX 7900 XTX 24GB</strong>
-                  <div class="build-part-chips">
-                    <span>24GB GDDR6</span>
-                    <span>Vapor-X Cooling</span>
-                    <span>355W TGP</span>
-                    <span>320mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (320mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-7" data-name="PowerColor Hellhound RX 7800 XT 16GB" data-price="489.00" data-watts="263" data-length="322" data-brand="radeon" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">1440P VALUE PICK</span>
-                    <span class="build-part-price">$489.00</span>
-                  </div>
-                  <strong class="build-part-title">PowerColor Hellhound AMD Radeon RX 7800 XT 16GB</strong>
-                  <div class="build-part-chips">
-                    <span>16GB GDDR6</span>
-                    <span>Dual BIOS</span>
-                    <span>263W TGP</span>
-                    <span>322mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (322mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-8" data-name="Zotac Gaming RTX 4060 Ti 16GB" data-price="449.00" data-watts="165" data-length="225" data-brand="rtx40" data-vram="16gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">COMPACT 16GB</span>
-                    <span class="build-part-price">$449.00</span>
-                  </div>
-                  <strong class="build-part-title">Zotac Gaming GeForce RTX 4060 Ti 16GB Twin Edge</strong>
-                  <div class="build-part-chips">
-                    <span>16GB GDDR6</span>
-                    <span>Dual Fan Compact</span>
-                    <span>165W TGP</span>
-                    <span>225mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (225mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="gpu" data-id="gpu-9" data-name="ASUS Dual RTX 4060 8GB" data-price="299.00" data-watts="115" data-length="227" data-brand="rtx40" data-vram="8gb">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">1080P BUDGET</span>
-                    <span class="build-part-price">$299.00</span>
-                  </div>
-                  <strong class="build-part-title">ASUS Dual GeForce RTX 4060 8GB GDDR6</strong>
-                  <div class="build-part-chips">
-                    <span>8GB GDDR6</span>
-                    <span>Axial-Tech Fans</span>
-                    <span>115W TGP</span>
-                    <span>227mm Length</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits Case (227mm &lt; 435mm)</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select GPU</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 6: STORAGE (NVMe SSD) --> */}
-            <div class="build-stage-card" id="stage-ssd">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">6</span>
-                  <div>
-                    <h3 class="build-stage-name">Storage (PCIe NVMe SSD)</h3>
-                    <small class="build-stage-hint">PCIe Gen5 & Gen4 M.2 Solid State Drives</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">8 SSDs available</span>
-                  <span class="build-stage-status selected" id="status-ssd">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search SSDs (e.g. 990 PRO, Gen5, 2TB, 4TB)..." data-stage="ssd"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="gen" data-filter="all">All Generations</button>
-                  <button class="build-pill" data-filter-group="gen" data-filter="gen5">PCIe Gen5 (14,500 MB/s)</button>
-                  <button class="build-pill" data-filter-group="gen" data-filter="gen4">PCIe Gen4 (7,450 MB/s)</button>
-                  <span class="build-filter-sep">|</span>
-                  <button class="build-pill" data-filter-group="cap" data-filter="2tb">2TB</button>
-                  <button class="build-pill" data-filter-group="cap" data-filter="4tb">4TB</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-ssd">
-                
-                <div class="build-part-card selected" data-category="ssd" data-id="ssd-1" data-name="Samsung 990 EVO Plus 2TB" data-price="149.00" data-watts="8" data-gen="gen5" data-cap="2tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">FAST 2TB GEN5</span>
-                    <span class="build-part-price">$149.00</span>
-                  </div>
-                  <strong class="build-part-title">Samsung 990 EVO Plus 2TB PCIe Gen5 NVMe</strong>
-                  <div class="build-part-chips">
-                    <span>14,500 MB/s Read</span>
-                    <span>2TB M.2 2280</span>
-                    <span>DirectStorage 1.2</span>
-                    <span>V-NAND V8</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-2" data-name="Samsung 990 EVO Plus 4TB" data-price="289.00" data-watts="10" data-gen="gen5" data-cap="4tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">MASSIVE 4TB</span>
-                    <span class="build-part-price">$289.00</span>
-                  </div>
-                  <strong class="build-part-title">Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe</strong>
-                  <div class="build-part-chips">
-                    <span>14,500 MB/s Read</span>
-                    <span>4TB Capacity</span>
-                    <span>2400 TBW Lifespan</span>
-                    <span>5-Yr Warranty</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-3" data-name="Crucial T705 2TB PCIe 5.0 Heatsink" data-price="189.00" data-watts="11" data-gen="gen5" data-cap="2tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">MAX SPEED GEN5</span>
-                    <span class="build-part-price">$189.00</span>
-                  </div>
-                  <strong class="build-part-title">Crucial T705 2TB PCIe 5.0 with Premium Heatsink</strong>
-                  <div class="build-part-chips">
-                    <span>14,500 MB/s Read</span>
-                    <span>Copper Heatsink</span>
-                    <span>Phison E26</span>
-                    <span>Micron 232-Layer</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-4" data-name="WD_BLACK SN850X 2TB NVMe" data-price="139.00" data-watts="7" data-gen="gen4" data-cap="2tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">GAMER FAVORITE</span>
-                    <span class="build-part-price">$139.00</span>
-                  </div>
-                  <strong class="build-part-title">WD_BLACK SN850X 2TB PCIe Gen4 NVMe M.2</strong>
-                  <div class="build-part-chips">
-                    <span>7,300 MB/s Read</span>
-                    <span>Game Mode 2.0</span>
-                    <span>Low Latency</span>
-                    <span>2TB Capacity</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-5" data-name="Samsung 990 PRO 2TB with Heatsink" data-price="159.00" data-watts="8" data-gen="gen4" data-cap="2tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">PRO HEATSINK</span>
-                    <span class="build-part-price">$159.00</span>
-                  </div>
-                  <strong class="build-part-title">Samsung 990 PRO 2TB PCIe Gen4 with Heatsink</strong>
-                  <div class="build-part-chips">
-                    <span>7,450 MB/s Read</span>
-                    <span>Integrated Heatsink</span>
-                    <span>Pascal Controller</span>
-                    <span>PS5 Compatible</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-6" data-name="Kingston KC3000 2TB NVMe" data-price="129.00" data-watts="7" data-gen="gen4" data-cap="2tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">VALUE GEN4</span>
-                    <span class="build-part-price">$129.00</span>
-                  </div>
-                  <strong class="build-part-title">Kingston KC3000 2TB PCIe Gen4 NVMe M.2</strong>
-                  <div class="build-part-chips">
-                    <span>7,000 MB/s Read</span>
-                    <span>Graphene Spreader</span>
-                    <span>1600 TBW</span>
-                    <span>2TB Storage</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-7" data-name="Crucial P3 Plus 1TB NVMe" data-price="64.00" data-watts="5" data-gen="gen4" data-cap="1tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">BUDGET 1TB</span>
-                    <span class="build-part-price">$64.00</span>
-                  </div>
-                  <strong class="build-part-title">Crucial P3 Plus 1TB PCIe Gen4 NVMe M.2</strong>
-                  <div class="build-part-chips">
-                    <span>5,000 MB/s Read</span>
-                    <span>1TB Capacity</span>
-                    <span>Affordable OS Drive</span>
-                    <span>Gen4 Speed</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="ssd" data-id="ssd-8" data-name="Seagate FireCuda 530 4TB NVMe" data-price="329.00" data-watts="9" data-gen="gen4" data-cap="4tb">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">ENDURANCE 4TB</span>
-                    <span class="build-part-price">$329.00</span>
-                  </div>
-                  <strong class="build-part-title">Seagate FireCuda 530 4TB PCIe Gen4 NVMe</strong>
-                  <div class="build-part-chips">
-                    <span>7,300 MB/s Read</span>
-                    <span>5100 TBW Extreme</span>
-                    <span>Rescue Recovery</span>
-                    <span>4TB Workstation</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ M.2 Slot Compatible</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select SSD</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 7: POWER SUPPLY (PSU) --> */}
-            <div class="build-stage-card" id="stage-psu">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">7</span>
-                  <div>
-                    <h3 class="build-stage-name">Power Supply (PSU)</h3>
-                    <small class="build-stage-hint">ATX 3.1 &bull; 80-Plus Gold & Platinum &bull; 12V-2x6 Cable</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">8 PSUs available</span>
-                  <span class="build-stage-status selected" id="status-psu">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search PSUs (e.g. 850W, 1000W, RM850x, Seasonic)..." data-stage="psu"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="wattage" data-filter="all">All Wattages</button>
-                  <button class="build-pill" data-filter-group="wattage" data-filter="1000w">1000W+</button>
-                  <button class="build-pill" data-filter-group="wattage" data-filter="850w">850W</button>
-                  <button class="build-pill" data-filter-group="wattage" data-filter="750w">750W</button>
-                  <button class="build-pill" data-filter-group="wattage" data-filter="650w">650W</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-psu">
-                
-                <div class="build-part-card selected" data-category="psu" data-id="psu-1" data-name="Corsair RM850x 850W Gold ATX 3.1" data-price="139.00" data-capacity="850" data-wattage="850w">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">850 WATTS</span>
-                    <span class="build-part-price">$139.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair RM850x 850W 80+ Gold Modular ATX 3.1</strong>
-                  <div class="build-part-chips">
-                    <span>850W Output</span>
-                    <span>80+ Gold</span>
-                    <span>12V-2x6 GPU Cable</span>
-                    <span>Zero RPM Fan</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-2" data-name="ASUS ROG Thor 1000W Platinum II" data-price="329.00" data-capacity="1000" data-wattage="1000w">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">1000W PLATINUM</span>
-                    <span class="build-part-price">$329.00</span>
-                  </div>
-                  <strong class="build-part-title">ASUS ROG Thor 1000W Platinum II Modular PSU</strong>
-                  <div class="build-part-chips">
-                    <span>1000W Output</span>
-                    <span>80+ Platinum</span>
-                    <span>OLED Power Display</span>
-                    <span>10-Yr Warranty</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-3" data-name="Seasonic Vertex GX-1000 ATX 3.1" data-price="189.00" data-capacity="1000" data-wattage="1000w">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">TIER-1 SEASONIC</span>
-                    <span class="build-part-price">$189.00</span>
-                  </div>
-                  <strong class="build-part-title">Seasonic Vertex GX-1000 1000W 80+ Gold ATX 3.1</strong>
-                  <div class="build-part-chips">
-                    <span>1000W Gold</span>
-                    <span>Native PCIe 5.1</span>
-                    <span>135mm FDB Fan</span>
-                    <span>12-Yr Warranty</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-4" data-name="be quiet! Straight Power 12 850W" data-price="159.00" data-capacity="850" data-wattage="850w">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">SILENT PLATINUM</span>
-                    <span class="build-part-price">$159.00</span>
-                  </div>
-                  <strong class="build-part-title">be quiet! Straight Power 12 850W Platinum ATX 3.1</strong>
-                  <div class="build-part-chips">
-                    <span>850W Output</span>
-                    <span>80+ Platinum 94%</span>
-                    <span>Silent Wings 135mm</span>
-                    <span>Single-Rail 12V</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-5" data-name="Corsair RM1000x 1000W Gold" data-price="179.00" data-capacity="1000" data-wattage="1000w">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">HIGH CAPACITY</span>
-                    <span class="build-part-price">$179.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair RM1000x 1000W 80+ Gold Modular ATX 3.1</strong>
-                  <div class="build-part-chips">
-                    <span>1000W Gold</span>
-                    <span>105°C Japanese Caps</span>
-                    <span>Magnetic Levitation</span>
-                    <span>10-Yr Warranty</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-6" data-name="MSI MAG A750GL 750W Gold" data-price="99.00" data-capacity="750" data-wattage="750w">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">COMPACT 140MM</span>
-                    <span class="build-part-price">$99.00</span>
-                  </div>
-                  <strong class="build-part-title">MSI MAG A750GL 750W 80+ Gold Modular ATX 3.0</strong>
-                  <div class="build-part-chips">
-                    <span>750W Output</span>
-                    <span>80+ Gold</span>
-                    <span>Dual-Color 16-Pin</span>
-                    <span>Compact Depth</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-7" data-name="Corsair RM750e 750W Gold" data-price="89.00" data-capacity="750" data-wattage="750w">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">BUDGET GOLD</span>
-                    <span class="build-part-price">$89.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair RM750e 750W 80+ Gold Modular ATX 3.0</strong>
-                  <div class="build-part-chips">
-                    <span>750W Output</span>
-                    <span>80+ Gold Rated</span>
-                    <span>Low Noise Level</span>
-                    <span>7-Yr Warranty</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="psu" data-id="psu-8" data-name="Seasonic Focus GX-650 650W" data-price="85.00" data-capacity="650" data-wattage="650w">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">650W VALUE</span>
-                    <span class="build-part-price">$85.00</span>
-                  </div>
-                  <strong class="build-part-title">Seasonic Focus GX-650 650W 80+ Gold Modular</strong>
-                  <div class="build-part-chips">
-                    <span>650W Gold</span>
-                    <span>Fluid Dynamic Bearing</span>
-                    <span>Cable-Free Design</span>
-                    <span>10-Yr Warranty</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Exceeds 415W System Load</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select PSU</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 8: PC CASE (CHASSIS) --> */}
-            <div class="build-stage-card" id="stage-case">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">8</span>
-                  <div>
-                    <h3 class="build-stage-name">PC Case (Chassis)</h3>
-                    <small class="build-stage-hint">Dual-Chamber Panoramic &bull; High Airflow Mid-Tower</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">8 cases available</span>
-                  <span class="build-stage-status selected" id="status-case">Selected ✓</span>
-                </div>
-              </div>
-
-              {/* Component Filter Toolbar --> */}
-              <div class="build-filter-toolbar">
-                <div class="build-filter-search">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="search" class="build-search-input" placeholder="Search cases (e.g. H9 Flow, Fractal North, O11 Vision, 4000D)..." data-stage="case"/>
-                </div>
-                <div class="build-filter-pills">
-                  <button class="build-pill active" data-filter-group="style" data-filter="all">All Styles</button>
-                  <button class="build-pill" data-filter-group="style" data-filter="dual">Panoramic Dual-Chamber</button>
-                  <button class="build-pill" data-filter-group="style" data-filter="airflow">High-Airflow Mesh</button>
-                  <button class="build-pill" data-filter-group="style" data-filter="itx">Mini-ITX SFF</button>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-case">
-                
-                <div class="build-part-card selected" data-category="case" data-id="case-1" data-name="NZXT H9 Flow Panoramic Glass" data-price="159.00" data-gpu-clearance="435" data-style="dual">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">DUAL CHAMBER</span>
-                    <span class="build-part-price">$159.00</span>
-                  </div>
-                  <strong class="build-part-title">NZXT H9 Flow Dual-Chamber Panoramic Glass ATX Case</strong>
-                  <div class="build-part-chips">
-                    <span>ATX Support</span>
-                    <span>Up to 360mm Rad</span>
-                    <span>435mm GPU Clearance</span>
-                    <span>Mesh Top Panel</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-primary build-select-btn">Selected ✓</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-2" data-name="Fractal Design North Charcoal Mesh" data-price="139.00" data-gpu-clearance="355" data-style="airflow">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">REAL WALNUT WOOD</span>
-                    <span class="build-part-price">$139.00</span>
-                  </div>
-                  <strong class="build-part-title">Fractal Design North Charcoal Black Mesh ATX Case</strong>
-                  <div class="build-part-chips">
-                    <span>Real Walnut Front</span>
-                    <span>355mm GPU Space</span>
-                    <span>Dual Aspect 140mm</span>
-                    <span>Fine Mesh Side</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-3" data-name="Lian Li O11 Vision Chrome" data-price="139.00" data-gpu-clearance="455" data-style="dual">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">TRIPLE GLASS</span>
-                    <span class="build-part-price">$139.00</span>
-                  </div>
-                  <strong class="build-part-title">Lian Li O11 Vision Chrome Seamless Glass ATX Case</strong>
-                  <div class="build-part-chips">
-                    <span>Seamless 3-Sided Glass</span>
-                    <span>455mm GPU Space</span>
-                    <span>Dual 360mm Rads</span>
-                    <span>Mirror Finish</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-4" data-name="Corsair 4000D Airflow High-Airflow" data-price="89.00" data-gpu-clearance="360" data-style="airflow">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">AIRFLOW CLASSIC</span>
-                    <span class="build-part-price">$89.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair 4000D Airflow High-Airflow Mid-Tower ATX</strong>
-                  <div class="build-part-chips">
-                    <span>RapidRoute Cables</span>
-                    <span>360mm Rad Space</span>
-                    <span>Dual AirGuide Fans</span>
-                    <span>Steel Front Panel</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-5" data-name="Hyte Y70 Touch Infinite Panoramic" data-price="379.00" data-gpu-clearance="422" data-style="dual">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">4K TOUCHSCREEN</span>
-                    <span class="build-part-price">$379.00</span>
-                  </div>
-                  <strong class="build-part-title">Hyte Y70 Touch Infinite Panoramic ATX Chassis</strong>
-                  <div class="build-part-chips">
-                    <span>14.5" 4K 60Hz Display</span>
-                    <span>PCIe 4.0 Luxury Riser</span>
-                    <span>422mm GPU Space</span>
-                    <span>Cold Floor Cooling</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-6" data-name="Lian Li LANCOOL 216 RGB" data-price="99.00" data-gpu-clearance="392" data-style="airflow">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">DUAL 160MM FANS</span>
-                    <span class="build-part-price">$99.00</span>
-                  </div>
-                  <strong class="build-part-title">Lian Li LANCOOL 216 RGB High-Airflow Mid-Tower</strong>
-                  <div class="build-part-chips">
-                    <span>Dual 160mm ARGB Fans</span>
-                    <span>392mm GPU Space</span>
-                    <span>Continuous Mesh</span>
-                    <span>Rear PCIe Fan Bracket</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-7" data-name="Fractal Design Terra Jade SFF" data-price="179.00" data-gpu-clearance="322" data-style="itx">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">PREMIUM SFF</span>
-                    <span class="build-part-price">$179.00</span>
-                  </div>
-                  <strong class="build-part-title">Fractal Design Terra Jade Anodized Mini-ITX Case</strong>
-                  <div class="build-part-chips">
-                    <span>10.4L SFF Volume</span>
-                    <span>Real Walnut Accent</span>
-                    <span>PCIe 4.0 Riser Cable</span>
-                    <span>Micro-Footprint</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill">Mini-ITX Only</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="case" data-id="case-8" data-name="NZXT H5 Flow Compact ATX" data-price="84.00" data-gpu-clearance="365" data-style="airflow">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">COMPACT VALUE</span>
-                    <span class="build-part-price">$84.00</span>
-                  </div>
-                  <strong class="build-part-title">NZXT H5 Flow Compact High-Airflow ATX Case</strong>
-                  <div class="build-part-chips">
-                    <span>Dedicated GPU Air Duct</span>
-                    <span>365mm GPU Space</span>
-                    <span>Perforated Panels</span>
-                    <span>Ultra-Clean Cables</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <span class="build-compat-pill match">✓ Fits ATX Motherboard</span>
-                    <button class="btn btn-sm btn-outline build-select-btn">Select Case</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* STAGE 9: CASE FANS & CUSTOM EXTRAS (OPTIONAL) --> */}
-            <div class="build-stage-card" id="stage-extras">
-              <div class="build-stage-header">
-                <div class="build-stage-title-wrap">
-                  <span class="build-stage-num">9</span>
-                  <div>
-                    <h3 class="build-stage-name">Case Fans & Custom Accessories (Optional)</h3>
-                    <small class="build-stage-hint">RGB Fan Kits &bull; Custom Sleeved Cables &bull; Acoustic Mats</small>
-                  </div>
-                </div>
-                <div class="build-stage-header-right">
-                  <span class="build-stage-avail-count">6 items available</span>
-                  <span class="build-stage-status" id="status-extras">Optional</span>
-                </div>
-              </div>
-
-              <div class="build-components-grid" id="grid-extras">
-                
-                <div class="build-part-card" data-category="extras" data-id="extra-1" data-name="Lian Li UNI FAN TL LCD 120 (3-Pack)" data-price="139.00" data-watts="10">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">LCD SCREEN FANS</span>
-                    <span class="build-part-price">$139.00</span>
-                  </div>
-                  <strong class="build-part-title">Lian Li UNI FAN TL LCD 120 Wireless 3-Pack</strong>
-                  <div class="build-part-chips">
-                    <span>1.6" IPS LCD Display</span>
-                    <span>Wireless Chain Link</span>
-                    <span>L-Connect 3 Control</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <button class="btn btn-sm btn-outline build-select-btn">Add Fans</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="extras" data-id="extra-2" data-name="Corsair iCUE LINK QX120 RGB (3-Pack)" data-price="119.00" data-watts="10">
-                  <div class="build-part-top">
-                    <span class="badge badge-success">SINGLE CABLE LINK</span>
-                    <span class="build-part-price">$119.00</span>
-                  </div>
-                  <strong class="build-part-title">Corsair iCUE LINK QX120 RGB 3-Pack with Hub</strong>
-                  <div class="build-part-chips">
-                    <span>34 RGB LEDs Per Fan</span>
-                    <span>Magnetic Dome Bearing</span>
-                    <span>iCUE Link Hub</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <button class="btn btn-sm btn-outline build-select-btn">Add Fans</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="extras" data-id="extra-3" data-name="Noctua NF-A12x25 chromax (120mm)" data-price="34.00" data-watts="2">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">REFERENCE FAN</span>
-                    <span class="build-part-price">$34.00</span>
-                  </div>
-                  <strong class="build-part-title">Noctua NF-A12x25 PWM chromax.black 120mm Fan</strong>
-                  <div class="build-part-chips">
-                    <span>Sterrox® LCP Material</span>
-                    <span>0.5mm Tip Clearance</span>
-                    <span>Ultra-Quiet 2000 RPM</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <button class="btn btn-sm btn-outline build-select-btn">Add Fan</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="extras" data-id="extra-4" data-name="Arctic P12 Max 120mm (5-Pack)" data-price="39.00" data-watts="6">
-                  <div class="build-part-top">
-                    <span class="badge badge-warning">BEST VALUE PACK</span>
-                    <span class="build-part-price">$39.00</span>
-                  </div>
-                  <strong class="build-part-title">Arctic P12 Max High-Pressure 120mm 5-Pack</strong>
-                  <div class="build-part-chips">
-                    <span>3300 RPM High Static</span>
-                    <span>0dB Zero RPM Mode</span>
-                    <span>Dual Ball Bearing</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <button class="btn btn-sm btn-outline build-select-btn">Add Fans</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="extras" data-id="extra-5" data-name="Custom Sleeved 12V-2x6 & 24-Pin Cables" data-price="49.00" data-watts="0">
-                  <div class="build-part-top">
-                    <span class="badge badge-accent">PRO CABLING</span>
-                    <span class="build-part-price">$49.00</span>
-                  </div>
-                  <strong class="build-part-title">Custom GX16 Aviator Sleeved Cable Extension Kit</strong>
-                  <div class="build-part-chips">
-                    <span>16AWG High Current</span>
-                    <span>Braided Paracord</span>
-                    <span>Stealth Cable Combs</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <button class="btn btn-sm btn-outline build-select-btn">Add Cables</button>
-                  </div>
-                </div>
-
-                <div class="build-part-card" data-category="extras" data-id="extra-6" data-name="Merino Wool XXL Acoustic Desk Mat" data-price="45.00" data-watts="0">
-                  <div class="build-part-top">
-                    <span class="badge badge-primary">DESK ERGONOMICS</span>
-                    <span class="build-part-price">$45.00</span>
-                  </div>
-                  <strong class="build-part-title">Natural Merino Wool XXL Acoustic Desk Mat</strong>
-                  <div class="build-part-chips">
-                    <span>900 x 400mm Surface</span>
-                    <span>Vibration Damping</span>
-                    <span>Anti-Slip Cork Base</span>
-                  </div>
-                  <div class="build-part-bottom">
-                    <button class="btn btn-sm btn-outline build-select-btn">Add Mat</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT COLUMN: STICKY BUILD SUMMARY & COMPATIBILITY --> */}
-          <aside class="build-summary-sidebar" aria-label="System Build Summary">
-            <div class="build-summary-card">
-              
-              <div class="build-summary-top">
-                <div>
-                  <h3 class="build-summary-title">Your Custom PC Build</h3>
-                  <small class="build-summary-sub">All components verified</small>
-                </div>
-                <span class="badge badge-success" id="build-compat-badge">✓ 100% Compatible</span>
-              </div>
-
-              {/* Itemized List with Change/Remove Actions --> */}
-              <div class="build-summary-items" id="build-summary-lines">
-                {/* Dynamically updated by js/build-pc.js --> */}
-              </div>
-
-              <hr class="divider" style={{marginBlock: 'var(--space-4)'}}/>
-
-              {/* Wattage Meter --> */}
-              <div class="build-wattage-box">
-                <div class="build-wattage-header">
-                  <span>Estimated Peak System Load:</span>
-                  <strong id="build-total-watts">415 Watts</strong>
-                </div>
-                <div class="build-wattage-bar">
-                  <div class="build-wattage-fill" id="build-wattage-fill" style={{width: '48%'}}></div>
-                </div>
-                <small class="build-wattage-note" id="build-wattage-note">Recommended PSU: <strong>650W – 850W</strong> (Selected: 850W ✓)</small>
-              </div>
-
-              {/* Compatibility Verification Checklist --> */}
-              <div class="build-compat-box" id="build-compat-checklist">
-                <div class="build-compat-item match">✓ CPU and Motherboard socket match (AM5)</div>
-                <div class="build-compat-item match">✓ DDR5 RAM generation supported</div>
-                <div class="build-compat-item match">✓ Cooler AM5 mounting bracket verified</div>
-                <div class="build-compat-item match">✓ GPU length fits case clearance (280mm &lt; 435mm)</div>
-                <div class="build-compat-item match">✓ PSU capacity exceeds peak system wattage</div>
-              </div>
-
-              <hr class="divider" style={{marginBlock: 'var(--space-4)'}}/>
-
-              {/* Performance Radar Meters --> */}
-              <div class="build-performance-box">
-                <div class="build-perf-heading">ESTIMATED WORKLOAD SCORES</div>
-                <div class="build-perf-row">
-                  <span>1440p / 4K Gaming:</span>
-                  <strong>100 / 100</strong>
-                </div>
-                <div class="build-perf-row">
-                  <span>3D Rendering & Blender:</span>
-                  <strong>92 / 100</strong>
-                </div>
-                <div class="build-perf-row">
-                  <span>Streaming & Video Editing:</span>
-                  <strong>98 / 100</strong>
-                </div>
-              </div>
-
-              <hr class="divider" style={{marginBlock: 'var(--space-4)'}}/>
-
-              {/* Total Price & Actions --> */}
-              <div class="build-summary-total-row">
-                <span>Estimated Total:</span>
-                <strong class="build-total-price" id="build-total-price-display">$1,943.00</strong>
-              </div>
-
-              <div class="build-summary-actions">
-                <button class="btn btn-lg btn-primary btn-block" id="build-add-cart-btn">
-                  <span>🛒 Add Complete Build to Cart</span>
-                </button>
-                <button class="btn btn-secondary btn-block" id="build-save-config-btn">
-                  <span>💾 Save Build Configuration</span>
-                </button>
-              </div>
-
-              <div class="build-guarantee-note">
-                <small>🔒 Includes full manufacturer warranties, free insured shipping, and expert compatibility verification prior to dispatch.</small>
-              </div>
-
-            </div>
-          </aside>
-
-        </div>
-
-      </div>
-    </section>
-
-    {/* 5. RECOMMENDED PRE-CONFIGURED BUILDS --> */}
-    <section class="home-section" aria-label="Recommended Pre-Configured Builds">
-      <div class="container">
-        <div class="home-section-box">
-          <div class="home-section-header">
-            <div>
-              <h2 class="home-section-title">Pre-Configured Hardware Builds</h2>
-              <span class="home-section-eyebrow">TESTED & OPTIMIZED FOR POPULAR BUDGET TIERS</span>
-            </div>
-          </div>
-
-          <div class="build-recommended-grid">
-            
-            <div class="build-rec-card">
-              <div class="build-rec-badge">ESPORTS SWEET SPOT</div>
-              <h3 class="build-rec-title">1080p Ultra Esports Rig</h3>
-              <p class="build-rec-specs">Ryzen 5 7600 &bull; RX 7600 8GB &bull; 16GB DDR5 &bull; 1TB NVMe &bull; 650W PSU</p>
-              <div class="build-rec-footer">
-                <span class="build-rec-price">$699.00</span>
-                <button class="btn btn-xs btn-outline load-rec-build" data-rec="699">Load Config</button>
-              </div>
-            </div>
-
-            <div class="build-rec-card featured">
-              <div class="build-rec-badge">MOST POPULAR</div>
-              <h3 class="build-rec-title">1440p High FPS Gaming Rig</h3>
-              <p class="build-rec-specs">Ryzen 7 7800X3D &bull; RTX 5070 12GB &bull; 32GB DDR5 &bull; 2TB Gen5 &bull; 850W PSU</p>
-              <div class="build-rec-footer">
-                <span class="build-rec-price">$1,663.00</span>
-                <button class="btn btn-xs btn-primary load-rec-build" data-rec="1663">Current Load</button>
-              </div>
-            </div>
-
-            <div class="build-rec-card">
-              <div class="build-rec-badge">4K ENTHUSIAST</div>
-              <h3 class="build-rec-title">4K Ultimate Battlestation</h3>
-              <p class="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 &bull; 4TB Gen5 &bull; 1000W Platinum</p>
-              <div class="build-rec-footer">
-                <span class="build-rec-price">$2,683.00</span>
-                <button class="btn btn-xs btn-outline load-rec-build" data-rec="2683">Load Config</button>
-              </div>
-            </div>
-
-            <div class="build-rec-card">
-              <div class="build-rec-badge">3D & CAD WORKSTATION</div>
-              <h3 class="build-rec-title">Creator Studio Pro Rig</h3>
-              <p class="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 7200 &bull; 4TB Gen5 &bull; 360mm AIO</p>
-              <div class="build-rec-footer">
-                <span class="build-rec-price">$2,842.00</span>
-                <button class="btn btn-xs btn-outline load-rec-build" data-rec="2842">Load Config</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* 6. HARDWARE BUILD GUIDES --> */}
-    <section class="home-section" aria-label="PC Building Guides">
-      <div class="container">
-        <div class="home-section-box">
-          <div class="home-section-header">
-            <div>
-              <h2 class="home-section-title">Hardware Buyer & Builder Guides</h2>
-              <span class="home-section-eyebrow">STEP-BY-STEP ADVICE FROM BENCHMARK LABS</span>
-            </div>
-            <a href="blog.html" class="home-view-all-link">Browse All Guides &rarr;</a>
-          </div>
-
-          <div class="home-guides-grid">
-            <div class="home-guide-card">
-              <div class="home-guide-img">
-                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&auto=format&fit=crop&q=80" alt="GPU Guide"/>
-                <span class="home-guide-badge">GPU SIZING</span>
-              </div>
-              <div class="home-guide-body">
-                <h3 class="home-guide-title">How to Size Your GPU: 1080p, 1440p & 4K Recommendations</h3>
-                <p class="home-guide-excerpt">Understand VRAM buffer requirements and PCIe lane saturation for high-refresh gaming.</p>
-              </div>
-            </div>
-
-            <div class="home-guide-card">
-              <div class="home-guide-img">
-                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80" alt="PSU Guide"/>
-                <span class="home-guide-badge">POWER SPIKES</span>
-              </div>
-              <div class="home-guide-body">
-                <h3 class="home-guide-title">Choosing a Power Supply: ATX 3.1 & 12V-2x6 Safety Standards</h3>
-                <p class="home-guide-excerpt">Calculate transient loads and Gold vs. Platinum efficiency curves for long-term reliability.</p>
-              </div>
-            </div>
-
-            <div class="home-guide-card">
-              <div class="home-guide-img">
-                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&auto=format&fit=crop&q=80" alt="Cooling Guide"/>
-                <span class="home-guide-badge">THERMAL TUNING</span>
-              </div>
-              <div class="home-guide-body">
-                <h3 class="home-guide-title">Air vs Liquid Cooling: What Does Your Processor Actually Need?</h3>
-                <p class="home-guide-excerpt">Comparing dual-tower heatsinks with 360mm AIO radiators under sustained Blender rendering.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* 7. PC BUILDER FAQ ACCORDION --> */}
-    <section class="home-section" aria-label="Frequently Asked Questions">
-      <div class="container">
-        <div class="home-section-box">
-          <div class="home-section-header">
-            <div>
-              <h2 class="home-section-title">Frequently Asked Questions</h2>
-              <span class="home-section-eyebrow">COMMON PC CONFIGURATION QUESTIONS</span>
-            </div>
-          </div>
-
-          <div class="build-faq-accordion" id="build-faq-accordion">
-            
-            <div class="build-faq-item">
-              <button class="build-faq-question">
-                <span>How does LUMEN guarantee 100% hardware compatibility?</span>
-                <span class="build-faq-icon">+</span>
-              </button>
-              <div class="build-faq-answer">
-                <p>Our compatibility engine cross-references physical CPU sockets (e.g. AM5, LGA1851), memory generations (DDR5 vs DDR4), PSU transient headroom, PCIe lane bifurcation, and physical chassis clearances for GPU lengths and radiator thicknesses.</p>
-              </div>
-            </div>
-
-            <div class="build-faq-item">
-              <button class="build-faq-question">
-                <span>Can LUMEN assemble and test the PC for me before shipping?</span>
-                <span class="build-faq-icon">+</span>
-              </button>
-              <div class="build-faq-answer">
-                <p>Yes! When checking out with a complete build, you can select our optional "White-Glove Assembly & Stress Test" service ($79), which includes cable management, latest BIOS flashing, memory EXPO profile validation, and a 24-hour thermal burn-in.</p>
-              </div>
-            </div>
-
-            <div class="build-faq-item">
-              <button class="build-faq-question">
-                <span>Can I save my build and finish selecting parts later?</span>
-                <span class="build-faq-icon">+</span>
-              </button>
-              <div class="build-faq-answer">
-                <p>Absolutely. Clicking "Save Build Configuration" stores your selected parts in your browser and your customer account profile for instant retrieval on any device.</p>
-              </div>
-            </div>
-
-            <div class="build-faq-item">
-              <button class="build-faq-question">
-                <span>What warranty coverage comes with custom PC components?</span>
-                <span class="build-faq-icon">+</span>
-              </button>
-              <div class="build-faq-answer">
-                <p>Every individual part includes full official manufacturer warranty coverage (typically 3 years for CPUs & GPUs, 5 years for SSDs, and 10 years for PSUs). Additionally, LUMEN provides a 30-day hassle-free return and replacement policy.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
+        <main class="build-main-content">
+
+            {/* Breadcrumb --> */}
+            <BreadcrumbNavigation path={breadcrumbSections}></BreadcrumbNavigation>
+
+            {/* 1. BUILDER INTRODUCTION --> */}
+            <section class="build-intro-section">
+                <div class="container">
+                    <div class="build-intro-box">
+                        <div class="build-intro-text-col">
+                            <div class="build-intro-badge">
+                                <span class="home-badge-icon">🛠️</span>
+                                <span>100% COMPATIBILITY GUARANTEE &bull; SYSTEM CONFIGURATOR</span>
+                            </div>
+                            <h1 class="build-intro-title">Build Your Dream PC Component by Component</h1>
+                            <p class="build-intro-desc">
+                                Select perfectly matched hardware with real-time socket validation, power supply wattage calculations, and physical case clearance verification.
+                            </p>
+                        </div>
+                        <div class="build-intro-action-col">
+                            <a href="#pc-builder-workbench" class="btn btn-lg btn-primary">Start System Build &darr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 2. CHOOSE YOUR PURPOSE --> */}
+            <section class="build-purpose-section" aria-label="Select Workload Purpose">
+                <div class="container">
+                    <div class="home-section-box">
+                        <div class="home-section-header">
+                            <div>
+                                <h2 class="home-section-title">What Are You Building For?</h2>
+                                <span class="home-section-eyebrow">STEP 1: SELECT YOUR PRIMARY WORKLOAD</span>
+                            </div>
+                        </div>
+
+                        <div class="build-purpose-grid" id="build-purpose-options">
+                            <button class="build-purpose-card active" data-purpose="gaming">
+                                <span class="build-purpose-icon">🎮</span>
+                                <strong>Gaming & Esports</strong>
+                                <small>High FPS & Low Latency</small>
+                            </button>
+                            <button class="build-purpose-card" data-purpose="creation">
+                                <span class="build-purpose-icon">🎨</span>
+                                <strong>3D & 4K Creation</strong>
+                                <small>Blender, Premiere & CAD</small>
+                            </button>
+                            <button class="build-purpose-card" data-purpose="streaming">
+                                <span class="build-purpose-icon">📡</span>
+                                <strong>Streaming & Broadcast</strong>
+                                <small>Dual AV1 Encoding</small>
+                            </button>
+                            <button class="build-purpose-card" data-purpose="coding">
+                                <span class="build-purpose-icon">💻</span>
+                                <strong>Software & Compiling</strong>
+                                <small>Multi-Threaded Workloads</small>
+                            </button>
+                            <button class="build-purpose-card" data-purpose="ai">
+                                <span class="build-purpose-icon">🤖</span>
+                                <strong>AI & Machine Learning</strong>
+                                <small>High VRAM & Tensor Compute</small>
+                            </button>
+                            <button class="build-purpose-card" data-purpose="productivity">
+                                <span class="build-purpose-icon">🏢</span>
+                                <strong>Office & Productivity</strong>
+                                <small>Silent & Multi-Display</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 3. CHOOSE YOUR BUDGET --> */}
+            <section class="build-budget-section" aria-label="Select Target Budget">
+                <div class="container">
+                    <div class="home-section-box">
+                        <div class="home-section-header">
+                            <div>
+                                <h2 class="home-section-title">What's Your Target Budget?</h2>
+                                <span class="home-section-eyebrow">STEP 2: SELECT SYSTEM INVESTMENT LEVEL</span>
+                            </div>
+                        </div>
+
+                        <div class="build-budget-grid" id="build-budget-options">
+                            <button class="build-budget-card" data-budget="under600">
+                                <strong>Under $600</strong>
+                                <small>Entry Esports</small>
+                            </button>
+                            <button class="build-budget-card" data-budget="600-900">
+                                <strong>$600 – $900</strong>
+                                <small>1080p Ultra</small>
+                            </button>
+                            <button class="build-budget-card active" data-budget="900-1200">
+                                <strong>$900 – $1,200</strong>
+                                <small>1440p Sweet Spot</small>
+                            </button>
+                            <button class="build-budget-card" data-budget="1200-1500">
+                                <strong>$1,200 – $1,500</strong>
+                                <small>High FPS 1440p</small>
+                            </button>
+                            <button class="build-budget-card" data-budget="1500-2000">
+                                <strong>$1,500 – $2,000</strong>
+                                <small>4K Enthusiast</small>
+                            </button>
+                            <button class="build-budget-card" data-budget="2000plus">
+                                <strong>$2,000+</strong>
+                                <small>Ultimate Flagship</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 4. MAIN PC BUILDER WORKBENCH (2-COLUMN INTERFACE) --> */}
+            {/* 4. MAIN PC BUILDER WORKBENCH (2-COLUMN INTERFACE) --> */}
+            <section class="build-workbench-section" id="pc-builder-workbench" aria-label="Interactive PC Builder">
+                <div class="container">
+
+                    <div class="build-workbench-layout">
+
+                        {/* LEFT COLUMN: COMPONENT SELECTION STAGES --> */}
+                        <div class="build-stages-col">
+                            {pcBuilderData.stages.map(stage => (<BuildPCStage key={stage.id} stage={stage} ></BuildPCStage>))}
+                        </div>
+
+                        {/* RIGHT COLUMN: STICKY BUILD SUMMARY & COMPATIBILITY --> */}
+                        <aside class="build-summary-sidebar" aria-label="System Build Summary">
+                            <div class="build-summary-card">
+
+                                <div class="build-summary-top">
+                                    <div>
+                                        <h3 class="build-summary-title">Your Custom PC Build</h3>
+                                        <small class="build-summary-sub">All components verified</small>
+                                    </div>
+                                    <span class="badge badge-success" id="build-compat-badge">✓ 100% Compatible</span>
+                                </div>
+
+                                {/* Itemized List with Change/Remove Actions --> */}
+                                <div class="build-summary-items" id="build-summary-lines">
+                                    {/* Dynamically updated by js/build-pc.js --> */}
+                                </div>
+
+                                <hr class="divider" style={{ marginBlock: 'var(--space-4)' }} />
+
+                                {/* Wattage Meter --> */}
+                                <div class="build-wattage-box">
+                                    <div class="build-wattage-header">
+                                        <span>Estimated Peak System Load:</span>
+                                        <strong id="build-total-watts">415 Watts</strong>
+                                    </div>
+                                    <div class="build-wattage-bar">
+                                        <div class="build-wattage-fill" id="build-wattage-fill" style={{ width: '48%' }}></div>
+                                    </div>
+                                    <small class="build-wattage-note" id="build-wattage-note">Recommended PSU: <strong>650W – 850W</strong> (Selected: 850W ✓)</small>
+                                </div>
+
+                                {/* Compatibility Verification Checklist --> */}
+                                <div class="build-compat-box" id="build-compat-checklist">
+                                    <div class="build-compat-item match">✓ CPU and Motherboard socket match (AM5)</div>
+                                    <div class="build-compat-item match">✓ DDR5 RAM generation supported</div>
+                                    <div class="build-compat-item match">✓ Cooler AM5 mounting bracket verified</div>
+                                    <div class="build-compat-item match">✓ GPU length fits case clearance (280mm &lt; 435mm)</div>
+                                    <div class="build-compat-item match">✓ PSU capacity exceeds peak system wattage</div>
+                                </div>
+
+                                <hr class="divider" style={{ marginBlock: 'var(--space-4)' }} />
+
+                                {/* Performance Radar Meters --> */}
+                                <div class="build-performance-box">
+                                    <div class="build-perf-heading">ESTIMATED WORKLOAD SCORES</div>
+                                    <div class="build-perf-row">
+                                        <span>1440p / 4K Gaming:</span>
+                                        <strong>100 / 100</strong>
+                                    </div>
+                                    <div class="build-perf-row">
+                                        <span>3D Rendering & Blender:</span>
+                                        <strong>92 / 100</strong>
+                                    </div>
+                                    <div class="build-perf-row">
+                                        <span>Streaming & Video Editing:</span>
+                                        <strong>98 / 100</strong>
+                                    </div>
+                                </div>
+
+                                <hr class="divider" style={{ marginBlock: 'var(--space-4)' }} />
+
+                                {/* Total Price & Actions --> */}
+                                <div class="build-summary-total-row">
+                                    <span>Estimated Total:</span>
+                                    <strong class="build-total-price" id="build-total-price-display">$1,943.00</strong>
+                                </div>
+
+                                <div class="build-summary-actions">
+                                    <button class="btn btn-lg btn-primary btn-block" id="build-add-cart-btn">
+                                        <span>🛒 Add Complete Build to Cart</span>
+                                    </button>
+                                    <button class="btn btn-secondary btn-block" id="build-save-config-btn">
+                                        <span>💾 Save Build Configuration</span>
+                                    </button>
+                                </div>
+
+                                <div class="build-guarantee-note">
+                                    <small>🔒 Includes full manufacturer warranties, free insured shipping, and expert compatibility verification prior to dispatch.</small>
+                                </div>
+
+                            </div>
+                        </aside>
+
+                    </div>
+
+                </div>
+            </section>
+
+            {/* 5. RECOMMENDED PRE-CONFIGURED BUILDS --> */}
+            <section class="home-section" aria-label="Recommended Pre-Configured Builds">
+                <div class="container">
+                    <div class="home-section-box">
+                        <div class="home-section-header">
+                            <div>
+                                <h2 class="home-section-title">Pre-Configured Hardware Builds</h2>
+                                <span class="home-section-eyebrow">TESTED & OPTIMIZED FOR POPULAR BUDGET TIERS</span>
+                            </div>
+                        </div>
+
+                        <div class="build-recommended-grid">
+
+                            <div class="build-rec-card">
+                                <div class="build-rec-badge">ESPORTS SWEET SPOT</div>
+                                <h3 class="build-rec-title">1080p Ultra Esports Rig</h3>
+                                <p class="build-rec-specs">Ryzen 5 7600 &bull; RX 7600 8GB &bull; 16GB DDR5 &bull; 1TB NVMe &bull; 650W PSU</p>
+                                <div class="build-rec-footer">
+                                    <span class="build-rec-price">$699.00</span>
+                                    <button class="btn btn-xs btn-outline load-rec-build" data-rec="699">Load Config</button>
+                                </div>
+                            </div>
+
+                            <div class="build-rec-card featured">
+                                <div class="build-rec-badge">MOST POPULAR</div>
+                                <h3 class="build-rec-title">1440p High FPS Gaming Rig</h3>
+                                <p class="build-rec-specs">Ryzen 7 7800X3D &bull; RTX 5070 12GB &bull; 32GB DDR5 &bull; 2TB Gen5 &bull; 850W PSU</p>
+                                <div class="build-rec-footer">
+                                    <span class="build-rec-price">$1,663.00</span>
+                                    <button class="btn btn-xs btn-primary load-rec-build" data-rec="1663">Current Load</button>
+                                </div>
+                            </div>
+
+                            <div class="build-rec-card">
+                                <div class="build-rec-badge">4K ENTHUSIAST</div>
+                                <h3 class="build-rec-title">4K Ultimate Battlestation</h3>
+                                <p class="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 &bull; 4TB Gen5 &bull; 1000W Platinum</p>
+                                <div class="build-rec-footer">
+                                    <span class="build-rec-price">$2,683.00</span>
+                                    <button class="btn btn-xs btn-outline load-rec-build" data-rec="2683">Load Config</button>
+                                </div>
+                            </div>
+
+                            <div class="build-rec-card">
+                                <div class="build-rec-badge">3D & CAD WORKSTATION</div>
+                                <h3 class="build-rec-title">Creator Studio Pro Rig</h3>
+                                <p class="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 7200 &bull; 4TB Gen5 &bull; 360mm AIO</p>
+                                <div class="build-rec-footer">
+                                    <span class="build-rec-price">$2,842.00</span>
+                                    <button class="btn btn-xs btn-outline load-rec-build" data-rec="2842">Load Config</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 6. HARDWARE BUILD GUIDES --> */}
+            <section class="home-section" aria-label="PC Building Guides">
+                <div class="container">
+                    <div class="home-section-box">
+                        <div class="home-section-header">
+                            <div>
+                                <h2 class="home-section-title">Hardware Buyer & Builder Guides</h2>
+                                <span class="home-section-eyebrow">STEP-BY-STEP ADVICE FROM BENCHMARK LABS</span>
+                            </div>
+                            <a href="blog.html" class="home-view-all-link">Browse All Guides &rarr;</a>
+                        </div>
+
+                        <div class="home-guides-grid">
+                            <div class="home-guide-card">
+                                <div class="home-guide-img">
+                                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&auto=format&fit=crop&q=80" alt="GPU Guide" />
+                                    <span class="home-guide-badge">GPU SIZING</span>
+                                </div>
+                                <div class="home-guide-body">
+                                    <h3 class="home-guide-title">How to Size Your GPU: 1080p, 1440p & 4K Recommendations</h3>
+                                    <p class="home-guide-excerpt">Understand VRAM buffer requirements and PCIe lane saturation for high-refresh gaming.</p>
+                                </div>
+                            </div>
+
+                            <div class="home-guide-card">
+                                <div class="home-guide-img">
+                                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80" alt="PSU Guide" />
+                                    <span class="home-guide-badge">POWER SPIKES</span>
+                                </div>
+                                <div class="home-guide-body">
+                                    <h3 class="home-guide-title">Choosing a Power Supply: ATX 3.1 & 12V-2x6 Safety Standards</h3>
+                                    <p class="home-guide-excerpt">Calculate transient loads and Gold vs. Platinum efficiency curves for long-term reliability.</p>
+                                </div>
+                            </div>
+
+                            <div class="home-guide-card">
+                                <div class="home-guide-img">
+                                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&auto=format&fit=crop&q=80" alt="Cooling Guide" />
+                                    <span class="home-guide-badge">THERMAL TUNING</span>
+                                </div>
+                                <div class="home-guide-body">
+                                    <h3 class="home-guide-title">Air vs Liquid Cooling: What Does Your Processor Actually Need?</h3>
+                                    <p class="home-guide-excerpt">Comparing dual-tower heatsinks with 360mm AIO radiators under sustained Blender rendering.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 7. PC BUILDER FAQ ACCORDION --> */}
+            <section class="home-section" aria-label="Frequently Asked Questions">
+                <div class="container">
+                    <div class="home-section-box">
+                        <div class="home-section-header">
+                            <div>
+                                <h2 class="home-section-title">Frequently Asked Questions</h2>
+                                <span class="home-section-eyebrow">COMMON PC CONFIGURATION QUESTIONS</span>
+                            </div>
+                        </div>
+
+                        <div class="build-faq-accordion" id="build-faq-accordion">
+
+                            <div class="build-faq-item">
+                                <button class="build-faq-question">
+                                    <span>How does LUMEN guarantee 100% hardware compatibility?</span>
+                                    <span class="build-faq-icon">+</span>
+                                </button>
+                                <div class="build-faq-answer">
+                                    <p>Our compatibility engine cross-references physical CPU sockets (e.g. AM5, LGA1851), memory generations (DDR5 vs DDR4), PSU transient headroom, PCIe lane bifurcation, and physical chassis clearances for GPU lengths and radiator thicknesses.</p>
+                                </div>
+                            </div>
+
+                            <div class="build-faq-item">
+                                <button class="build-faq-question">
+                                    <span>Can LUMEN assemble and test the PC for me before shipping?</span>
+                                    <span class="build-faq-icon">+</span>
+                                </button>
+                                <div class="build-faq-answer">
+                                    <p>Yes! When checking out with a complete build, you can select our optional "White-Glove Assembly & Stress Test" service ($79), which includes cable management, latest BIOS flashing, memory EXPO profile validation, and a 24-hour thermal burn-in.</p>
+                                </div>
+                            </div>
+
+                            <div class="build-faq-item">
+                                <button class="build-faq-question">
+                                    <span>Can I save my build and finish selecting parts later?</span>
+                                    <span class="build-faq-icon">+</span>
+                                </button>
+                                <div class="build-faq-answer">
+                                    <p>Absolutely. Clicking "Save Build Configuration" stores your selected parts in your browser and your customer account profile for instant retrieval on any device.</p>
+                                </div>
+                            </div>
+
+                            <div class="build-faq-item">
+                                <button class="build-faq-question">
+                                    <span>What warranty coverage comes with custom PC components?</span>
+                                    <span class="build-faq-icon">+</span>
+                                </button>
+                                <div class="build-faq-answer">
+                                    <p>Every individual part includes full official manufacturer warranty coverage (typically 3 years for CPUs & GPUs, 5 years for SSDs, and 10 years for PSUs). Additionally, LUMEN provides a 30-day hassle-free return and replacement policy.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
 
 
 
