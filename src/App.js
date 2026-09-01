@@ -6,7 +6,7 @@ import AnnouncementBar from './components/Common/AnnouncementBar/AnnouncementBar
 import Navbar from './components/UserEnd/Navbar/Navbar';
 import Home from './components/UserEnd/HomePage/Home';
 import Footer from './components/UserEnd/Footer/Footer';
-import Shop from './components/Shop/Shop';
+import Shop from './components/UserEnd/Shop/Shop';
 import Special from './components/UserEnd/Special/Special';
 import BuildPC from './components/UserEnd/BuildPC/BuildPC';
 import Blogs from './components/UserEnd/Blogs/Blogs';
