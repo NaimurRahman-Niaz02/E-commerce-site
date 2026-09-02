@@ -1,4 +1,4 @@
-.home-header {
+.header {
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   position: sticky;
@@ -7,11 +7,11 @@
   transition: box-shadow var(--transition-normal);
 }
 
-.home-header.scrolled {
+.header.scrolled {
   box-shadow: var(--shadow-sm);
 }
 
-.home-navbar {
+.navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -19,7 +19,9 @@
   gap: var(--space-4);
 }
 
-.home-brand-logo {
+/* Brand Logo */
+
+.brand-logo {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -28,7 +30,7 @@
   flex-shrink: 0;
 }
 
-.home-brand-icon {
+.brand-icon {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
@@ -39,12 +41,12 @@
   justify-content: center;
 }
 
-.home-brand-text {
+.brand-text {
   display: flex;
   flex-direction: column;
 }
 
-.home-brand-name {
+.brand-name {
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -52,7 +54,7 @@
   color: var(--color-text-primary);
 }
 
-.home-brand-tag {
+.brand-tag {
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -60,13 +62,15 @@
   margin-top: 2px;
 }
 
-.home-nav-links {
+/* NavLink Part */
+
+.nav-links {
   display: flex;
   align-items: center;
   gap: var(--space-1);
 }
 
-.home-nav-links .nav-link {
+.nav-links .nav-link {
   padding: 8px 12px;
   font-size: var(--font-size-body-sm);
   font-weight: var(--font-weight-semibold);
@@ -79,44 +83,22 @@
   transition: all var(--transition-fast);
 }
 
-.home-nav-links .nav-link:hover,
-.home-nav-links .nav-link.active {
+.nav-links .nav-link:hover,
+.nav-links .nav-link.active {
   color: var(--color-text-primary);
   background-color: var(--color-surface-subtle);
 }
 
-/* Highlighted Nav Items */
-.home-nav-hot {
-  color: var(--color-error) !important;
-  font-weight: 700 !important;
-}
-.home-nav-hot:hover {
-  background-color: var(--color-error-bg) !important;
-}
-
-.home-nav-builder {
-  position: relative;
-}
-.home-builder-badge {
-  font-size: 0.6rem;
-  font-weight: 800;
-  background-color: var(--color-accent);
-  color: #ffffff;
-  padding: 1px 5px;
-  border-radius: var(--radius-xs);
-  letter-spacing: 0.05em;
-}
-
 /* MEGA MENU DROPDOWN */
-.home-nav-item-dropdown {
+.nav-item-dropdown {
   position: relative;
 }
 
-.home-chevron-icon {
+.chevron-icon {
   transition: transform var(--transition-fast);
 }
 
-.home-nav-item-dropdown:hover .home-chevron-icon {
+.nav-item-dropdown:hover .chevron-icon {
   transform: rotate(180deg);
 }
 
@@ -138,8 +120,8 @@
   pointer-events: none;
 }
 
-.home-nav-item-dropdown:hover .home-mega-menu,
-.home-nav-item-dropdown:focus-within .home-mega-menu {
+.nav-item-dropdown:hover .home-mega-menu,
+.nav-item-dropdown:focus-within .home-mega-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -216,13 +198,19 @@
   line-height: 1.4;
 }
 
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px); /* Falls back to 12px if the variable isn't defined */
+}
+
 /* Header Search Input & Suggestions */
-.home-header-search {
+.header-search {
   position: relative;
   width: 260px;
   transition: width var(--transition-normal);
 }
-.home-header-search:focus-within {
+.header-search:focus-within {
   width: 320px;
 }
 
@@ -232,7 +220,7 @@
   align-items: center;
 }
 
-.home-search-input {
+.search-input {
   height: 40px;
   font-size: 0.85rem;
   padding-left: 36px;
@@ -242,7 +230,7 @@
   border: 1px solid var(--color-border);
   transition: all var(--transition-fast);
 }
-.home-search-input:focus {
+.search-input:focus {
   background-color: #ffffff;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-light);
@@ -350,4 +338,23 @@
   justify-content: center;
   padding: 0 4px;
   border: 2px solid var(--color-surface);
+}
+
+/* User Profile Avatar */
+.avatar-wrapper {
+  padding: 2px; /* Slight padding to keep it aligned with other icons */
+}
+
+.avatar-img {
+  width: 32px; 
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-fast, 0.2s ease);
+}
+
+/* Optional: Adds a nice border ring when hovering over the profile picture */
+.avatar-wrapper:hover .avatar-img {
+  border-color: var(--color-accent);
 }
