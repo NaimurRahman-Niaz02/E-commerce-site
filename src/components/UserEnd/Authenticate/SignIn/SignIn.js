@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
 import './SignIn.css'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
 import { auth } from '../../../../Authentication/firebase.config';
 import { AuthContext } from '../../../../App';
 import { BrandLogoIcon } from '../../../../icons/icons';
@@ -23,7 +23,7 @@ const SignIn = () => {
 
     const handleEmailPasswordSignIn = async (e) => {
         e.preventDefault();
-        
+
         try {
 
             const result = await signInWithEmailAndPassword(auth, formData.email, formData.password);
@@ -97,8 +97,8 @@ const SignIn = () => {
             console.log(error.code);
             console.log(error.message);
         }
-    };  
-
+    };
+ 
 
     return (
         <div>

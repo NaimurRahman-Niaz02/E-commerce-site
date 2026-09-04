@@ -1,7 +1,8 @@
 import React from 'react';
 import './HomeFlashDealProduct.css'
+import { Link } from 'react-router-dom';
 
-const HomeFlashDealProduct = ({info}) => {
+const HomeFlashDealProduct = ({ info }) => {
     return (
         <div class="product-card home-product-card">
             <div class="product-badge-group">
@@ -38,8 +39,12 @@ const HomeFlashDealProduct = ({info}) => {
                         <span class="price-current">{info.pricing.current}</span>
                         <span class="price-original">{info.pricing.original}</span>
                     </div>
-                    <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-1">Add to
-                        Cart</button>
+                    <Link to='/product-details'>
+                        <button class="btn btn-sm btn-primary" data-action="add-to-cart" data-product-id="prod-1">
+                            Add to Cart
+                        </button>
+                    </Link>
+
                 </div>
             </div>
         </div>

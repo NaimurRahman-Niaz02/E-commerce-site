@@ -16,9 +16,16 @@ import Cart from './components/UserEnd/Cart/Cart';
 import Account from './components/UserEnd/Account/Account';
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 import SignIn from './components/UserEnd/Authenticate/SignIn/SignIn';
-import { createContext, useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 import TempPage from './components/UserEnd/TempPage/TempPage';
 import SignUp from './components/UserEnd/Authenticate/SignUp/SignUp';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from './Authentication/firebase.config';
+import ProductDetails from './components/UserEnd/ProductDetails/ProductDetails';
+import CheckOutDelivery from './components/UserEnd/ProductPurchase/CheckOutDelivery/CheckOutDelivery';
+import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/CheckOutReview';
+import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
+import OrderConfirmation from './components/UserEnd/ProductPurchase/OrderConfirmation/OrderConfirmation';
 
 export const AuthContext = createContext();
 
@@ -40,9 +47,30 @@ function App() {
         name: '',
         imgUrl: ''
     })
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                setAuthData({
+                    isSignedIn: true,
+                    email: user.email,
+                    name: user.displayName,
+                    imgUrl: user.photoURL
+                });
+            } else {
+                setAuthData({
+                    isSignedIn: false,
+                    email: '',
+                    name: '',
+                    imgUrl: ''
+                });
+            }
+        });
+
+        return () => unsubscribe();
+    }, []);
     return (
         <div>
-            <AuthContext.Provider value={{authData, setAuthData}}>
+            <AuthContext.Provider value={{ authData, setAuthData }}>
                 <BrowserRouter>
                     <Routes>
                         <Route path='/signin' element={<SignIn />} />
@@ -60,6 +88,12 @@ function App() {
                             <Route path='/cart' element={<Cart />} />
                             <Route path='/account' element={<Account />} />
                             <Route path='/temppage' element={<TempPage />} />
+                            <Route path='/product-details' element={<ProductDetails />} />
+                            <Route path='/product-delivary' element={<CheckOutDelivery />} />
+                            <Route path='/product-Review' element={<CheckOutReview />} />
+                            <Route path='/product-payment' element={<CheckOutPayment />} />
+                            <Route path='/order-confirmation' element={<OrderConfirmation />} />
+
                         </Route>
                     </Routes>
                 </BrowserRouter>
