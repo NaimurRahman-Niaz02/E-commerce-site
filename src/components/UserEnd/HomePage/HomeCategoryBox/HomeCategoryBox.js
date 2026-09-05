@@ -1,7 +1,7 @@
 import React from 'react';
 import './HomeCategoryBox.css'
 
-const HomeCategoryBox = ({info}) => {
+const HomeCategoryBox = ({ info }) => {
     return (
         <a href={info.link} class="home-cat-tile">
             <div class="home-cat-icon">{info.icon}</div>

@@ -17,7 +17,7 @@ const HomeNewsletter = () => {
                     <form className="home-newsletter-form"
                         onsubmit="event.preventDefault(); UI.showToast({title:'Subscribed!', message:'You are now registered for hardware drop alerts.', type:'success'});">
                         <div className="home-newsletter-input-group">
-                            <input type="email" className="input home-newsletter-input" placeholder="Enter your email for hardware drop alerts..." required/>
+                            <input type="email" className="input home-newsletter-input" placeholder="Enter your email for hardware drop alerts..." required />
                             <button type="submit" className="btn btn-primary home-newsletter-btn">Subscribe</button>
                         </div>
                         <div className="home-newsletter-terms">No spam ever. Unsubscribe at any time with one click.</div>

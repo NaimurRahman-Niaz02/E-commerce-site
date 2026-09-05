@@ -1,81 +1,10 @@
 import React from 'react';
 import HomeRecommandProduct from '../HomeRecommandProduct/HomeRecommandProduct';
+import { getProductsByRange } from '../../../../FakeData/manageDataset';
+import ProductCard from '../../ProductCard/ProductCard';
 
 const HomeRecommand = () => {
-    const recommendedProducts = [
-        {
-            id: "prod-8",
-            badges: [{ type: "info", text: "RECOMMENDED" }],
-            image: {
-                src: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80",
-                alt: "Aerox Gaming Mouse"
-            },
-            brand: "AeroTech",
-            title: "Aerox 59g Ultralight 26K DPI Wireless Mouse",
-            link: "pages/product-details.html?id=prod-8",
-            rating: {
-                stars: "★★★★★",
-                text: "4.7 (164)"
-            },
-            pricing: {
-                current: "$79.00"
-            }
-        },
-        {
-            id: "prod-7",
-            badges: [{ type: "info", text: "RECOMMENDED" }],
-            image: {
-                src: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=800&auto=format&fit=crop&q=80",
-                alt: "Aviator Cable"
-            },
-            brand: "LUMEN Craft",
-            title: "Custom Double-Sleeved Aviator USB-C Cable",
-            link: "pages/product-details.html?id=prod-7",
-            rating: {
-                stars: "★★★★★",
-                text: "4.9 (310)"
-            },
-            pricing: {
-                current: "$34.00"
-            }
-        },
-        {
-            id: "prod-6",
-            badges: [{ type: "info", text: "RECOMMENDED" }],
-            image: {
-                src: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&auto=format&fit=crop&q=80",
-                alt: "Merino Wool Desk Mat"
-            },
-            brand: "NordicCraft",
-            title: "Merino Wool Acoustic XXL Desk Pad",
-            link: "pages/product-details.html?id=prod-6",
-            rating: {
-                stars: "★★★★★",
-                text: "4.8 (220)"
-            },
-            pricing: {
-                current: "$45.00"
-            }
-        },
-        {
-            id: "prod-1",
-            badges: [{ type: "info", text: "RECOMMENDED" }],
-            image: {
-                src: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80",
-                alt: "Apex Pro Keyboard"
-            },
-            brand: "Keychronix",
-            title: "Apex Pro Aluminum Wireless Keyboard",
-            link: "pages/product-details.html?id=prod-1",
-            rating: {
-                stars: "★★★★★",
-                text: "4.9 (128)"
-            },
-            pricing: {
-                current: "$183.20"
-            }
-        }
-    ];
+    const prodcutsData = getProductsByRange(12, 16);
 
     return (
         <section className="home-section" aria-label="Recommended Hardware">
@@ -91,9 +20,9 @@ const HomeRecommand = () => {
                     </div>
 
                     <div className="home-product-grid">
-                        {recommendedProducts.map(pd => (<HomeRecommandProduct key={pd.id} product={pd}></HomeRecommandProduct>))}
+                        {prodcutsData.map(product => (<ProductCard key={product.id} productId={product.id} block='homeRecommanded'></ProductCard>))}
                     </div>
-                    
+
                 </div>
             </div>
         </section>

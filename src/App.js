@@ -86,14 +86,13 @@ function App() {
                             <Route path='/about' element={<About />} />
                             <Route path='/wishlist' element={<WishList />} />
                             <Route path='/cart' element={<Cart />} />
-                            <Route path='/account' element={<Account />} />
+                            <Route path='/account/*' element={<Account />} />
                             <Route path='/temppage' element={<TempPage />} />
-                            <Route path='/product-details' element={<ProductDetails />} />
+                            <Route path='/product-details/:productId/:productName' element={<ProductDetails />} />
                             <Route path='/product-delivary' element={<CheckOutDelivery />} />
                             <Route path='/product-Review' element={<CheckOutReview />} />
                             <Route path='/product-payment' element={<CheckOutPayment />} />
                             <Route path='/order-confirmation' element={<OrderConfirmation />} />
-
                         </Route>
                     </Routes>
                 </BrowserRouter>

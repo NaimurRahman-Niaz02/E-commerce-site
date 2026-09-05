@@ -48,9 +48,13 @@
   transform: translateY(-50%) scale(1.08);
 }
 
-.home-hero-arrow.prev { left: 10px; }
+.home-hero-arrow.prev {
+  left: 10px;
+}
 
-.home-hero-arrow.next { right: 10px; }
+.home-hero-arrow.next {
+  right: 10px;
+}
 
 /* Slide Pagination Dots */
 .home-hero-pagination {
@@ -80,4 +84,3 @@
   width: 28px;
   background-color: var(--color-primary);
 }
-

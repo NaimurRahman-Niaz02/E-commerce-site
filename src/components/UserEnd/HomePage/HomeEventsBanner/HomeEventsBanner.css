@@ -1,4 +1,3 @@
-
 .home-event-banner {
   border-radius: var(--radius-2xl);
   color: #ffffff;
@@ -42,4 +41,3 @@
   object-fit: cover;
   aspect-ratio: 4 / 3;
 }
-

@@ -1,7 +1,7 @@
 import React from 'react';
 import './HomeReviewCard.css'
 
-const HomeReviewCard = ({review}) => {
+const HomeReviewCard = ({ review }) => {
     return (
         <div className="home-review-card">
             <div className="home-review-rating">{review.ratings}</div>

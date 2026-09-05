@@ -22,9 +22,9 @@ const Home = () => {
             <HomeFlashDeal></HomeFlashDeal>
             <HomeNew></HomeNew>
             <HomeTopRated></HomeTopRated>
+            <HomeRecommand></HomeRecommand>
             <HomeBuildPC></HomeBuildPC>
             <HomeEvents></HomeEvents>
-            <HomeRecommand></HomeRecommand>
             <HomeAbout></HomeAbout>
             <HomeBlogs></HomeBlogs>
             <HomeReview></HomeReview>
