@@ -1,10 +1,5 @@
-import React, { useContext } from 'react';
-import { signOut } from 'firebase/auth';
+import React from 'react';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { auth } from '../../../Authentication/firebase.config';
-import { AuthContext } from '../../../App';
-
-// Import all your account components here
 import AccountDashboard from './AccountDashboard/AccountDashboard';
 import MyOrders from './MyOrders/MyOrders';
 import ShippingAddress from './ShippingAddress/ShippingAddress';
@@ -16,28 +11,22 @@ import PasswordSecurity from './PasswordSecurity/PasswordSecurity';
 import HelpSupport from './HelpSupport/HelpSupport';
 import { getProductsByRange, getUserDataById } from '../../../FakeData/manageDataset';
 import ProductCard from '../ProductCard/ProductCard';
+import { logout } from '../Authentication/AuthService/AuthService';
 
 const Account = () => {
-    const { setAuthData } = useContext(AuthContext);
+
     const navigate = useNavigate();
     
     const handleSignOut = async (e) => {
         e.preventDefault();
 
-        try {
-            await signOut(auth);
-            setAuthData({
-                isSignedIn: false,
-                email: '',
-                name: '',
-                imgUrl: ''
-            });
-            const destination = "/";
-            navigate(destination);
+        const result = logout();
 
-        } catch (error) {
-            console.log(error.message);
+        if(!result.success){
+            console.log(result.error)
         }
+        const destination = "/";
+        navigate(destination);
     };
 
     const user = getUserDataById('usr_892374982');

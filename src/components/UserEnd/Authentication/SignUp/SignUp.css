@@ -1,0 +1,11 @@
+.requirement-item {
+    color: var(--color-text-secondary);
+}
+
+.requirement-item.valid {
+    color: #16a34a;
+}
+
+.requirement-item.valid .requirement-check {
+    color: #16a34a;
+}

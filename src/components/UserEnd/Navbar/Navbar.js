@@ -1,13 +1,14 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import './Navbar.css'
 import { Link, useLocation } from 'react-router-dom';
-import { AuthContext } from '../../../App';
 import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, SearchIcon, UnSignedUserIcon, WishlistHeartIcon } from '../../../icons/icons';
 import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
+import useAuth from '../Authentication/useAuth/useAuth';
 
 const Navbar = () => {
     const location = useLocation();
-    const { authData } = useContext(AuthContext);
+    const { user } = useAuth();
+    
     return (
         <header className="header">
             <div className="container">
@@ -59,17 +60,17 @@ const Navbar = () => {
                             <Link to="/cart" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Hardware Cart">
                                 <CartIcon /> <span className="badge-count" data-cart-count style={{ display: 'none' }}>0</span>
                             </Link>
-                            {authData?.isSignedIn ? (
+                            { user ? (
                                 <Link to="/account" className="icon-btn icon-btn-ghost avatar-wrapper" title="Account">
                                     <img
-                                        src={authData.imgUrl || 'https://via.placeholder.com/150'} /* Fallback just in case */
+                                        src={user.photoURL || 'https://via.placeholder.com/150'}
                                         alt="User Profile"
                                         referrerPolicy="no-referrer"
                                         className="avatar-img"
                                     />
                                 </Link>
                             ) : (
-                                <Link to="/signin" state={{ from: location.pathname + location.search }} className="icon-btn icon-btn-ghost" title="Sign In">
+                                <Link to="/signin" state={{ from: location }} className="icon-btn icon-btn-ghost" title="Sign In">
                                     <UnSignedUserIcon />
                                 </Link>
                             )}

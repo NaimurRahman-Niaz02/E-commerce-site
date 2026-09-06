@@ -15,17 +15,20 @@ import WishList from './components/UserEnd/WishList/WishList';
 import Cart from './components/UserEnd/Cart/Cart';
 import Account from './components/UserEnd/Account/Account';
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
-import SignIn from './components/UserEnd/Authenticate/SignIn/SignIn';
+import SignUp from './components/UserEnd/Authentication/SignUp/SignUp';
+import SignIn from './components/UserEnd/Authentication/SignIn/SignIn';
+import ForgetPassword from './components/UserEnd/Authentication/ForgetPassword/ForgetPassword';
+import ResetPassword from './components/UserEnd/Authentication/ResetPassword/ResetPassword';
 import { createContext, useEffect, useState } from 'react';
 import TempPage from './components/UserEnd/TempPage/TempPage';
-import SignUp from './components/UserEnd/Authenticate/SignUp/SignUp';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from './Authentication/firebase.config';
+// import { onAuthStateChanged } from 'firebase/auth';
+// import { auth } from './Authentication/firebase.config';
 import ProductDetails from './components/UserEnd/ProductDetails/ProductDetails';
 import CheckOutDelivery from './components/UserEnd/ProductPurchase/CheckOutDelivery/CheckOutDelivery';
 import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/CheckOutReview';
 import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
 import OrderConfirmation from './components/UserEnd/ProductPurchase/OrderConfirmation/OrderConfirmation';
+import AuthProvider from './components/UserEnd/Authentication/AuthProvider/AuthProvider';
 
 export const AuthContext = createContext();
 
@@ -41,40 +44,18 @@ function App() {
             </>
         );
     }
-    const [authData, setAuthData] = useState({
-        isSignedIn: false,
-        email: '',
-        name: '',
-        imgUrl: ''
-    })
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user) {
-                setAuthData({
-                    isSignedIn: true,
-                    email: user.email,
-                    name: user.displayName,
-                    imgUrl: user.photoURL
-                });
-            } else {
-                setAuthData({
-                    isSignedIn: false,
-                    email: '',
-                    name: '',
-                    imgUrl: ''
-                });
-            }
-        });
 
-        return () => unsubscribe();
-    }, []);
     return (
         <div>
-            <AuthContext.Provider value={{ authData, setAuthData }}>
+            <AuthProvider>
                 <BrowserRouter>
                     <Routes>
                         <Route path='/signin' element={<SignIn />} />
-                        <Route path='/create-new-accout' element={<SignUp />} />
+                        <Route path='/create-new-account' element={<SignUp />} />
+                        <Route path='/forgot-password' element={<ForgetPassword />} />
+
+                        <Route path='/reset-password' element={<ResetPassword />} />
+
                         <Route element={<UserLayOut />} >
                             <Route path='/' element={<Home />} />
                             <Route path='/home' element={<Home />} />
@@ -96,7 +77,8 @@ function App() {
                         </Route>
                     </Routes>
                 </BrowserRouter>
-            </AuthContext.Provider>
+            </AuthProvider>
+
         </div >
     );
 }

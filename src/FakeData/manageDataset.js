@@ -28,9 +28,10 @@ export const getAllProductData = () => {
     return productData;
 };
 
-
-
-
 export const getUserDataById = (id) => {
     return userData.find(item => item.id === id);
 };
+
+export const addNewUser = (userData) => {
+    
+}
