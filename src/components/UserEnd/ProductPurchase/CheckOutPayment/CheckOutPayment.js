@@ -1,4 +1,5 @@
 import React from 'react';
+import './CheckOutPayment.css';
 import { Link } from 'react-router-dom';
 
 const CheckOutPayment = () => {

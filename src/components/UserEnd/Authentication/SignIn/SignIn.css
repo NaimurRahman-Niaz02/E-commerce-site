@@ -1,150 +1,23 @@
-.auth-page-wrapper {
-    min-height: calc(100vh - var(--header-height));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(180deg, var(--color-surface-subtle) 0%, var(--color-background) 100%);
-}
+/* ==========================================================================
+   SIGN IN PAGE STYLES — LUMEN TECHNOLOGY
+   ========================================================================== */
 
-.auth-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    padding: clamp(var(--space-6), 4vw, var(--space-10));
-    box-shadow: var(--shadow-lg);
-    width: 100%;
-    max-width: 440px;
-}
-
-.auth-header {
-    text-align: center;
-    margin-bottom: var(--space-6);
-}
-
+/* Demo credential panel */
 .demo-credential-box {
-    background-color: var(--color-surface-muted);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-3);
-    margin-bottom: var(--space-5);
-    font-size: var(--font-size-caption);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-bottom: var(--space-5);
+  font-size: var(--font-size-caption);
 }
 
-/* =========================================
-   SOCIAL LOGIN
-   ========================================= */
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin: var(--space-6) 0;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-caption);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--color-border);
-}
-
-
-/* Social button container */
-
-.social-login-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-
-/* Base social button */
-
-.social-login-btn {
-    width: 100%;
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-3);
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-
-    background: var(--color-background);
-    color: var(--color-text-primary);
-
-    font-family: var(--font-family-base);
-    font-size: var(--font-size-body);
-    font-weight: var(--font-weight-semibold);
-
-    cursor: pointer;
-
-    transition:
-        background-color var(--transition-fast),
-        border-color var(--transition-fast),
-        box-shadow var(--transition-fast),
-        transform var(--transition-fast);
-}
-
-.social-login-btn:hover {
-    background: var(--color-surface-subtle);
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-sm);
-}
-
-.social-login-btn:active {
-    transform: translateY(1px);
-}
-
-
-/* Icon */
-
-.social-icon {
-    width: 22px;
-    height: 22px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    font-family: Arial, sans-serif;
-    font-weight: 700;
-    font-size: 17px;
-}
-
-
-/* Google */
-
-.google-icon {
-    color: #4285F4;
-}
-
-
-/* Facebook */
-
-.facebook-icon {
-    color: #1877F2;
-    font-size: 21px;
-}
-
-
-/* Optional: slightly different hover treatments */
-
+/* Provider-specific social button hovers */
 .google-login:hover {
-    border-color: #d2d2d2;
+  border-color: #d2d2d2;
 }
 
 .facebook-login:hover {
-    border-color: #c9d8ef;
-    background: #f8faff;
+  border-color: #c9d8ef;
+  background: #f8faff;
 }

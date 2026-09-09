@@ -17,18 +17,18 @@ import HomeNew from './HomeNew/HomeNew';
 const Home = () => {
     return (
         <main>
-            <HomeHero></HomeHero>
-            <HomeCategory></HomeCategory>
+            {/* <HomeHero></HomeHero> */}
+            {/* <HomeCategory></HomeCategory> */}
             <HomeFlashDeal></HomeFlashDeal>
             <HomeNew></HomeNew>
             <HomeTopRated></HomeTopRated>
             <HomeRecommand></HomeRecommand>
-            <HomeBuildPC></HomeBuildPC>
-            <HomeEvents></HomeEvents>
-            <HomeAbout></HomeAbout>
-            <HomeBlogs></HomeBlogs>
-            <HomeReview></HomeReview>
-            <HomeNewsletter></HomeNewsletter>
+            {/* <HomeBuildPC></HomeBuildPC> */}
+            {/* <HomeEvents></HomeEvents> */}
+            {/* <HomeAbout></HomeAbout> */}
+            {/* <HomeBlogs></HomeBlogs> */}
+            {/* <HomeReview></HomeReview> */}
+            {/* <HomeNewsletter></HomeNewsletter> */}
 
            {/* =========================================================================
                 4. QUICK CATEGORIES (BOXED CONTAINER)

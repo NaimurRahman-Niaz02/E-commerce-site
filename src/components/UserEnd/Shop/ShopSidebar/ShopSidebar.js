@@ -58,7 +58,7 @@ const ShopSidebar = () => {
             </div>
 
             {/* Filter Group 1: Hardware Categories --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Categories</span>
                 </div>
@@ -71,10 +71,10 @@ const ShopSidebar = () => {
                         </label>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Group 2: Brand Checklist --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Hardware Brand</span>
                 </div>
@@ -88,10 +88,10 @@ const ShopSidebar = () => {
                     ))}
 
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Group 3: Price Range Slider & Inputs --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Price Range</span>
                 </div>
@@ -117,10 +117,10 @@ const ShopSidebar = () => {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Group 4: Stock Availability --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Availability</span>
                 </div>
@@ -133,10 +133,10 @@ const ShopSidebar = () => {
                         </label>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Group 5: Customer Rating --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Customer Rating</span>
                 </div>
@@ -150,10 +150,10 @@ const ShopSidebar = () => {
                         </label>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Group 6: Hardware-Specific Specs (VRAM / Sockets) --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Hardware Technical Specs</span>
                 </div>
@@ -166,10 +166,10 @@ const ShopSidebar = () => {
                         </label>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Group 7: Discount & Rebates --> */}
-            <div class="catalog-filter-group">
+            {/* <div class="catalog-filter-group">
                 <div class="catalog-filter-heading">
                     <span>Promotions & Deals</span>
                 </div>
@@ -182,13 +182,13 @@ const ShopSidebar = () => {
                         </label>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* Filter Actions --> */}
-            <div class="catalog-sidebar-actions">
+            {/* <div class="catalog-sidebar-actions">
                 <button class="btn btn-primary btn-block" id="catalog-apply-btn">Apply Filters</button>
                 <button class="btn btn-secondary btn-block" id="catalog-reset-btn">Reset All</button>
-            </div>
+            </div> */}
         </aside>
     );
 };

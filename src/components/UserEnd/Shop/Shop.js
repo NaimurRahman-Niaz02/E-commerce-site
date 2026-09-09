@@ -459,25 +459,19 @@ const Shop = () => {
     return (
 
         <main>
-            <BreadcrumbNavigation path={breadcrumbSections}></BreadcrumbNavigation>
-            <ShopSearchBox></ShopSearchBox>
-            <ShopQuickCategory></ShopQuickCategory>
-            {/* ========================================================================= */}
-            {/* 3. BREADCRUMB NAVIGATION
+            {/* <BreadcrumbNavigation path={breadcrumbSections}></BreadcrumbNavigation> */}
+            {/* <ShopSearchBox></ShopSearchBox> */}
+            {/* <ShopQuickCategory></ShopQuickCategory> */}
+            {/* =========================================================================
+                3. BREADCRUMB NAVIGATION
+                4. MAIN CATALOG SEARCH BOX (PRIMARY SEARCH)
+                5. QUICK CATEGORY JUMP TILES
+                5. QUICK CATEGORY JUMP TILES
+                6. MAIN CATALOG AREA (280px Filter Sidebar + Toolbar + Product Grid)
                 ========================================================================= --> */}
 
 
-            {/* ========================================================================= */}
-            {/* 4. MAIN CATALOG SEARCH BOX (PRIMARY SEARCH)
-                ========================================================================= --> */}
-
-            {/* ========================================================================= */}
-            {/* 5. QUICK CATEGORY JUMP TILES
-                ========================================================================= --> */}
-
-            {/* ========================================================================= */}
-            {/* 6. MAIN CATALOG AREA (280px Filter Sidebar + Toolbar + Product Grid)
-                ========================================================================= --> */}
+            
             <section class="catalog-main-section">
                 <div class="container">
 
@@ -490,7 +484,7 @@ const Shop = () => {
                         <div class="catalog-content-col">
 
                             {/* Active Filter Chips --> */}
-                            <div class="catalog-active-filters-row">
+                            {/* <div class="catalog-active-filters-row">
                                 <div class="catalog-active-chips" id="catalog-active-chips-box">
                                     <span class="catalog-chips-label">Active Filters:</span>
                                     {activeFilters.map(filter => (
@@ -500,10 +494,10 @@ const Shop = () => {
                                     ))}
                                     <button class="catalog-clear-all-chip" id="clear-all-chips-btn">Clear All</button>
                                 </div>
-                            </div>
+                            </div> */}
 
                             {/* Product Toolbar (Count, Layout Switcher, Sort) --> */}
-                            <ShopCatalogToolbar></ShopCatalogToolbar>
+                            {/* <ShopCatalogToolbar></ShopCatalogToolbar> */}
 
                             {/* PRODUCT GRID (12 STATIC HARDWARE CARDS WITH SPECS & REAL DETAILS) --> */}
                             <div class="catalog-product-grid" id="catalog-products-container">
@@ -511,24 +505,24 @@ const Shop = () => {
                             </div>
 
                             {/* UI STATE: EMPTY STATE (Hidden by default, ready for filter states) --> */}
-                            <div class="catalog-state-box catalog-empty-state" id="catalog-empty-state" style={{ display: 'none' }}>
+                            {/* <div class="catalog-state-box catalog-empty-state" id="catalog-empty-state" style={{ display: 'none' }}>
                                 <div class="catalog-state-icon">🔍</div>
                                 <h3 class="catalog-state-title">No Matching Hardware Found</h3>
                                 <p class="catalog-state-desc">We couldn't find any PC components matching your active filters. Try
                                     loosening your price limit or clearing specific brand filters.</p>
                                 <button class="btn btn-primary" id="catalog-empty-clear-btn">Clear All Filters</button>
-                            </div>
+                            </div> */}
 
                             {/* UI STATE: LOADING SKELETON (Hidden by default, ready for transitions) --> */}
-                            <div class="catalog-product-grid catalog-skeleton-grid" id="catalog-skeleton-grid" style={{ display: 'none' }}>
+                            {/* <div class="catalog-product-grid catalog-skeleton-grid" id="catalog-skeleton-grid" style={{ display: 'none' }}>
                                 <div class="catalog-skeleton-card"></div>
                                 <div class="catalog-skeleton-card"></div>
                                 <div class="catalog-skeleton-card"></div>
                                 <div class="catalog-skeleton-card"></div>
-                            </div>
+                            </div> */}
 
                             {/* PAGINATION BAR --> */}
-                            <div class="catalog-pagination-wrapper">
+                            {/* <div class="catalog-pagination-wrapper">
                                 <nav class="catalog-pagination" aria-label="Catalog Page Navigation">
                                     <button class="catalog-page-btn prev disabled" aria-disabled="true" aria-label="Previous page">
                                         &larr; Previous
@@ -543,7 +537,7 @@ const Shop = () => {
                                     </div>
                                     <button class="catalog-page-btn next" aria-label="Next page">Next &rarr;</button>
                                 </nav>
-                            </div>
+                            </div> */}
 
                         </div>
 
@@ -555,7 +549,7 @@ const Shop = () => {
             {/* ========================================================================= */}
             {/* 7. RECENTLY VIEWED / RECOMMENDED HARDWARE ROW
                 ========================================================================= --> */}
-            <section class="home-section home-section-subtle" aria-label="Recommended Hardware">
+            {/* <section class="home-section home-section-subtle" aria-label="Recommended Hardware">
                 <div class="container">
 
                     <div class="home-section-header">
@@ -571,12 +565,12 @@ const Shop = () => {
                     </div>
 
                 </div>
-            </section>
+            </section> */}
 
             {/* ========================================================================= */}
             {/* 8. TRUST STRIP (AUTHENTIC HARDWARE GUARANTEE)
                 ========================================================================= --> */}
-            <section class="catalog-trust-strip-section" aria-label="Store Guarantees">
+            {/* <section class="catalog-trust-strip-section" aria-label="Store Guarantees">
                 <div class="container">
                     <div class="catalog-trust-strip">
                         {storeGuarantees.map(block => (
@@ -590,7 +584,7 @@ const Shop = () => {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
         </main>
 

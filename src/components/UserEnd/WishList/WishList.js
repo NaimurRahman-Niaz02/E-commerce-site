@@ -1,4 +1,5 @@
 import React from 'react';
+import './WishList.css';
 
 const WishList = () => {
     return (
@@ -189,7 +190,7 @@ const WishList = () => {
     </section>
 
     {/* Trending Hardware Recommendations --> */}
-    <section class="home-section home-section-subtle" aria-label="Trending Hardware">
+    {/* <section class="home-section home-section-subtle" aria-label="Trending Hardware">
       <div class="container">
         <div class="home-section-header">
           <div>
@@ -253,7 +254,7 @@ const WishList = () => {
           </div>
         </div>
       </div>
-    </section>
+    </section> */}
 
   </main>
 

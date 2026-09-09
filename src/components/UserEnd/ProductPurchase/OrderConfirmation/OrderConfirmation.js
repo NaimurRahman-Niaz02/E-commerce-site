@@ -1,4 +1,5 @@
 import React from 'react';
+import './OrderConfirmation.css';
 
 const OrderConfirmation = () => {
     return (

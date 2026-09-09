@@ -34,23 +34,23 @@ const Navbar = () => {
                             <Link to="/shop" className="nav-link">
                                 <span>Shop</span> <ChevronDownIcon className="chevron-icon" />
                             </Link>
-                            <NavbarMegaMenu></NavbarMegaMenu>
+                            {/* <NavbarMegaMenu></NavbarMegaMenu> */}
                         </div>
-                        <Link to="/special" className="nav-link">Specials</Link>
+                        {/* <Link to="/special" className="nav-link">Specials</Link>
                         <Link to="/buildpc" className="nav-link">Build Your PC</Link>
                         <Link to="/blogs" className="nav-link">Guides & Blogs</Link>
                         <Link to="/events" className="nav-link">Events</Link>
-                        <Link to="/about" className="nav-link">About</Link>
+                        <Link to="/about" className="nav-link">About</Link> */}
                     </nav>
 
                     <div className="header-right-group">
-                        <div className="header-search">
+                        {/* <div className="header-search">
                             <div className="search-input-group">
                                 <span className="search-icon"> <SearchIcon /> </span>
                                 <input type="search" className="input search-input" placeholder="Search Ryzen 9, NVMe..." id="global-search-input" />
                             </div>
                             <div className="search-suggestions-panel" id="search-suggestions-dropdown" role="listbox"></div>
-                        </div>
+                        </div> */}
 
                         <div className="header-actions">
                             <Link to="/wishlist" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Saved Hardware">

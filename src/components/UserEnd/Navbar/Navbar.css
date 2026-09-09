@@ -358,3 +358,24 @@
 .avatar-wrapper:hover .avatar-img {
   border-color: var(--color-accent);
 }
+
+/* ==========================================================================
+   RESPONSIVE NAVBAR MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 768px) {
+  .nav-links,
+  .header-search {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-search-bar {
+    display: block;
+    padding: var(--space-3) var(--container-padding);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+}

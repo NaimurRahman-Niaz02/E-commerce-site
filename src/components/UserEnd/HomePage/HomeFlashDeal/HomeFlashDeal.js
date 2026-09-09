@@ -20,7 +20,7 @@ const HomeFlashDeal = () => {
                         </div>
 
                         {/* Static Countdown Display --> */}
-                        <div className="home-deal-timer-box" id="flash-deal-countdown">
+                        {/* <div className="home-deal-timer-box" id="flash-deal-countdown">
                             <span className="home-timer-label">OFFER EXPIRES IN:</span>
                             <div className="home-timer-digits">
                                 <div className="home-timer-unit"><span id="cd-hours">06</span><small>HRS</small></div>
@@ -29,7 +29,7 @@ const HomeFlashDeal = () => {
                                 <span className="home-timer-colon">:</span>
                                 <div className="home-timer-unit"><span id="cd-secs">19</span><small>SEC</small></div>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
 
                     {/* Flash Deals Product Grid --> */}

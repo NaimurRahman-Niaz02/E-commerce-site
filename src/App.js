@@ -1,6 +1,7 @@
-import './App.css';
-import './responsive.css'
-import './components.css'
+import { createContext } from 'react';
+import './styles/common.css';
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
+
 import AnnouncementBar from './components/Common/AnnouncementBar/AnnouncementBar';
 import Navbar from './components/UserEnd/Navbar/Navbar';
 import Home from './components/UserEnd/HomePage/Home';
@@ -14,21 +15,19 @@ import About from './components/UserEnd/About/About';
 import WishList from './components/UserEnd/WishList/WishList';
 import Cart from './components/UserEnd/Cart/Cart';
 import Account from './components/UserEnd/Account/Account';
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
+import TempPage from './components/UserEnd/TempPage/TempPage';
+import ProductDetails from './components/UserEnd/ProductDetails/ProductDetails';
+
 import SignUp from './components/UserEnd/Authentication/SignUp/SignUp';
 import SignIn from './components/UserEnd/Authentication/SignIn/SignIn';
 import ForgetPassword from './components/UserEnd/Authentication/ForgetPassword/ForgetPassword';
 import ResetPassword from './components/UserEnd/Authentication/ResetPassword/ResetPassword';
-import { createContext, useEffect, useState } from 'react';
-import TempPage from './components/UserEnd/TempPage/TempPage';
-// import { onAuthStateChanged } from 'firebase/auth';
-// import { auth } from './Authentication/firebase.config';
-import ProductDetails from './components/UserEnd/ProductDetails/ProductDetails';
+import AuthProvider from './components/UserEnd/Authentication/AuthProvider/AuthProvider';
+
 import CheckOutDelivery from './components/UserEnd/ProductPurchase/CheckOutDelivery/CheckOutDelivery';
 import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/CheckOutReview';
 import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
 import OrderConfirmation from './components/UserEnd/ProductPurchase/OrderConfirmation/OrderConfirmation';
-import AuthProvider from './components/UserEnd/Authentication/AuthProvider/AuthProvider';
 
 export const AuthContext = createContext();
 
@@ -37,10 +36,10 @@ function App() {
     const UserLayOut = () => {
         return (
             <>
-                <AnnouncementBar />
+                {/* <AnnouncementBar /> */}
                 <Navbar />
                 <Outlet />
-                <Footer />
+                {/* <Footer /> */}
             </>
         );
     }
@@ -53,18 +52,17 @@ function App() {
                         <Route path='/signin' element={<SignIn />} />
                         <Route path='/create-new-account' element={<SignUp />} />
                         <Route path='/forgot-password' element={<ForgetPassword />} />
-
                         <Route path='/reset-password' element={<ResetPassword />} />
 
                         <Route element={<UserLayOut />} >
                             <Route path='/' element={<Home />} />
                             <Route path='/home' element={<Home />} />
                             <Route path='/shop' element={<Shop />} />
-                            <Route path='/special' element={<Special />} />
-                            <Route path='/buildpc' element={<BuildPC />} />
-                            <Route path='/blogs' element={<Blogs />} />
-                            <Route path='/events' element={<Events />} />
-                            <Route path='/about' element={<About />} />
+                            {/* <Route path='/special' element={<Special />} /> */}
+                            {/* <Route path='/buildpc' element={<BuildPC />} /> */}
+                            {/* <Route path='/blogs' element={<Blogs />} /> */}
+                            {/* <Route path='/events' element={<Events />} /> */}
+                            {/* <Route path='/about' element={<About />} /> */}
                             <Route path='/wishlist' element={<WishList />} />
                             <Route path='/cart' element={<Cart />} />
                             <Route path='/account/*' element={<Account />} />

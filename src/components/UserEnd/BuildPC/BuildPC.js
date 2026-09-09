@@ -1,6 +1,7 @@
 import React from 'react';
 import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNavigation';
 import BuildPCStage from './BuildPCStage/BuildPCStage';
+import './BuildPC.css';
 
 const BuildPC = () => {
     const breadcrumbSections = [

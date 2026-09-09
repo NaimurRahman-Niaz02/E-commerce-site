@@ -1,4 +1,5 @@
 import React from 'react';
+import './Account.css';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import AccountDashboard from './AccountDashboard/AccountDashboard';
 import MyOrders from './MyOrders/MyOrders';
@@ -29,7 +30,7 @@ const Account = () => {
         navigate(destination);
     };
 
-    const user = getUserDataById('usr_892374982');
+    const user = getUserDataById('usr_998811223');
     const productsData = getProductsByRange(6, 10);
 
     // Safeguard in case user data is still loading
