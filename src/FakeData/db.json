@@ -4,10 +4,10 @@
       "id": "usr_998811223",
       "accountStatus": "active",
       "profile": {
-        "firstName": "John",
-        "lastName": "Doe",
-        "email": "john.doe@example.com",
-        "phone": "",
+        "firstName": "Naimur",
+        "lastName": "Rahman",
+        "email": "naimurrahman@gmail.com",
+        "phone": "01782963038",
         "avatarInitials": "JD",
         "avatarUrl": "",
         "joinedDate": "2026-09-08T10:08:03Z"
@@ -32,11 +32,82 @@
         "orderUpdatesSms": false,
         "theme": "light"
       },
-      "addresses": [],
-      "paymentMethods": [],
-      "wishlist": [
-        "lap-015",
-        "lap-014"
+      "addresses": [
+        {
+          "id": "addr_1789018229473",
+          "label": "Home",
+          "recipientName": "Naimur Rahman",
+          "phone": "1122233445",
+          "street": "Bhawalia bari, Nagua",
+          "suite": "",
+          "city": "Sadar",
+          "state": "Kishoreganj",
+          "zipCode": "2300",
+          "country": "Bangladesh",
+          "instructions": "",
+          "isDefault": true
+        }
+      ],
+      "paymentMethods": [
+        {
+          "id": "pm_1789019432641",
+          "provider": "VISA",
+          "brandColor": "#1A1F71",
+          "lastFour": "1122",
+          "expMonth": "05",
+          "expYear": "28",
+          "cardholderName": "Naimur Rahman",
+          "isDefault": false
+        },
+        {
+          "id": "pm_1789019473769",
+          "provider": "Mastercard",
+          "brandColor": "#EB001B",
+          "lastFour": "4455",
+          "expMonth": "03",
+          "expYear": "28",
+          "cardholderName": "Naimur Rahman",
+          "isDefault": true
+        }
+      ],
+      "wishlist": [],
+      "cartList": [
+        {
+          "id": "lap-003",
+          "quantity": 3,
+          "variant": []
+        },
+        {
+          "id": "lap-010",
+          "quantity": 4,
+          "variant": []
+        },
+        {
+          "id": "lap-001",
+          "quantity": 1,
+          "variant": [
+            {
+              "type": "Color",
+              "name": "Silver",
+              "priceModifier": 0
+            },
+            {
+              "type": "Memory",
+              "name": "64GB",
+              "priceModifier": 200
+            },
+            {
+              "type": "Storage",
+              "name": "4TB SSD",
+              "priceModifier": 1000
+            },
+            {
+              "type": "Care",
+              "name": "Standard 1-Year Limited Warranty",
+              "priceModifier": 0
+            }
+          ]
+        }
       ],
       "recentOrdersSummary": [],
       "reviewsSummary": [],
@@ -105,6 +176,7 @@
         "prod-7",
         "prod-11"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1024",
@@ -228,6 +300,7 @@
         "prod-22",
         "prod-31"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1035",
@@ -348,6 +421,7 @@
         "prod-40",
         "prod-55"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1042",
@@ -465,6 +539,7 @@
         "prod-28",
         "prod-63"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1060",
@@ -559,6 +634,7 @@
         "prod-19",
         "prod-52"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1075",
@@ -658,6 +734,7 @@
         "prod-8",
         "prod-33"
       ],
+      "cartList": [],
       "recentOrdersSummary": [],
       "reviewsSummary": [
         {
@@ -734,6 +811,7 @@
         "prod-18",
         "prod-42"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_0950",
@@ -818,6 +896,7 @@
         "prod-25",
         "prod-61"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1088",
@@ -929,6 +1008,7 @@
         "prod-27",
         "prod-38"
       ],
+      "cartList": [],
       "recentOrdersSummary": [],
       "reviewsSummary": [],
       "notifications": [
@@ -1007,6 +1087,7 @@
         "prod-35",
         "prod-44"
       ],
+      "cartList": [],
       "recentOrdersSummary": [
         {
           "id": "ord_1100",
@@ -1189,19 +1270,19 @@
           "label": "Unified Memory",
           "options": [
             {
-              "name": "48GB Unified Memory",
+              "name": "48GB",
               "priceModifier": 0,
               "isDefault": true,
               "stock": "In Stock"
             },
             {
-              "name": "64GB Unified Memory",
+              "name": "64GB",
               "priceModifier": 200,
               "isDefault": false,
               "stock": "In Stock"
             },
             {
-              "name": "128GB Unified Memory",
+              "name": "128GB",
               "priceModifier": 800,
               "isDefault": false,
               "stock": "Out of Stock"

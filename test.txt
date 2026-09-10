@@ -1,0 +1,434 @@
+    {
+      "id": "lap-001",
+      "category": "Laptops & Notebooks",
+      "brand": "Apple",
+      "name": "MacBook Pro 16\" M3 Max",
+      "sku": "LAP-APPLE-MBP16-M3MAX",
+      "badgeOverlay": "FLAGSHIP DROP",
+      "mainImage": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1000&auto=format&fit=crop&q=80",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=200&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=200&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&auto=format&fit=crop&q=80"
+      ],
+      "brandPill": "APPLE • SILICON",
+      "title": "Apple MacBook Pro 16-inch (M3 Max, 48GB RAM, 1TB SSD)",
+      "tagline": "Unprecedented performance for 3D renderers, ML engineers, and creative pros.",
+      "cardSpecs": [
+        "16-Core M3 Max",
+        "48GB Unified",
+        "1TB NVMe SSD",
+        "16.2\" XDR Display"
+      ],
+      "salesMetrics": {
+        "unitsSoldThisMonth": 420,
+        "flashDeal": {
+          "sold": 42,
+          "remaining": 8,
+          "total": 50
+        }
+      },
+      "perkNote": "Lowest price in 30 days • Free 140W Adapter Included",
+      "isComparable": true,
+      "badges": [
+        {
+          "text": "✨ NEW LAUNCH",
+          "style": "badge-success"
+        },
+        {
+          "text": "🏆 #1 BEST SELLER",
+          "style": "badge-accent"
+        },
+        {
+          "text": "★ 4.9 TOP RATED",
+          "style": "badge-warning"
+        },
+        {
+          "text": "M3 MAX",
+          "style": "badge-info"
+        },
+        {
+          "text": "⚡ 10% OFF",
+          "style": "badge-error"
+        }
+      ],
+      "featurePills": [
+        "🎯 Hardware-accelerated Ray Tracing",
+        "📺 Up to 4 External Displays",
+        "🔇 Advanced Thermal System",
+        "⚙️ macOS Sonoma Optimized",
+        "🌐 Wi-Fi 7 / Bluetooth 5.4"
+      ],
+      "quickOverview": [
+        {
+          "icon": "🧠",
+          "value": "M3 Max 16-Core",
+          "label": "Processor",
+          "sub": "40-Core GPU • 16-Core Neural Engine"
+        },
+        {
+          "icon": "⚡",
+          "value": "48GB Unified",
+          "label": "Memory",
+          "sub": "LPDDR5 • 400GB/s Bandwidth"
+        },
+        {
+          "icon": "🚀",
+          "value": "1TB SSD",
+          "label": "Storage",
+          "sub": "PCIe Gen4 • 7,400 MB/s Read"
+        },
+        {
+          "icon": "🔌",
+          "value": "Thunderbolt 5",
+          "label": "Ports",
+          "sub": "3x TB5, HDMI 2.1, SDXC, MagSafe 3"
+        },
+        {
+          "icon": "🔋",
+          "value": "22 Hrs",
+          "label": "Battery Life",
+          "sub": "100Wh Li-Polymer • 140W USB-C"
+        },
+        {
+          "icon": "❄️",
+          "value": "16.2\" XDR",
+          "label": "Display",
+          "sub": "Liquid Retina XDR • 120Hz ProMotion"
+        }
+      ],
+      "price": {
+        "current": 3499,
+        "old": 3899,
+        "discount": "-10%"
+      },
+      "promo": {
+        "savingsText": "Save $150.00",
+        "code": "MACM3PRO"
+      },
+      "stock": {
+        "status": "In Stock • Warehouse Ready",
+        "dispatchNote": "Order within 5h 12m for Same-Day Dispatch",
+        "shippingTag": "🚚 Free 2-Day Express Delivery"
+      },
+      "compatibilityNotice": {
+        "title": "Included Accessories & Power:",
+        "text": "Includes 140W USB-C Power Adapter & USB-C to MagSafe 3 Cable"
+      },
+      "variants": [
+        {
+          "type": "Color",
+          "label": "Finish / Color",
+          "options": [
+            {
+              "name": "Space Black",
+              "priceModifier": 0,
+              "isDefault": true,
+              "stock": "In Stock"
+            },
+            {
+              "name": "Silver",
+              "priceModifier": 0,
+              "isDefault": false,
+              "stock": "In Stock"
+            }
+          ]
+        },
+        {
+          "type": "Memory",
+          "label": "Unified Memory",
+          "options": [
+            {
+              "name": "48GB Unified Memory",
+              "priceModifier": 0,
+              "isDefault": true,
+              "stock": "In Stock"
+            },
+            {
+              "name": "64GB Unified Memory",
+              "priceModifier": 200,
+              "isDefault": false,
+              "stock": "In Stock"
+            },
+            {
+              "name": "128GB Unified Memory",
+              "priceModifier": 800,
+              "isDefault": false,
+              "stock": "Out of Stock"
+            }
+          ]
+        },
+        {
+          "type": "Storage",
+          "label": "SSD Storage",
+          "options": [
+            {
+              "name": "1TB SSD",
+              "priceModifier": 0,
+              "isDefault": true,
+              "stock": "In Stock"
+            },
+            {
+              "name": "2TB SSD",
+              "priceModifier": 400,
+              "isDefault": false,
+              "stock": "In Stock"
+            },
+            {
+              "name": "4TB SSD",
+              "priceModifier": 1000,
+              "isDefault": false,
+              "stock": "In Stock"
+            },
+            {
+              "name": "8TB SSD",
+              "priceModifier": 2200,
+              "isDefault": false,
+              "stock": "Ships in 2-3 weeks"
+            }
+          ]
+        },
+        {
+          "type": "Care",
+          "label": "AppleCare+ Coverage",
+          "options": [
+            {
+              "name": "Standard 1-Year Limited Warranty",
+              "priceModifier": 0,
+              "isDefault": true,
+              "stock": "Included Free"
+            },
+            {
+              "name": "3-Year AppleCare+ for Mac",
+              "priceModifier": 399,
+              "isDefault": false,
+              "stock": "+$399.00"
+            }
+          ]
+        }
+      ],
+      "specs": [
+        {
+          "category": "Processor & Performance",
+          "rows": [
+            {
+              "name": "Processor",
+              "value": "Apple M3 Max chip, 16-core CPU, 40-core GPU"
+            },
+            {
+              "name": "Neural Engine",
+              "value": "16-core Neural Engine"
+            },
+            {
+              "name": "Memory",
+              "value": "48GB unified memory (configurable to 128GB)"
+            }
+          ]
+        },
+        {
+          "category": "Display & Graphics",
+          "rows": [
+            {
+              "name": "Display",
+              "value": "16.2\" Liquid Retina XDR, 3456x2234, 120Hz ProMotion"
+            },
+            {
+              "name": "Graphics",
+              "value": "40-core GPU, hardware-accelerated ray tracing"
+            }
+          ]
+        },
+        {
+          "category": "Storage & Connectivity",
+          "rows": [
+            {
+              "name": "Storage",
+              "value": "1TB SSD (configurable to 8TB)"
+            },
+            {
+              "name": "Ports",
+              "value": "3x Thunderbolt 5, HDMI 2.1, SDXC card slot, MagSafe 3"
+            },
+            {
+              "name": "Wireless",
+              "value": "Wi-Fi 7, Bluetooth 5.4"
+            }
+          ]
+        },
+        {
+          "category": "Battery & Dimensions",
+          "rows": [
+            {
+              "name": "Battery",
+              "value": "100Wh lithium-polymer, up to 22 hours Apple TV playback"
+            },
+            {
+              "name": "Weight",
+              "value": "2.14 kg (4.7 lbs)"
+            },
+            {
+              "name": "Dimensions",
+              "value": "35.57 x 24.81 x 1.68 cm (14.01 x 9.77 x 0.66 in)"
+            }
+          ]
+        }
+      ],
+      "description": {
+        "heading": "The Ultimate Pro Laptop for Creative Workloads",
+        "paragraphs": [
+          "The MacBook Pro 16\" with M3 Max is the most powerful Mac laptop ever, delivering unprecedented performance for AI development, 3D rendering, and video editing.",
+          "Featuring a stunning Liquid Retina XDR display with ProMotion, an advanced thermal system, and up to 22 hours of battery life, it's built for professionals on the go."
+        ],
+        "boxContents": [
+          "✓ 1x MacBook Pro 16\" (M3 Max)",
+          "✓ 1x 140W USB-C Power Adapter",
+          "✓ 1x USB-C to MagSafe 3 Cable (2m)",
+          "✓ 1x Documentation & Apple Stickers"
+        ]
+      },
+      "compatibilityChecks": [
+        {
+          "icon": "success",
+          "text": "✓ Operating System: macOS Sonoma"
+        },
+        {
+          "icon": "success",
+          "text": "✓ Connectivity: Thunderbolt 5, USB4, HDMI 2.1"
+        },
+        {
+          "icon": "success",
+          "text": "✓ Display Support: Up to 4 external displays"
+        },
+        {
+          "icon": "warning",
+          "text": "⚠ Requires USB-C Power Delivery (100W+)"
+        }
+      ],
+      "reviews": {
+        "score": 4.9,
+        "count": 256,
+        "recommendRate": 97,
+        "bars": [
+          {
+            "stars": 5,
+            "percentage": 92
+          },
+          {
+            "stars": 4,
+            "percentage": 6
+          },
+          {
+            "stars": 3,
+            "percentage": 1
+          },
+          {
+            "stars": 2,
+            "percentage": 0
+          },
+          {
+            "stars": 1,
+            "percentage": 1
+          }
+        ],
+        "list": [
+          {
+            "title": "Ridiculously fast for ML workloads",
+            "date": "Sep 15, 2026",
+            "body": "I train small transformer models on the 40-core GPU and it's 2x faster than my previous Intel Mac Pro. Battery life is incredible.",
+            "reviewer": "Dr. Emily Chen",
+            "helpful": 45
+          },
+          {
+            "title": "The best display on any laptop",
+            "date": "Sep 12, 2026",
+            "body": "XDR brightness and contrast are unmatched. Video editing in HDR is a dream. Keyboard feels great.",
+            "reviewer": "Mark Rivera",
+            "helpful": 32
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Does it support external GPUs?",
+          "a": "No, M3 Max uses integrated Apple GPU; external GPU support is not available."
+        },
+        {
+          "q": "Can I upgrade the RAM later?",
+          "a": "No, unified memory is soldered and must be configured at purchase."
+        },
+        {
+          "q": "What is the screen resolution?",
+          "a": "3456x2234 native resolution at 254 pixels per inch."
+        }
+      ],
+      "similarProducts": [
+        {
+          "id": "sim-lap-001",
+          "brand": "DELL",
+          "title": "Dell XPS 17 (2026)",
+          "spec": "Intel Core i9 • 64GB RAM • 2TB SSD",
+          "price": 3199,
+          "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=200&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "sim-lap-002",
+          "brand": "LENOVO",
+          "title": "ThinkPad X1 Extreme Gen 6",
+          "spec": "Intel Core i7 • 32GB RAM • 1TB SSD",
+          "price": 2499,
+          "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=200&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "sim-lap-003",
+          "brand": "ASUS",
+          "title": "ProArt Studiobook 16 OLED",
+          "spec": "Ryzen 9 • 64GB RAM • 4TB SSD",
+          "price": 2999,
+          "image": "https://images.unsplash.com/photo-1602081713790-6b9c9b0a2d3b?w=200&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "sim-lap-004",
+          "brand": "MSI",
+          "title": "Creator Z17 HX Studio",
+          "spec": "Intel Core i9 • 32GB RAM • 2TB SSD",
+          "price": 2899,
+          "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=200&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "sim-lap-005",
+          "brand": "RAZER",
+          "title": "Blade 16 (2026)",
+          "spec": "Intel Core i9 • RTX 5090 • 32GB RAM",
+          "price": 3799,
+          "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=200&auto=format&fit=crop&q=80"
+        }
+      ],
+      "bundle": {
+        "items": [
+          {
+            "name": "This Item: MacBook Pro 16\" M3 Max",
+            "price": 3499,
+            "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&auto=format&fit=crop&q=80"
+          },
+          {
+            "name": "USB-C Digital AV Multiport Adapter",
+            "price": 69,
+            "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&auto=format&fit=crop&q=80"
+          },
+          {
+            "name": "AppleCare+ for MacBook Pro (3 years)",
+            "price": 399,
+            "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&auto=format&fit=crop&q=80"
+          }
+        ],
+        "totalPrice": 3967,
+        "savings": "Save $100 on bundle components"
+      },
+      "guideBanner": {
+        "eyebrow": "LAPTOP BUYING GUIDE",
+        "title": "Confused between M3 Max and Intel Core i9?",
+        "text": "Read our 2026 Laptop Performance Hierarchy & Battery Life Comparison.",
+        "link": "blog.html"
+      }
+    },

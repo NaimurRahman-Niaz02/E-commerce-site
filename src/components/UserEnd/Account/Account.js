@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './Account.css';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import AccountDashboard from './AccountDashboard/AccountDashboard';
@@ -10,31 +10,62 @@ import Notifications from './Notifications/Notifications';
 import PaymentMethod from './PaymentMethod/PaymentMethod';
 import PasswordSecurity from './PasswordSecurity/PasswordSecurity';
 import HelpSupport from './HelpSupport/HelpSupport';
-import { getProductsByRange, getUserDataById } from '../../../FakeData/manageDataset';
+import { getProductsByRange, getUserData, getUserDataById } from '../../../FakeData/manageDataset';
 import ProductCard from '../ProductCard/ProductCard';
 import { logout } from '../Authentication/AuthService/AuthService';
 
 const Account = () => {
+    const userId = 'usr_998811223';
 
     const navigate = useNavigate();
+    
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+
+
+    useEffect(() => {
+
+        const loadUser = async () => {
+
+            setLoading(true);
+            setError('');
+
+            const result = await getUserData(userId);
+            
+
+            if (!result.success) {
+                setError(result.error);
+                setLoading(false);
+                return;
+            }
+
+            
+            setUser(result.user);
+            setLoading(false);
+        };
+        
+        
+        loadUser();
+
+    }, [userId]);
+
     
     const handleSignOut = async (e) => {
         e.preventDefault();
 
         const result = logout();
 
-        if(!result.success){
+        if (!result.success) {
             console.log(result.error)
         }
+
+        setUser(null)
         const destination = "/";
         navigate(destination);
     };
 
-    const user = getUserDataById('usr_998811223');
-    const productsData = getProductsByRange(6, 10);
-
-    // Safeguard in case user data is still loading
-    if (!user) return <div>Loading...</div>;
+    if (loading) return <div>Loading...</div>;
 
     return (
         <div>
@@ -60,10 +91,10 @@ const Account = () => {
                             {/* UNIFIED ACCOUNT SIDEBAR */}
                             <aside className="account-sidebar" >
                                 <div className="account-user-card">
-                                    <div className="account-avatar">{user.profile?.avatarInitials}</div>
+                                    <div className="account-avatar">{user?.profile?.avatarInitials}</div>
                                     <div className="account-user-info">
-                                        <strong className="account-user-name">{user.profile?.firstName} {user.profile?.lastName}</strong>
-                                        <span className="account-user-email">{user.profile?.email}</span>
+                                        <strong className="account-user-name">{user?.profile?.firstName} {user?.profile?.lastName}</strong>
+                                        <span className="account-user-email">{user?.profile?.email}</span>
                                     </div>
                                 </div>
 
@@ -74,15 +105,15 @@ const Account = () => {
                                     </Link>
                                     <Link to='/account/my-orders' className="account-nav-item">
                                         <span className="account-nav-icon">📦</span>
-                                        <span>My Orders ({user.recentOrdersSummary?.length || 0})</span>
+                                        <span>My Orders ({user?.recentOrdersSummary?.length || 0})</span>
                                     </Link>
                                     <Link to='/wishlist' className="account-nav-item">
                                         <span className="account-nav-icon">💙</span>
-                                        <span>Saved Hardware ({user.wishlist?.length || 0})</span>
+                                        <span>Saved Hardware ({user?.wishlist?.length || 0})</span>
                                     </Link>
                                     <Link to='/account/shipping-address' className="account-nav-item">
                                         <span className="account-nav-icon">📍</span>
-                                        <span>Shipping Addresses ({user.addresses?.length || 0})</span>
+                                        <span>Shipping Addresses ({user?.addresses?.length || 0})</span>
                                     </Link>
                                     <Link to='/account/personal-info' className="account-nav-item">
                                         <span className="account-nav-icon">👤</span>
@@ -90,11 +121,11 @@ const Account = () => {
                                     </Link>
                                     <Link to='/account/my-reviews' className="account-nav-item">
                                         <span className="account-nav-icon">⭐</span>
-                                        <span>My Reviews ({user.reviewsSummary?.length || 0})</span>
+                                        <span>My Reviews ({user?.reviewsSummary?.length || 0})</span>
                                     </Link>
                                     <Link to='/account/notifications' className="account-nav-item">
                                         <span className="account-nav-icon">🔔</span>
-                                        <span>Notifications ({user.notifications?.length || 0})</span>
+                                        <span>Notifications ({user?.notifications?.length || 0})</span>
                                     </Link>
                                     <Link to='/account/payment-methods' className="account-nav-item">
                                         <span className="account-nav-icon">💳</span>
@@ -108,9 +139,9 @@ const Account = () => {
                                         <span className="account-nav-icon">💬</span>
                                         <span>Help & Support</span>
                                     </Link>
-                                    
+
                                     <hr className="divider" style={{ marginBlock: 'var(--space-3)' }} />
-                                    
+
                                     <button className="account-nav-item account-logout-btn" id="account-logout-trigger" onClick={handleSignOut}>
                                         <span className="account-nav-icon">🚪</span>
                                         <span>Log Out</span>
@@ -122,37 +153,21 @@ const Account = () => {
                             <div className="account-content-col">
                                 <Routes>
                                     <Route index element={<Navigate to="dashboard" replace />} />
-                                    <Route path="dashboard" element={<AccountDashboard user={user}/>} />
-                                    <Route path="my-orders" element={<MyOrders user={user}/>} />
-                                    <Route path="shipping-address" element={<ShippingAddress user={user}/>} />
-                                    <Route path="personal-info" element={<PersonalInfo user={user}/>} />
-                                    <Route path="my-reviews" element={<MyReview user={user}/>} />
-                                    <Route path="notifications" element={<Notifications user={user}/>} />
-                                    <Route path="payment-methods" element={<PaymentMethod user={user}/>} />
-                                    <Route path="password-security" element={<PasswordSecurity user={user}/>} />
-                                    <Route path="help-and-support" element={<HelpSupport user={user}/>} />
+                                    <Route path="dashboard" element={<AccountDashboard user={user} />} />
+                                    <Route path="my-orders" element={<MyOrders user={user} />} />
+                                    <Route path="shipping-address" element={<ShippingAddress user={user} />} />
+                                    <Route path="personal-info" element={<PersonalInfo user={user} />} />
+                                    <Route path="my-reviews" element={<MyReview user={user} />} />
+                                    <Route path="notifications" element={<Notifications user={user} />} />
+                                    <Route path="payment-methods" element={<PaymentMethod user={user} />} />
+                                    <Route path="password-security" element={<PasswordSecurity user={user} />} />
+                                    <Route path="help-and-support" element={<HelpSupport user={user} />} />
                                 </Routes>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                {/* Recommended For You Hardware Row */}
-                <section className="home-section home-section-subtle" aria-label="Account Recommendations">
-                    <div className="container">
-                        <div className="home-section-header">
-                            <div>
-                                <span className="home-section-eyebrow">MATCHED FOR YOUR BUILDS</span>
-                                <h2 className="home-section-title">Recommended For You</h2>
-                            </div>
-                            <a href="products.html" className="home-view-all-link">Browse Full Catalog &rarr;</a>
-                        </div>
-
-                        <div className="home-product-grid">
-                            {productsData.map(product => (<ProductCard key={product.id} productId={product.id} />))}
-                        </div>
-                    </div>
-                </section>
             </main>
 
             {/* LOGOUT CONFIRMATION MODAL */}

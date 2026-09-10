@@ -28,6 +28,7 @@ import CheckOutDelivery from './components/UserEnd/ProductPurchase/CheckOutDeliv
 import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/CheckOutReview';
 import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
 import OrderConfirmation from './components/UserEnd/ProductPurchase/OrderConfirmation/OrderConfirmation';
+import ProtectedRoute from './components/UserEnd/Authentication/ProtectedRoute/ProtectedRoute';
 
 export const AuthContext = createContext();
 
@@ -36,10 +37,10 @@ function App() {
     const UserLayOut = () => {
         return (
             <>
-                {/* <AnnouncementBar /> */}
+                <AnnouncementBar />
                 <Navbar />
                 <Outlet />
-                {/* <Footer /> */}
+                <Footer />
             </>
         );
     }
@@ -58,20 +59,22 @@ function App() {
                             <Route path='/' element={<Home />} />
                             <Route path='/home' element={<Home />} />
                             <Route path='/shop' element={<Shop />} />
-                            {/* <Route path='/special' element={<Special />} /> */}
-                            {/* <Route path='/buildpc' element={<BuildPC />} /> */}
-                            {/* <Route path='/blogs' element={<Blogs />} /> */}
-                            {/* <Route path='/events' element={<Events />} /> */}
-                            {/* <Route path='/about' element={<About />} /> */}
-                            <Route path='/wishlist' element={<WishList />} />
-                            <Route path='/cart' element={<Cart />} />
-                            <Route path='/account/*' element={<Account />} />
-                            <Route path='/temppage' element={<TempPage />} />
-                            <Route path='/product-details/:productId/:productName' element={<ProductDetails />} />
-                            <Route path='/product-delivary' element={<CheckOutDelivery />} />
-                            <Route path='/product-Review' element={<CheckOutReview />} />
-                            <Route path='/product-payment' element={<CheckOutPayment />} />
-                            <Route path='/order-confirmation' element={<OrderConfirmation />} />
+                            <Route path='/special' element={<Special />} />
+                            <Route path='/buildpc' element={<BuildPC />} />
+                            <Route path='/blogs' element={<Blogs />} />
+                            <Route path='/events' element={<Events />} />
+                            <Route path='/about' element={<About />} />
+                            <Route element={<ProtectedRoute />} >
+                                <Route path='/temppage' element={<TempPage />} />
+                                <Route path='/wishlist' element={<WishList />} />
+                                <Route path='/cart' element={<Cart />} />
+                                <Route path='/account/*' element={<Account />} />
+                                <Route path='/product-details/:productId/:productName' element={<ProductDetails />} />
+                                <Route path='/product-delivary' element={<CheckOutDelivery />} />
+                                <Route path='/product-Review' element={<CheckOutReview />} />
+                                <Route path='/product-payment' element={<CheckOutPayment />} />
+                                <Route path='/order-confirmation' element={<OrderConfirmation />} />
+                            </Route>
                         </Route>
                     </Routes>
                 </BrowserRouter>

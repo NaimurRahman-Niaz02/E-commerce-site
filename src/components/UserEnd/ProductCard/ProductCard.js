@@ -2,19 +2,30 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ProductCard.css';
 
-import { addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../FakeData/manageDataset';
+import {
+    addProductToCartlist,
+    addProductToWishlist,
+    checkWishlistCartStatus,
+    getProductDataById,
+    removeProductFromWishlist
+} from '../../../FakeData/manageDataset';
+
 import { WishlistHeartIcon } from '../../../icons/icons';
 import { generateSlug } from '../../Common/Functions';
 
-const ProductCard = ({ productId, block }) => {
+const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) => {
 
-    const user_id = 'usr_998811223'
+    const user_id = 'usr_998811223';
 
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
-    const [wishlistStatus, setWishlistStatus] = useState(false)
-    const [cartlistStatus, setCartlistStatus] = useState(false)
+
+    const [wishlistStatus, setWishlistStatus] = useState(false);
+    const [cartlistStatus, setCartlistStatus] = useState(false);
+
+    const [wishlistLoading, setWishlistLoading] = useState(false);
+    const [cartLoading, setCartLoading] = useState(false);
 
     useEffect(() => {
 
@@ -24,42 +35,102 @@ const ProductCard = ({ productId, block }) => {
             setError('');
 
             const result = await getProductDataById(productId);
+
             if (!result.success) {
                 setError(result.error);
-                setLoading(false)
+                setLoading(false);
                 return;
             }
 
             if (user_id) {
-                const statusResult = await checkWishlistCartStatus(user_id, productId)
-                if (!result.success) {
-                    setError(result.error);
-                    setLoading(false)
+
+                const statusResult = await checkWishlistCartStatus(
+                    user_id,
+                    productId
+                );
+
+                if (!statusResult.success) {
+                    setError(statusResult.error);
+                    setLoading(false);
                     return;
                 }
-                setWishlistStatus(statusResult.wishlistStatus)
-                setCartlistStatus(statusResult.cartStatus)
+
+                setWishlistStatus(statusResult.wishlistStatus);
+                setCartlistStatus(statusResult.cartStatus);
             }
-            setLoading(false);
+
             setProduct(result.product);
+            setLoading(false);
         };
 
         loadProduct();
 
-    }, [productId, wishlistStatus, cartlistStatus]);
+    }, [productId]);
 
-    const handleWishlistClick = async (task) => {
+
+    const handleWishlistClick = async () => {
+
+        if (wishlistLoading) {
+            return;
+        }
+
+        setWishlistLoading(true);
+        setError('');
+
         let result;
-        if(task === 'add')
-            result = await addProductToWishlist(user_id, productId);
-        else
-            result = await removeProductFromWishlist(user_id, productId);
+
+        if (wishlistStatus) {
+            result = await removeProductFromWishlist(
+                user_id,
+                productId
+            );
+        } else {
+            result = await addProductToWishlist(
+                user_id,
+                productId
+            );
+        }
 
         if (result.success) {
-            setWishlistStatus(!wishlistStatus);
+            if (wishlistStatus) {
+                setWishlistStatus(false);
+                if (block === 'wishList') {
+                    handleProductCard(productId);
+                }
+            } else {
+                setWishlistStatus(true);
+            }
+            setWishlistStatus(prevStatus => !prevStatus);
         } else {
             setError(result.error);
         }
+
+        setWishlistLoading(false);
+    };
+
+
+    const handleCartListClick = async () => {
+
+        // Don't do anything if already in cart
+        if (cartlistStatus || cartLoading) {
+            return;
+        }
+
+        setCartLoading(true);
+        setError('');
+
+        const result = await addProductToCartlist(
+            user_id,
+            productId
+        );
+
+        if (result.success) {
+            setCartlistStatus(true);
+        } else {
+            setError(result.error);
+        }
+
+        setCartLoading(false);
     };
 
 
@@ -70,6 +141,7 @@ const ProductCard = ({ productId, block }) => {
             </div>
         );
     }
+
     if (error) {
         return (
             <div className="product-card home-product-card">
@@ -77,6 +149,7 @@ const ProductCard = ({ productId, block }) => {
             </div>
         );
     }
+
     if (!product) {
         return null;
     }
@@ -85,18 +158,38 @@ const ProductCard = ({ productId, block }) => {
 
     return (
         <div className="product-card home-product-card">
+
             {/* <div className="product-badge-group">
                 {product.badges.map(badge => (
-                    <span class={`badge ${badge.style}`}>{badge.text}</span>
+                    <span
+                        className={`badge ${badge.style}`}
+                        key={badge.text}
+                    >
+                        {badge.text}
+                    </span>
                 ))}
             </div> */}
 
-            <button className={`wishlist-btn ${wishlistStatus ? 'active' : ''}`} data-action="wishlist"
-                onClick={() => handleWishlistClick(wishlistStatus ? 'remove' : 'add')} data-product-id={product.id} >
+            <button
+                className={`wishlist-btn ${wishlistStatus ? 'active' : ''}`}
+                data-action="wishlist"
+                onClick={handleWishlistClick}
+                data-product-id={product.id}
+                disabled={wishlistLoading}
+            >
                 <WishlistHeartIcon size={18} />
             </button>
-            <Link to={`/product-details/${product.id}/${slug}`} className="product-image-container" >
-                <img src={product.mainImage} alt={product.name} className="product-image" loading="lazy" />
+
+            <Link
+                to={`/product-details/${product.id}/${slug}`}
+                className="product-image-container"
+            >
+                <img
+                    src={product.mainImage}
+                    alt={product.name}
+                    className="product-image"
+                    loading="lazy"
+                />
             </Link>
 
             <div className="product-info">
@@ -104,12 +197,20 @@ const ProductCard = ({ productId, block }) => {
                 <div className="product-brand">
                     {product.brandPill}
                 </div>
+
                 <h3 className="product-title">
-                    <Link to={`/product-details/${product.id}/${slug}`} > {product.title} </Link>
+                    <Link
+                        to={`/product-details/${product.id}/${slug}`}
+                    >
+                        {product.title}
+                    </Link>
                 </h3>
 
                 <div className="product-rating">
-                    <span className="star-rating"> ★★★★★ </span>
+                    <span className="star-rating">
+                        ★★★★★
+                    </span>
+
                     <span className="rating-text">
                         {`${product.reviews?.score || 0} (${product.reviews?.count || 0} reviews)`}
                     </span>
@@ -119,28 +220,54 @@ const ProductCard = ({ productId, block }) => {
                     <div className="home-stock-bar-wrapper">
 
                         <div className="home-stock-bar">
-                            <div className="home-stock-fill" style={{ width: '90%' }} />
+                            <div
+                                className="home-stock-fill"
+                                style={{ width: '90%' }}
+                            />
                         </div>
+
                         <div className="home-stock-text">
-                            <span> Sold: {product.salesMetrics?.unitsSoldThisMonth} </span>
-                            <span className="home-stock-avail"> Only {product.salesMetrics?.flashDeal?.remaining} units left! </span>
+                            <span>
+                                Sold: {product.salesMetrics?.unitsSoldThisMonth}
+                            </span>
+
+                            <span className="home-stock-avail">
+                                Only {product.salesMetrics?.flashDeal?.remaining} units left!
+                            </span>
                         </div>
+
                     </div>
                 )}
 
                 <div className="product-price-row">
 
                     <div>
-                        <span className="price-current"> {product.price?.current} </span>
-                        <span className="price-original"> {product.price?.original} </span>
+                        <span className="price-current">
+                            {product.price?.current}
+                        </span>
+
+                        <span className="price-original">
+                            {product.price?.original}
+                        </span>
                     </div>
-                    <Link to="/cart">
-                        <button className="btn btn-sm btn-primary" ata-action="add-to-cart" data-product-id={product.id} >
-                            Add to Cart
-                        </button>
-                    </Link>
+
+                    <button
+                        className="btn btn-sm btn-primary"
+                        data-action="add-to-cart"
+                        data-product-id={product.id}
+                        title={
+                            cartlistStatus
+                                ? 'This item has already been added to cart'
+                                : 'Add to cart'
+                        }
+                        onClick={handleCartListClick}
+                        disabled={cartLoading || cartlistStatus}
+                    >
+                        {cartlistStatus ? 'Added to Cart' : 'Add to Cart'}
+                    </button>
 
                 </div>
+
             </div>
         </div>
     );
