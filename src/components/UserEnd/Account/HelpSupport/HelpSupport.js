@@ -1,4 +1,5 @@
 import React from 'react';
+import './HelpSupport.css';
 
 const HelpSupport = ({ user }) => {
     return (

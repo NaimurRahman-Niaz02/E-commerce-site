@@ -1,4 +1,5 @@
 import React from 'react';
+import './MyReview.css';
 
 const MyReview = ({ user }) => {
     return (

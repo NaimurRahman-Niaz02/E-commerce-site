@@ -1,4 +1,5 @@
 import React from 'react';
+import './MyOrders.css';
 
 const MyOrders = ({ user }) => {
     // Safely grab the orders array

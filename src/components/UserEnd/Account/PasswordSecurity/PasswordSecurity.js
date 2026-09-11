@@ -1,4 +1,5 @@
 import React from 'react';
+import './PasswordSecurity.css';
 
 const PasswordSecurity = ({ user }) => {
     return (

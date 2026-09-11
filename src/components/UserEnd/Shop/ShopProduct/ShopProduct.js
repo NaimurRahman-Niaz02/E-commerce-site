@@ -1,4 +1,5 @@
 import React from 'react';
+import './ShopProduct.css';
 
 const ShopProduct = ({product}) => {
     return (

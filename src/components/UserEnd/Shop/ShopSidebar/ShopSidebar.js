@@ -1,4 +1,5 @@
 import React from 'react';
+import './ShopSidebar.css';
 
 const ShopSidebar = () => {
     const filterCategories = [

@@ -553,25 +553,11 @@
 
 /* Responsive adjustments */
 @media (max-width: 1024px) {
-
-  .offers-finder-grid,
   .build-purpose-grid,
   .build-budget-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .offers-featured-grid,
-  .new-featured-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .offers-value-grid,
-  .offers-cat-tiles-grid,
-  .new-coming-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .offers-last-chance-grid,
   .build-recommended-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -586,26 +572,16 @@
 }
 
 @media (max-width: 640px) {
-
-  .offers-finder-grid,
   .build-purpose-grid,
   .build-budget-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .offers-value-grid,
-  .offers-cat-tiles-grid,
-  .new-brand-showcases,
-  .new-coming-grid,
-  .new-timeline-entries,
   .build-components-grid,
-  .offers-last-chance-grid,
   .build-recommended-grid {
     grid-template-columns: 1fr;
   }
 
-  .offers-intro-box,
-  .new-intro-box,
   .build-intro-box {
     flex-direction: column;
     align-items: flex-start;

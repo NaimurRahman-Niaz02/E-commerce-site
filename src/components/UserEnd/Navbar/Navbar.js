@@ -34,7 +34,7 @@ const Navbar = () => {
                             <Link to="/shop" className="nav-link">
                                 <span>Shop</span> <ChevronDownIcon className="chevron-icon" />
                             </Link>
-                            {/* <NavbarMegaMenu></NavbarMegaMenu> */}
+                            <NavbarMegaMenu></NavbarMegaMenu>
                         </div>
                         <Link to="/special" className="nav-link">Specials</Link>
                         <Link to="/buildpc" className="nav-link">Build Your PC</Link>

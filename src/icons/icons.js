@@ -203,3 +203,4 @@ export const ShieldIcon = ({ size = 16, strokeWidth = 2, className = "" }) => (
     </svg>
 );
 
+

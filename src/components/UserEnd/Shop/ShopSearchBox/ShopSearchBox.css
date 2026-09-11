@@ -1,0 +1,95 @@
+/* ==========================================================================
+   CATALOG SEARCH BOX COMPONENT STYLES
+   ========================================================================== */
+
+.catalog-main-search-section {
+  padding-block: var(--space-4) var(--space-2);
+  background: transparent;
+}
+
+.catalog-main-search-box {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  box-shadow: var(--shadow-sm);
+}
+
+.catalog-main-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-surface-subtle);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 4px 6px 4px 16px;
+  transition: all var(--transition-fast);
+}
+
+.catalog-main-search-wrapper:focus-within {
+  border-color: var(--color-accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px var(--color-accent-subtle, rgba(79, 70, 229, 0.15));
+}
+
+.catalog-main-search-icon {
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.catalog-main-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 8px;
+  font-size: 0.95rem;
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.catalog-main-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.catalog-main-search-btn {
+  border-radius: var(--radius-lg);
+  padding: 10px 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.catalog-search-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.catalog-search-tag-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.catalog-search-tag-chip {
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.catalog-search-tag-chip:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}

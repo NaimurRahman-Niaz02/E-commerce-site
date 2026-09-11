@@ -1,4 +1,4 @@
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, signOut, sendPasswordResetEmail, updateProfile } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, signOut, sendPasswordResetEmail, updateProfile, sendSignInLinkToEmail } from "firebase/auth";
 import { auth, facebookProvider, googleProvider } from "../../../../Firebase/firebase.config";
 
 
@@ -86,13 +86,48 @@ export const login = async ({ method, email, password }) => {
     }
 };
 
+export const sendLoginLink = async (email) => {
+    try {
+        const actionCodeSettings = {
+            url: 'http://localhost:3000/home',
+            handleCodeInApp: true
+        };
 
-export const register = async ({ email, password , displayName}) => {
-    
+        await sendSignInLinkToEmail(
+            auth,
+            email,
+            actionCodeSettings
+        );
+
+        localStorage.setItem(
+            'emailForSignIn',
+            email
+        );
+
+        return {
+            success: true,
+            error: null
+        };
+
+    } catch (error) {
+        console.error('sendLoginLink:', error);
+
+        return {
+            success: false,
+            error: {
+                code: error.code,
+                message: error.message
+            }
+        };
+    }
+};
+
+export const register = async ({ email, password, displayName }) => {
+
     try {
         const result = await createUserWithEmailAndPassword(auth, email, password);
         await updateProfile(result.user, { displayName });
-        
+
         return {
             success: true,
             user: result.user,
@@ -111,24 +146,50 @@ export const register = async ({ email, password , displayName}) => {
     }
 };
 
+// export const sendResetEmail = async (email) => {
+//     try {
+//         const actionCodeSettings = {
+//             url: "http://localhost:3000/signin",
+//             handleCodeInApp: false
+//         };
+
+//         await sendPasswordResetEmail(
+//             auth,
+//             email,
+//             actionCodeSettings
+//         );
+//         console.log('no error found')
+//         return {
+//             success: true,
+//             error: null
+//         };
+
+//     } catch (error) {
+
+//         console.log('error found')
+//         return {
+//             success: false,
+//             error: {
+//                 code: error.code,
+//                 message: getAuthErrorMessage(error)
+//             }
+//         };
+//     }
+// };
+
+
 export const sendResetEmail = async (email) => {
     try {
         const actionCodeSettings = {
-            url: "http://localhost:3000/signin",
+            url: 'http://localhost:3000/reset-password',
             handleCodeInApp: false
         };
-
-        await sendPasswordResetEmail(
-            auth,
-            email,
-            actionCodeSettings
-        );
-
+        const result = await sendPasswordResetEmail(auth, email, actionCodeSettings);
+        console.log(result)
         return {
             success: true,
             error: null
         };
-
     } catch (error) {
         return {
             success: false,
@@ -139,6 +200,7 @@ export const sendResetEmail = async (email) => {
         };
     }
 };
+
 
 
 export const logout = async () => {

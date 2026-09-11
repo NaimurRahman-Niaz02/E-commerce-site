@@ -449,15 +449,10 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-
-  .blog-featured-grid,
-  .about-story-grid,
-  .blog-builder-cta-card {
+  .about-story-grid {
     grid-template-columns: 1fr;
   }
 
-  .blog-articles-grid,
-  .blog-reviews-grid,
   .about-trust-grid,
   .about-testimonials-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -469,20 +464,12 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .blog-bottom-grid {
-    grid-template-columns: 1fr;
-  }
-
   .about-metrics-bar {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-
-  .blog-articles-grid,
-  .blog-guides-grid,
-  .blog-reviews-grid,
   .about-trust-grid,
   .about-testimonials-grid,
   .about-warranty-steps,
@@ -492,11 +479,6 @@
     grid-template-columns: 1fr;
   }
 
-  .blog-search-box {
-    width: 100%;
-  }
-
-  .blog-intro-box,
   .about-intro-box {
     flex-direction: column;
     align-items: flex-start;

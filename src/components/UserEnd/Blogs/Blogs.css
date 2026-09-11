@@ -609,3 +609,38 @@
   font-size: 0.7rem;
   color: var(--color-text-muted);
 }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .blog-featured-grid,
+  .blog-builder-cta-card {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-articles-grid,
+  .blog-reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .blog-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-articles-grid,
+  .blog-guides-grid,
+  .blog-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-search-box {
+    width: 100%;
+  }
+
+  .blog-intro-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

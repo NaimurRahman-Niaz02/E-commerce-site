@@ -1,4 +1,5 @@
 import React from 'react';
+import './NavbarMegaMenu.css';
 
 const NavbarMegaMenu = () => {
     return (

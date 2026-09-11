@@ -29,6 +29,7 @@ import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/
 import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
 import OrderConfirmation from './components/UserEnd/ProductPurchase/OrderConfirmation/OrderConfirmation';
 import ProtectedRoute from './components/UserEnd/Authentication/ProtectedRoute/ProtectedRoute';
+import VerifyEmail from './components/UserEnd/Authentication/VerifyEmail/VerifyEmail';
 
 export const AuthContext = createContext();
 
@@ -54,6 +55,7 @@ function App() {
                         <Route path='/create-new-account' element={<SignUp />} />
                         <Route path='/forgot-password' element={<ForgetPassword />} />
                         <Route path='/reset-password' element={<ResetPassword />} />
+                        <Route path='/verify-email' element={<VerifyEmail />} />
 
                         <Route element={<UserLayOut />} >
                             <Route path='/' element={<Home />} />

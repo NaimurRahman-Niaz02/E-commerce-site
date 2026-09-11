@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom'; // Added for internal navigation
+import './AccountDashboard.css';
 
 const AccountDashboard = ({ user }) => {
     const defaultAddress = user?.addresses?.[0];

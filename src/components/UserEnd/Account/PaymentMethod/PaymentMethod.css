@@ -5,6 +5,48 @@
    - Live Virtual Card Preview
    ========================================================================== */
 
+/* Saved Payment Cards Grid */
+.payments-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.payment-card-box {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.payment-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+
+.payment-card-number {
+  font-family: var(--font-family-mono);
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-6);
+}
+
+.payment-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.75rem;
+}
+
+.payment-card-bottom small {
+  display: block;
+  font-size: 0.6rem;
+  color: #94a3b8;
+}
+
 /* ==========================================================================
    1. EMPTY PAYMENT METHODS STATE
    ========================================================================== */

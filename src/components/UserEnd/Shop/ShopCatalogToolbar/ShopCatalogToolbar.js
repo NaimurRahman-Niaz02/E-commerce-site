@@ -1,4 +1,5 @@
 import React from 'react';
+import './ShopCatalogToolbar.css';
 
 const ShopCatalogToolbar = () => {
     return (
