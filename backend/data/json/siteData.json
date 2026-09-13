@@ -1,0 +1,39 @@
+{
+    "authBanners": [
+        {
+            "id": 1,
+            "image": "/images/banners/banner_1.jpeg",
+            "title": "Next-Gen Performance",
+            "subtitle": "Experience extreme compute power with top-tier GPUs, CPUs, and ultra-fast PCIe Gen5 storage.",
+            "badge": "HARDWARE HUB"
+        },
+        {
+            "id": 2,
+            "image": "/images/banners/banner_2.jpeg",
+            "title": "Custom PC Configurator",
+            "subtitle": "Precision engineering tailored for maximum high-framerate gaming and heavy workstation workloads.",
+            "badge": "WORKSTATION GRADE"
+        },
+        {
+            "id": 3,
+            "image": "/images/banners/banner_3.jpeg",
+            "title": "Competitive Gaming Displays",
+            "subtitle": "Ultra-low latency OLED panels with calibrated color accuracy and blisteringly smooth refresh rates.",
+            "badge": "ESPORTS READY"
+        },
+        {
+            "id": 4,
+            "image": "/images/banners/banner_4.jpeg",
+            "title": "Enthusiast Liquid Cooling",
+            "subtitle": "Whisper-quiet thermal solutions engineered for sustained clock speeds and extreme overclocking.",
+            "badge": "MAXIMUM THERMALS"
+        },
+        {
+            "id": 5,
+            "image": "/images/banners/banner_5.jpeg",
+            "title": "Official LUMEN Warranty",
+            "subtitle": "Verified authentic components, rapid priority shipping, and dedicated 24/7 technical support.",
+            "badge": "AUTHENTIC TECH"
+        }
+    ]
+}
