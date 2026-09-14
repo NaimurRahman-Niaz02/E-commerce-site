@@ -72,40 +72,9 @@
         "wishlist": [],
         "cartList": [
             {
-                "id": "lap-003",
-                "quantity": 3,
-                "variant": []
-            },
-            {
-                "id": "lap-010",
-                "quantity": 4,
-                "variant": []
-            },
-            {
-                "id": "lap-001",
+                "id": "lap-002",
                 "quantity": 1,
-                "variant": [
-                    {
-                        "type": "Color",
-                        "name": "Silver",
-                        "priceModifier": 0
-                    },
-                    {
-                        "type": "Memory",
-                        "name": "64GB",
-                        "priceModifier": 200
-                    },
-                    {
-                        "type": "Storage",
-                        "name": "4TB SSD",
-                        "priceModifier": 1000
-                    },
-                    {
-                        "type": "Care",
-                        "name": "Standard 1-Year Limited Warranty",
-                        "priceModifier": 0
-                    }
-                ]
+                "variant": []
             }
         ],
         "recentOrdersSummary": [],
@@ -1126,7 +1095,7 @@
         ]
     },
     {
-        "id": "usr_ecd633eae4af",
+        "id": "usr_ba7ecffdf28c",
         "accountStatus": "active",
         "profile": {
             "firstName": "Naimur",

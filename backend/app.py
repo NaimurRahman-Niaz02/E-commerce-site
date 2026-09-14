@@ -268,6 +268,179 @@ def get_product(product_id):
     return jsonify(product)
 
 
+def get_homepage_product(product):
+
+    sales_metrics = product.get("salesMetrics", {})
+    flash_deal = sales_metrics.get("flashDeal", {})
+    reviews = product.get("reviews", {})
+    price = product.get("price", {})
+    badge = product.get("badge", {})
+
+    sold = flash_deal.get("sold", 0)
+    total = flash_deal.get("total", 0)
+
+    sales_percentage = 0
+
+    if total > 0:
+        sales_percentage = round((sold / total) * 100)
+
+
+    return {
+        "id": product.get("id"),
+        "title": product.get("title"),
+        "name": product.get("name"),
+        "brandPill": product.get("brandPill"),
+        "mainImage": product.get("mainImage"),
+        "badgeText": badge.get("text"),
+        "badgeType": badge.get("type"),
+        "cardSpecs": product.get("cardSpecs", []),
+        "currentPrice": price.get("current"),
+        "oldPrice": price.get("old"),
+        "discount": price.get("discount"),
+        "salesPercentage": sales_percentage,
+        "remaining": flash_deal.get("remaining", 0),
+        "soldThisMonth": sales_metrics.get("unitsSoldThisMonth", 0),
+        "reviewScore": reviews.get("score", 0),
+        "reviewCount": reviews.get("count", 0)
+    }
+
+
+def get_homepage_best_seller(product):
+
+    sales_metrics = product.get("salesMetrics", {})
+    flash_deal = sales_metrics.get("flashDeal", {})
+    price = product.get("price", {})
+
+    sold = flash_deal.get("sold", 0)
+    total = flash_deal.get("total", 0)
+
+    sales_percentage = 0
+
+    if total > 0:
+        sales_percentage = round((sold / total) * 100)
+
+
+    return {
+        "id": product.get("id"),
+        "title": product.get("title"),
+        "name": product.get("name"),
+        "mainImage": product.get("mainImage"),
+        "currentPrice": price.get("current"),
+        "oldPrice": price.get("old"),
+        "salesPercentage": sales_percentage,
+        "remaining": flash_deal.get("remaining", 0),
+        "soldThisMonth": sales_metrics.get("unitsSoldThisMonth", 0)
+    }
+
+
+def get_homepage_top_rated(product):
+
+    reviews = product.get("reviews", {})
+    price = product.get("price", {})
+
+    return {
+        "id": product.get("id"),
+        "title": product.get("title"),
+        "name": product.get("name"),
+        "mainImage": product.get("mainImage"),
+        "currentPrice": price.get("current"),
+        "oldPrice": price.get("old"),
+        "reviewScore": reviews.get("score", 0),
+        "reviewCount": reviews.get("count", 0)
+    }
+
+@app.get("/api/homepage/products")
+def get_homepage_products():
+
+    products = get_products()
+
+    if products is None:
+        return error_response(
+            "Unable to load product data",
+            500
+        )
+
+
+    product_map = {
+        product.get("id"): product
+        for product in products
+    }
+
+
+    product_group_1_ids = [
+        "lap-001",
+        "lap-002",
+        "lap-003",
+        "lap-004",
+        "lap-005",
+        "lap-006",
+        "lap-007",
+        "lap-008",
+        "lap-009"
+    ]
+
+    product_group_2_ids = [
+        "lap-010",
+        "lap-011",
+        "lap-012",
+        "lap-013",
+        "lap-014",
+        "lap-015",
+        "lap-016",
+        "lap-017",
+        "lap-018"
+    ]
+
+    best_seller_ids = [
+        "lap-019",
+        "lap-020",
+        "lap-021",
+        "lap-022"
+    ]
+
+    top_rated_ids = [
+        "lap-008",
+        "lap-009",
+        "lap-010",
+        "lap-011"
+    ]
+
+
+    group_1 = [
+        get_homepage_product(product_map[product_id])
+        for product_id in product_group_1_ids
+        if product_id in product_map
+    ]
+
+    group_2 = [
+        get_homepage_product(product_map[product_id])
+        for product_id in product_group_2_ids
+        if product_id in product_map
+    ]
+
+    best_sellers = [
+        get_homepage_best_seller(product_map[product_id])
+        for product_id in best_seller_ids
+        if product_id in product_map
+    ]
+
+    top_rated = [
+        get_homepage_top_rated(product_map[product_id])
+        for product_id in top_rated_ids
+        if product_id in product_map
+    ]
+
+
+    return jsonify({
+        "products": {
+            "group1": group_1,
+            "group2": group_2
+        },
+        "bestSellers": best_sellers,
+        "topRated": top_rated
+    })
+
+
 # =========================================================
 # USERS
 # =========================================================
