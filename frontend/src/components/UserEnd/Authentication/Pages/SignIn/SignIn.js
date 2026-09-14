@@ -3,12 +3,13 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './SignIn.css';
 
 import { EyeOffIcon, EyeOnIcon, AlertCircleIcon, ArrowLeftIcon, InfoIcon, LockIcon, MailIcon } from '../../../../../assets/icons/icons';
-import useAuth from '../../Core/useAuth';
+import { login } from '../../Core/AuthService';
+// import useAuth from '../../Core/useAuth';
 
 const SignIn = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const { login } = useAuth();
+    // const { login } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");

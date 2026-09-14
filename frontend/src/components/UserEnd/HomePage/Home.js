@@ -13,36 +13,23 @@ import HomeBlogs from './HomeBlogs/HomeBlogs';
 import HomeReview from './HomeReview/HomeReview';
 import HomeNewsletter from './HomeNewsletter/HomeNewsletter';
 import HomeNew from './HomeNew/HomeNew';
+import HomeProductsList from './HomeProductsList/HomeProductsList';
 
 const Home = () => {
     return (
         <main>
-            <HomeHero></HomeHero>
-            <HomeCategory></HomeCategory>
+            {/* <HomeHero></HomeHero> */}
+            {/* <HomeCategory></HomeCategory> */}
             {/* <HomeFlashDeal></HomeFlashDeal> */}
             {/* <HomeNew></HomeNew> */}
-            <HomeTopRated></HomeTopRated>
+            {/* <HomeTopRated></HomeTopRated> */}
+            <HomeProductsList></HomeProductsList>
             {/* <HomeRecommand></HomeRecommand> */}
             {/* <HomeBuildPC></HomeBuildPC> */}
             {/* <HomeEvents></HomeEvents> */}
             <HomeBlogs></HomeBlogs>
             <HomeAbout></HomeAbout>
-            {/* <HomeReview></HomeReview> */}
             <HomeNewsletter></HomeNewsletter>
-
-            {/* =========================================================================
-                4. QUICK CATEGORIES (BOXED CONTAINER)
-                5. FLASH DEALS (BOXED CONTAINER)
-                6. NEW ARRIVALS (BOXED CONTAINER)
-                7. MERGED SECTION: BEST SELLERS & TOP RATED (BOXED CONTAINER)
-                8. "BUILD YOUR PC" SIGNATURE CUSTOMIZER (BOXED CONTAINER)
-                9. PROMOTIONAL EVENT BLOCKS (BOXED CONTAINER)
-                10. RECOMMENDED FOR YOU (BOXED CONTAINER)
-                11. MERGED SECTION: OFFICIAL PARTNERS & STORE GUARANTEES (BOXED CONTAINER)
-                12. MERGED SECTION: BLOGS & HARDWARE KNOWLEDGE (BOXED CONTAINER)
-                13. CUSTOMER REVIEWS & BUILDER COMMUNITY TRUST (BOXED CONTAINER)
-                14. NEWSLETTER / DROP ALERTS (BOXED CONTAINER)
-                ========================================================================= */}
 
         </main>
     );

@@ -9,10 +9,11 @@ const SignUp = () => {
 
     const navigate = useNavigate();
 
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConPassword, setShowConPassword] = useState(false);
+    
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
 
     // const from = location.state?.from;
@@ -72,106 +73,137 @@ const SignUp = () => {
 
 
     const handleCreateNewUser = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        if (formData.password !== formData.confirmPassword) {
-            setConfirmPasswordError("Passwords do not match.");
-            return;
-        }
 
-        if (!isPasswordValid) {
-            setError("Please meet all password requirements.");
-            return;
-        }
+    setError('');
+    setLoading(true);
 
-        setLoading(true);
-        setError('');
+    const firstName = formData.firstName.trim();
+    const lastName = formData.lastName.trim();
+    const email = formData.email.trim().toLowerCase();
+    const password = formData.password;
 
-        // --------------------------------------------------
-        // 1. CREATE FIREBASE ACCOUNT
-        // --------------------------------------------------
-
-        const resultReg = await register({
-            email: formData.email.trim().toLowerCase(),
-            password: formData.password,
-            displayName: `${formData.firstName} ${formData.lastName}`.trim()
-        });
-
-        if (!resultReg.success) {
-            setError(resultReg.error);
-            setLoading(false);
-            return;
-        }
-
-        // --------------------------------------------------
-        // 2. CREATE USER IN YOUR DATABASE
-        // --------------------------------------------------
-
-        const newUserData = {
-            profile: {
-                firstName: formData.firstName.trim(),
-                lastName: formData.lastName.trim(),
-                email: formData.email.trim().toLowerCase()
-            }
-        };
-
-        const resultServer = await createNewUser(newUserData);
-
-        if (!resultServer.success) {
-            setError(resultServer.error);
-            setLoading(false);
-            return;
-        }
-
-        // --------------------------------------------------
-        // 3. UPDATE FIREBASE PROFILE
-        // --------------------------------------------------
-
-        const resultUpdated = await updateNewProfile({
-            displayName: `${resultServer.user.profile.firstName} ${resultServer.user.profile.lastName}`,
-            photoURL: resultServer.user.profile.avatarUrl || null
-        });
-
-        if (!resultUpdated.success) {
-            setError(resultUpdated.error);
-            setLoading(false);
-            return;
-        }
-
-        // --------------------------------------------------
-        // 4. LOG OUT
-        // --------------------------------------------------
-
-        const resultLogOut = await logout();
-
-        if (!resultLogOut.success) {
-            setError(resultLogOut.error);
-            setLoading(false);
-            return;
-        }
-
-        // --------------------------------------------------
-        // 5. SEND LOGIN LINK
-        // --------------------------------------------------
-
-        const resultLoginLink = await sendLoginLink(
-            formData.email.trim().toLowerCase()
-        );
-
-        if (!resultLoginLink.success) {
-            setError(resultLoginLink.error);
-            setLoading(false);
-            return;
-        }
-
-        // --------------------------------------------------
-        // 6. REDIRECT
-        // --------------------------------------------------
-
+    if (password !== formData.confirmPassword) {
+        setError('Passwords do not match.');
         setLoading(false);
+        return;
+    }
 
-        navigate(redirectTo, { replace: true });
-    };
+    if (!isPasswordValid) {
+        setError('Please meet all password requirements.');
+        setLoading(false);
+        return;
+    }
+
+
+    try {
+
+        sessionStorage.setItem( 'pendingSignup', JSON.stringify({ firstName, lastName, email }));
+        sessionStorage.setItem( 'pendingSignupPassword', password );
+
+        const result = await sendLoginLink(email);
+
+        if (!result.success) {
+            sessionStorage.removeItem('pendingSignup');
+            sessionStorage.removeItem('pendingSignupPassword');
+
+            setError(result.error);
+            return;
+        }
+
+        navigate( '/authentication/verify-email', { replace: true } );
+
+    } catch (error) {
+
+        setError( error?.message || 'Unable to start registration.' );
+    } finally {
+        
+        setLoading(false);
+    }
+};
+
+
+    // const handleCreateNewUser = async (e) => {
+    //     e.preventDefault();
+
+    //     if (formData.password !== formData.confirmPassword) {
+    //         setConfirmPasswordError("Passwords do not match.");
+    //         return;
+    //     }
+
+    //     if (!isPasswordValid) {
+    //         setError("Please meet all password requirements.");
+    //         return;
+    //     }
+
+    //     setLoading(true);
+    //     setError('');
+
+    //     const resultReg = await register({
+    //         email: formData.email.trim().toLowerCase(),
+    //         password: formData.password,
+    //         displayName: `${formData.firstName} ${formData.lastName}`.trim()
+    //     });
+
+    //     if (!resultReg.success) {
+    //         setError(resultReg.error);
+    //         setLoading(false);
+    //         return;
+    //     }
+
+    //     const newUserData = {
+    //         profile: {
+    //             firstName: formData.firstName.trim(),
+    //             lastName: formData.lastName.trim(),
+    //             email: formData.email.trim().toLowerCase()
+    //         }
+    //     };
+
+    //     const resultServer = await createNewUser(newUserData);
+
+    //     if (!resultServer.success) {
+    //         setError(resultServer.error);
+    //         setLoading(false);
+    //         return;
+    //     }
+
+
+    //     const resultUpdated = await updateNewProfile({
+    //         displayName: `${resultServer.user.profile.firstName} ${resultServer.user.profile.lastName}`,
+    //         photoURL: resultServer.user.profile.avatarUrl || null
+    //     });
+
+    //     if (!resultUpdated.success) {
+    //         setError(resultUpdated.error);
+    //         setLoading(false);
+    //         return;
+    //     }
+
+
+    //     const resultLogOut = await logout();
+
+    //     if (!resultLogOut.success) {
+    //         setError(resultLogOut.error);
+    //         setLoading(false);
+    //         return;
+    //     }
+
+
+    //     const resultLoginLink = await sendLoginLink(
+    //         formData.email.trim().toLowerCase()
+    //     );
+
+    //     if (!resultLoginLink.success) {
+    //         setError(resultLoginLink.error);
+    //         setLoading(false);
+    //         return;
+    //     }
+
+    //     setLoading(false);
+
+    //     navigate(redirectTo, { replace: true });
+    // };
 
     const handleQuickDemoFill = () => {
         setFormData({

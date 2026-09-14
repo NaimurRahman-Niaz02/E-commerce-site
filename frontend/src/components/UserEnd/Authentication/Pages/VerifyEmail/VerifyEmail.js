@@ -1,17 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import './VerifyEmail.css';
 
 import { ArrowLeftIcon, CheckIcon, MailIcon, RefreshIcon, AlertCircleIcon } from '../../../../../assets/icons/icons';
-import { sendLoginLink, completePasswordlessSignIn } from '../../Core/AuthService';
+import { sendLoginLink, completePasswordlessSignIn, linkPasswordCredential, updateNewProfile } from '../../Core/AuthService';
+import { createNewUser } from '../../Core/UserService';
 import useAuth from '../../Core/useAuth';
 
 
 const VerifyEmail = () => {
+    
 
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { user } = useAuth();
+
+    const hasProcessedRef = useRef(false);
 
     const [email, setEmail] = useState('');
     const [viewState, setViewState] = useState('processing');
@@ -23,36 +27,201 @@ const VerifyEmail = () => {
 
     useEffect(() => {
 
+        if (hasProcessedRef.current) {
+            return;
+        }
+
+        hasProcessedRef.current = true;
+
+
         const mode = searchParams.get('mode');
         const oobCode = searchParams.get('oobCode');
         const storedEmail = localStorage.getItem('emailForSignIn');
 
 
-        const completeSignIn = async () => {
+        const completeRegistration = async () => {
 
             setViewState('processing');
             setError('');
             setStatusMessage('');
 
 
-            const result = await completePasswordlessSignIn(storedEmail);
+            try {
 
-            if (!result.success) {
+                // --------------------------------------------------
+                // 1. CHECK PASSWORDLESS LINK
+                // --------------------------------------------------
 
-                console.error(result.error);
+                if (mode !== 'signIn' || !oobCode) {
+                    throw new Error('This is not a valid registration link.');
+                }
 
-                setError(result.error);
+
+                // --------------------------------------------------
+                // 2. GET EMAIL
+                // --------------------------------------------------
+
+                let signInEmail = storedEmail;
+
+                if (!signInEmail) {
+                    signInEmail = window.prompt('Enter the email address you used to register:');
+                }
+
+                if (!signInEmail) {
+                    throw new Error('Email address is required to complete sign in.');
+                }
+
+                signInEmail = signInEmail.trim().toLowerCase();
+
+
+                // --------------------------------------------------
+                // 3. READ PENDING REGISTRATION
+                // --------------------------------------------------
+
+                const pendingSignupRaw = sessionStorage.getItem('pendingSignup');
+
+                let pendingSignup = null;
+
+                if (pendingSignupRaw) {
+                    try {
+                        pendingSignup = JSON.parse(pendingSignupRaw);
+                    } catch {
+                        pendingSignup = null;
+                    }
+                }
+
+
+                // --------------------------------------------------
+                // 4. GET TEMPORARY PASSWORD
+                // --------------------------------------------------
+
+                const password = sessionStorage.getItem('pendingSignupPassword');
+
+
+                // --------------------------------------------------
+                // 5. COMPLETE FIREBASE PASSWORDLESS SIGN-IN
+                // --------------------------------------------------
+
+                const resultAuth = await completePasswordlessSignIn(signInEmail);
+
+                if (!resultAuth.success) {
+                    throw new Error(resultAuth.error);
+                }
+
+
+                const firebaseUser = resultAuth.user;
+
+
+                // --------------------------------------------------
+                // 6. EXISTING USER
+                // --------------------------------------------------
+
+                if (!resultAuth.isNewUser) {
+
+                    setEmail(firebaseUser.email);
+                    localStorage.removeItem('emailForSignIn');
+                    setViewState('email_verified');
+
+                    return;
+                }
+
+
+                // --------------------------------------------------
+                // 7. REQUIRE REGISTRATION DATA
+                // --------------------------------------------------
+
+                if (!pendingSignup) {
+                    throw new Error('Registration information is missing.');
+                }
+
+
+                // --------------------------------------------------
+                // 8. VERIFY EMAIL CONSISTENCY
+                // --------------------------------------------------
+
+                if (pendingSignup.email.trim().toLowerCase() !== firebaseUser.email?.trim().toLowerCase()) {
+                    throw new Error('Registration email does not match the verified email.');
+                }
+
+
+                // --------------------------------------------------
+                // 9. CREATE USER IN YOUR DATABASE
+                // --------------------------------------------------
+
+                const newUserData = {
+                    profile: {
+                        firstName: pendingSignup.firstName,
+                        lastName: pendingSignup.lastName,
+                        email: firebaseUser.email
+                    },
+                    firebaseUid: firebaseUser.uid
+                };
+
+
+                const resultServer = await createNewUser(newUserData);
+
+                if (!resultServer.success) {
+                    throw new Error(resultServer.error);
+                }
+
+
+                // --------------------------------------------------
+                // 10. UPDATE FIREBASE PROFILE
+                // --------------------------------------------------
+
+                const resultUpdated = await updateNewProfile({
+                    displayName: `${pendingSignup.firstName} ${pendingSignup.lastName}`.trim(),
+                    photoURL: resultServer.user?.profile?.avatarUrl || null
+                });
+
+                if (!resultUpdated.success) {
+                    throw new Error(resultUpdated.error);
+                }
+
+
+                // --------------------------------------------------
+                // 11. LINK PASSWORD FOR EMAIL/PASSWORD LOGIN
+                // --------------------------------------------------
+
+                if (password) {
+
+                    const resultPassword = await linkPasswordCredential(password);
+
+                    if (!resultPassword.success) {
+                        throw new Error(resultPassword.error);
+                    }
+                }
+
+
+                // --------------------------------------------------
+                // 12. CLEAN TEMPORARY REGISTRATION DATA
+                // --------------------------------------------------
+
+                sessionStorage.removeItem('pendingSignup');
+                sessionStorage.removeItem('pendingSignupPassword');
+                localStorage.removeItem('emailForSignIn');
+
+
+                // --------------------------------------------------
+                // 13. UPDATE UI
+                // --------------------------------------------------
+
+                setEmail(firebaseUser.email);
+                setViewState('email_verified');
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                setError(error?.message || 'Unable to complete registration.');
                 setViewState('email_sent');
 
-                return;
+            } finally {
+
+                setViewState(prev => prev === 'email_sent' ? prev : 'email_verified');
+
             }
-
-
-            setEmail(result.user.email);
-            setViewState('email_verified');
-
-            navigate('/authentication/verify-email', { replace: true });
-
         };
 
 
@@ -61,10 +230,10 @@ const VerifyEmail = () => {
             setEmail(user.email);
             setViewState('email_verified');
 
-        } else if (mode === 'signIn' && oobCode && storedEmail) {
+        } else if (mode === 'signIn' && oobCode) {
 
-            setEmail(storedEmail);
-            completeSignIn();
+            setEmail(storedEmail || '');
+            completeRegistration();
 
         } else if (storedEmail) {
 
@@ -77,7 +246,7 @@ const VerifyEmail = () => {
 
         }
 
-    }, [searchParams, navigate, user]);
+    }, [searchParams, user]);
 
 
 
@@ -104,6 +273,7 @@ const VerifyEmail = () => {
 
 
         const result = await sendLoginLink(normalizedEmail);
+
         if (!result.success) {
             setError(result.error);
             setResending(false);
@@ -135,6 +305,7 @@ const VerifyEmail = () => {
         <div className="auth-form-scroll-container">
 
             <div className="verify-top-bar">
+
                 <Link to="/" className="verify-back-link" >
                     <ArrowLeftIcon />  <span> Back to Store </span>
                 </Link>
@@ -155,6 +326,7 @@ const VerifyEmail = () => {
 
 
             <div className="verify-card-body">
+
                 {error && (
                     <div className="verify-alert-banner error" role="alert" >
                         <AlertCircleIcon /> <span> {error} </span>

@@ -5,10 +5,11 @@ import { Link } from 'react-router-dom';
 const HomeFlashDealProduct = ({ info }) => {
     return (
         <div class="product-card home-product-card">
-            <div class="product-badge-group">
-                <span class="badge badge-error">{info.badges[0].text}</span>
-                <span class="badge badge-warning">{info.badges[1].text}</span>
-            </div>
+            {info.badge && info.badge.text && (
+                <div className="product-badge-group">
+                    <span className={`badge badge-${info.badge.type}`}>{info.badge.text}</span>
+                </div>
+            )}
             <button class="wishlist-btn" data-action="wishlist" data-product-id="prod-1" aria-label="Add Apex Pro Keyboard to wishlist">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path

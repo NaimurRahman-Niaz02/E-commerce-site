@@ -5,6 +5,18 @@ import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, SearchIcon, U
 import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
 import useAuth from '../Authentication/Core/useAuth';
 
+const getUserInitials = (user) => {
+    const name = user?.displayName?.trim() || user?.email?.split('@')[0]?.trim() || '';
+    const words = name.split(/\s+/).filter(Boolean);
+    if (words.length >= 2) {
+        return (words[0][0] + words[1][0]).toUpperCase();
+    }
+    if (words.length === 1 && words[0].length > 0) {
+        return words[0][0].toUpperCase();
+    }
+    return 'U';
+};
+
 const Navbar = () => {
     const location = useLocation();
     const { user } = useAuth();
@@ -56,20 +68,26 @@ const Navbar = () => {
 
                         <div className="header-actions">
                             <Link to="/wishlist" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Saved Hardware">
-                                <WishlistHeartIcon isFilled={true} />
+                                <WishlistHeartIcon isFilled={ user ? true : false } />
                                 <span className="badge-count" data-wishlist-count style={{ display: 'none' }}>0</span>
                             </Link>
                             <Link to="/cart" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Hardware Cart">
-                                <CartIcon isFilled={true} /> <span className="badge-count" data-cart-count style={{ display: 'none' }}>0</span>
+                                <CartIcon isFilled={ user ? true : false } /> <span className="badge-count" data-cart-count style={{ display: 'none' }}>0</span>
                             </Link>
                             { user ? (
-                                <Link to="/account" className="icon-btn icon-btn-ghost avatar-wrapper" title="Account">
-                                    <img
-                                        src={user.photoURL || 'https://via.placeholder.com/150'}
-                                        alt="User Profile"
-                                        referrerPolicy="no-referrer"
-                                        className="avatar-img"
-                                    />
+                                <Link to="/account" className="icon-btn icon-btn-ghost avatar-wrapper" title={user.displayName || "Account"}>
+                                    {user.photoURL && user.photoURL.trim() !== '' ? (
+                                        <img
+                                            src={user.photoURL}
+                                            alt={user.displayName || "User Profile"}
+                                            referrerPolicy="no-referrer"
+                                            className="avatar-img"
+                                        />
+                                    ) : (
+                                        <div className="avatar-initials" aria-label={user.displayName || "User Profile"}>
+                                            {getUserInitials(user)}
+                                        </div>
+                                    )}
                                 </Link>
                             ) : (
                                 <Link to="/authentication" state={{ from: location }} className="icon-btn icon-btn-ghost" title="Sign In">

@@ -285,6 +285,29 @@
   border-color: var(--color-accent);
 }
 
+.avatar-initials {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  user-select: none;
+  transition: border-color var(--transition-fast, 0.2s ease);
+}
+
+.avatar-wrapper:hover .avatar-initials {
+  border-color: var(--color-accent);
+}
+
 /* ==========================================================================
    RESPONSIVE NAVBAR MEDIA QUERIES
    ========================================================================== */

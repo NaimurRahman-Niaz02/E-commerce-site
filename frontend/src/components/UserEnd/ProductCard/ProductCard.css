@@ -53,6 +53,7 @@
   flex-direction: column;
   gap: 4px;
   z-index: 2;
+  pointer-events: none;
 }
 
 .product-card-wishlist,

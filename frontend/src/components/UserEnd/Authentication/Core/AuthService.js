@@ -46,6 +46,8 @@ export const getAuthErrorMessage = (error) => {
 };
 
 export const login = async ({ method, email, password }) => {
+
+    console.log('inside log in', method, email, password)
     try {
         let result;
 
@@ -66,6 +68,8 @@ export const login = async ({ method, email, password }) => {
                 throw new Error("Invalid authentication method.");
         }
 
+        console.log(result)
+
         return {
             success: true,
             user: result.user,
@@ -73,6 +77,7 @@ export const login = async ({ method, email, password }) => {
         };
 
     } catch (error) {
+        console.log('inside catch', error)
         return {
             success: false,
             user: null,

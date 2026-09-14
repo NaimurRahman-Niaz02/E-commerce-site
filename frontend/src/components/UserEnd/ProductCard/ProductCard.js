@@ -4,12 +4,9 @@ import './ProductCard.css';
 
 import { WishlistHeartIcon } from '../../../assets/icons/icons';
 import { generateSlug } from '../../Common/Functions';
-import { addProductToCartlist, addProductToWishlist,
-    checkWishlistCartStatus,
-    getProductDataById,
-    removeProductFromWishlist } from '../../../api/apiManager';
+import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../api/apiManager';
 
-const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) => {
+const ProductCard = ({ productId, productData = null, block = '', handleProductCard = () => { } }) => {
 
     const user_id = 'usr_998811223';
 
@@ -26,33 +23,19 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
     useEffect(() => {
 
         const loadProduct = async () => {
+            if (productData) {
+                setProduct(productData);
+                return;
+            }
 
             setLoading(true);
             setError('');
 
             const result = await getProductDataById(productId);
-
             if (!result.success) {
                 setError(result.error);
                 setLoading(false);
                 return;
-            }
-
-            if (user_id) {
-
-                const statusResult = await checkWishlistCartStatus(
-                    user_id,
-                    productId
-                );
-
-                if (!statusResult.success) {
-                    setError(statusResult.error);
-                    setLoading(false);
-                    return;
-                }
-
-                setWishlistStatus(statusResult.wishlistStatus);
-                setCartlistStatus(statusResult.cartStatus);
             }
 
             setProduct(result.product);
@@ -60,8 +43,31 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
         };
 
         loadProduct();
+    }, [productId, productData]);
 
-    }, [productId]);
+    useEffect(() => {
+
+        const loadWishCartStatus = async () => {
+
+            if (!user_id) {
+                return;
+            }
+
+            const statusResult = await checkWishlistCartStatus(
+                user_id,
+                productId
+            );
+            if (!statusResult.success) {
+                setError(statusResult.error);
+                return;
+            }
+
+            setWishlistStatus(statusResult.wishlistStatus);
+            setCartlistStatus(statusResult.cartStatus);
+        };
+
+        loadWishCartStatus();
+    }, [productId, user_id]);
 
 
     const handleWishlistClick = async () => {
@@ -74,7 +80,6 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
         setError('');
 
         let result;
-
         if (wishlistStatus) {
             result = await removeProductFromWishlist(
                 user_id,
@@ -88,6 +93,7 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
         }
 
         if (result.success) {
+
             if (wishlistStatus) {
                 setWishlistStatus(false);
                 if (block === 'wishList') {
@@ -96,7 +102,7 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
             } else {
                 setWishlistStatus(true);
             }
-            setWishlistStatus(prevStatus => !prevStatus);
+
         } else {
             setError(result.error);
         }
@@ -129,12 +135,12 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
         setCartLoading(false);
     };
 
+    console.log(product)
+
 
     if (loading) {
         return (
-            <div className="product-card home-product-card">
-                Data loading...
-            </div>
+            <div className="catalog-skeleton-card"></div>
         );
     }
 
@@ -155,16 +161,13 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
     return (
         <div className="product-card home-product-card">
 
-            {/* <div className="product-badge-group">
-                {product.badges.map(badge => (
-                    <span
-                        className={`badge ${badge.style}`}
-                        key={badge.text}
-                    >
-                        {badge.text}
-                    </span>
-                ))}
-            </div> */}
+            {/* {product.badge && product.badge.text && ( */}
+            <div className="product-badge-group">
+                <span className={`badge badge-${product.badgeType}`}>
+                    {product.badgeText}
+                </span>
+            </div>
+            {/* )} */}
 
             <button
                 className={`wishlist-btn ${wishlistStatus ? 'active' : ''}`}
@@ -173,95 +176,59 @@ const ProductCard = ({ productId, block = '', handleProductCard = () => { } }) =
                 data-product-id={product.id}
                 disabled={wishlistLoading}
             >
-                <WishlistHeartIcon size={18} />
+                <WishlistHeartIcon size={18} isFilled={wishlistStatus} />
             </button>
 
-            <Link
-                to={`/product-details/${product.id}/${slug}`}
-                className="product-image-container"
-            >
-                <img
-                    src={product.mainImage}
-                    alt={product.name}
-                    className="product-image"
-                    loading="lazy"
-                />
+            <Link to={`/product-details/${product.id}/${slug}`} className="product-image-container" >
+                <img src={product.mainImage} alt={product.name} className="product-image" loading="lazy" />
             </Link>
 
             <div className="product-info">
-
-                <div className="product-brand">
-                    {product.brandPill}
-                </div>
-
-                <h3 className="product-title">
-                    <Link
-                        to={`/product-details/${product.id}/${slug}`}
-                    >
+                <div className="product-brand"> {product.brandPill} </div>
+                <h3 >
+                    <Link to={`/product-details/${product.id}/${slug}`} className="product-title" >
                         {product.title}
                     </Link>
                 </h3>
 
-                <div className="product-rating">
-                    <span className="star-rating">
-                        ★★★★★
-                    </span>
-
-                    <span className="rating-text">
-                        {`${product.reviews?.score || 0} (${product.reviews?.count || 0} reviews)`}
-                    </span>
+                <div class="catalog-specs-line">
+                    {product.cardSpecs.map(spec => (<span>{spec}</span>))}
                 </div>
 
-                {block === 'homeFlashDeal' && (
+                {product.badgeType === 'bestseller' ? (
                     <div className="home-stock-bar-wrapper">
-
                         <div className="home-stock-bar">
-                            <div
-                                className="home-stock-fill"
-                                style={{ width: '90%' }}
-                            />
+                            <div className="home-stock-fill" style={{ width: `${product.salesPercentage}%` }} />
                         </div>
-
                         <div className="home-stock-text">
-                            <span>
-                                Sold: {product.salesMetrics?.unitsSoldThisMonth}
-                            </span>
-
-                            <span className="home-stock-avail">
-                                Only {product.salesMetrics?.flashDeal?.remaining} units left!
-                            </span>
+                            <span> Sold: {product.soldThisMonth} </span>
+                            <span className="home-stock-avail"> Only {product.remaining} units left! </span>
                         </div>
-
+                    </div>
+                ) : (
+                    <div className="product-rating">
+                        <span className="star-rating"> ★★★★★ </span>
+                        <span className="rating-text">
+                            {`${product.reviewScore || 0} (${product.reviewCount || 0} reviews)`}
+                        </span>
                     </div>
                 )}
 
                 <div className="product-price-row">
-
                     <div>
-                        <span className="price-current">
-                            {product.price?.current}
-                        </span>
-
-                        <span className="price-original">
-                            {product.price?.original}
-                        </span>
+                        <span className="price-current"> {product.currentPrice} </span>
+                        <span className="price-original"> {product.oldPrice} </span>
                     </div>
-
                     <button
                         className="btn btn-sm btn-primary"
                         data-action="add-to-cart"
                         data-product-id={product.id}
-                        title={
-                            cartlistStatus
-                                ? 'This item has already been added to cart'
-                                : 'Add to cart'
-                        }
+                        title={cartlistStatus ? 'This item has already been added to cart' : 'Add to cart'}
                         onClick={handleCartListClick}
                         disabled={cartLoading || cartlistStatus}
                     >
                         {cartlistStatus ? 'Added to Cart' : 'Add to Cart'}
                     </button>
-
                 </div>
 
             </div>

@@ -3,9 +3,11 @@ import React from 'react';
 const HomeRecommandProduct = ({product}) => {
     return (
         <div className="product-card home-product-card">
-            <div className="product-badge-group">
-                <span className="badge badge-info">{product.badges[0].text}</span>
-            </div>
+            {product.badge && product.badge.text && (
+                <div className="product-badge-group">
+                    <span className={`badge badge-${product.badge.type}`}>{product.badge.text}</span>
+                </div>
+            )}
             <button className="wishlist-btn" data-action="wishlist" data-product-id="prod-8" aria-label="Wishlist">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path

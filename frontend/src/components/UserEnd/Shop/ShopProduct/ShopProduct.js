@@ -3,12 +3,12 @@ import './ShopProduct.css';
 
 const ShopProduct = ({product}) => {
     return (
-        <article class="product-card catalog-card">
-            <div class="product-badge-group">
-                {product.badges.map(badge => (
-                    <span class={`badge badge-${badge.type}`}>{badge.text}</span>
-                ))}
-            </div>
+        <article className="product-card catalog-card">
+            {product.badge && product.badge.text && (
+                <div className="product-badge-group">
+                    <span className={`badge badge-${product.badge.type}`}>{product.badge.text}</span>
+                </div>
+            )}
             <button class="wishlist-btn" data-action="wishlist" data-product-id={product.id}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path

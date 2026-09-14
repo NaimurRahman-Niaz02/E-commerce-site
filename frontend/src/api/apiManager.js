@@ -110,6 +110,28 @@ export const getProductDataById = async (id) => {
 };
 
 
+
+export const getHomepageProducts = async () => {
+
+    const result = await request(
+        '/homepage/products'
+    );
+
+    console.log('homepage products result ', result);
+
+    return {
+        success: result.success,
+        products: result.data?.products || {
+            group1: [],
+            group2: []
+        },
+        bestSellers: result.data?.bestSellers || [],
+        topRated: result.data?.topRated || [],
+        error: result.error
+    };
+};
+
+
 // =========================================================
 // USER
 // =========================================================

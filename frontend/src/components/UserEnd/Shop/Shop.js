@@ -44,10 +44,7 @@ const Shop = () => {
     const catalogProducts = [
         {
             id: "prod-1",
-            badges: [
-                { type: "error", text: "FLAGSHIP DROP" },
-                { type: "warning", text: "SAVE $200" }
-            ],
+            badge: { text: "FLASH SALE", type: "flash" },
             image: {
                 src: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&auto=format&fit=crop&q=80",
                 alt: "NVIDIA GeForce RTX 5080 16GB GDDR7 Graphics Card"
@@ -71,9 +68,7 @@ const Shop = () => {
         },
         {
             id: "prod-2",
-            badges: [
-                { type: "success", text: "ZEN 5" }
-            ],
+            badge: { text: "NEW RELEASE", type: "new" },
             image: {
                 src: "https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=800&auto=format&fit=crop&q=80",
                 alt: "AMD Ryzen 9 9950X 16-Core Processor"
@@ -97,9 +92,7 @@ const Shop = () => {
         },
         {
             id: "prod-3",
-            badges: [
-                { type: "accent", text: "GEN 5 NVMe" }
-            ],
+            badge: { text: "SAVE $50", type: "savings" },
             image: {
                 src: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80",
                 alt: "Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe"
@@ -123,9 +116,7 @@ const Shop = () => {
         },
         {
             id: "prod-4",
-            badges: [
-                { type: "warning", text: "240Hz QD-OLED" }
-            ],
+            badge: { text: "SPECIAL PRICE", type: "special-price" },
             image: {
                 src: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&auto=format&fit=crop&q=80",
                 alt: "Clarity Pro 32-inch 4K QD-OLED Studio Monitor"
@@ -149,9 +140,7 @@ const Shop = () => {
         },
         {
             id: "prod-33", // Note: Duplicate ID in HTML
-            badges: [
-                { type: "error", text: "-20% OFF" }
-            ],
+            badge: { text: "-20% OFF", type: "discount" },
             image: {
                 src: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80",
                 alt: "Apex Pro CNC Aluminum Mechanical Keyboard"
@@ -175,9 +164,7 @@ const Shop = () => {
         },
         {
             id: "prod-8",
-            badges: [
-                { type: "success", text: "59 GRAMS" }
-            ],
+            badge: { text: "TRENDING NOW", type: "trending" },
             image: {
                 src: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80",
                 alt: "Aerox Ultralight Wireless Gaming Mouse"
@@ -201,9 +188,7 @@ const Shop = () => {
         },
         {
             id: "prod-9",
-            badges: [
-                { type: "accent", text: "DDR5 7200" }
-            ],
+            badge: { text: "FREE SHIPPING", type: "shipping" },
             image: {
                 src: "https://images.unsplash.com/photo-1562976540-1502c2145186?w=800&auto=format&fit=crop&q=80",
                 alt: "Corsair Dominator Titanium 64GB DDR5 RAM Kit"
@@ -227,9 +212,7 @@ const Shop = () => {
         },
         {
             id: "prod-10",
-            badges: [
-                { type: "warning", text: "PLATINUM II" }
-            ],
+            badge: { text: "TOP RATED", type: "toprated" },
             image: {
                 src: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80",
                 alt: "ASUS ROG Thor 1000W ATX 3.1 Power Supply"
@@ -253,9 +236,7 @@ const Shop = () => {
         },
         {
             id: "prod-11",
-            badges: [
-                { type: "success", text: "360MM AIO" }
-            ],
+            badge: { text: "DEAL OF THE DAY", type: "deal" },
             image: {
                 src: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800&auto=format&fit=crop&q=80",
                 alt: "NZXT Kraken Elite 360 RGB AIO Liquid CPU Cooler"
@@ -279,9 +260,7 @@ const Shop = () => {
         },
         {
             id: "prod-32", // Note: Duplicate ID in HTML
-            badges: [
-                { type: "error", text: "-25% OFF" }
-            ],
+            badge: { text: "LOW STOCK", type: "stock" },
             image: {
                 src: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80",
                 alt: "Nova ANC Spatial Audio Headset"
@@ -305,9 +284,7 @@ const Shop = () => {
         },
         {
             id: "prod-36", // Note: Duplicate ID in HTML
-            badges: [
-                { type: "warning", text: "BEST SELLER" }
-            ],
+            badge: { text: "BEST SELLER", type: "bestseller" },
             image: {
                 src: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&auto=format&fit=crop&q=80",
                 alt: "ErgoFlow MagSpeed Wireless Mouse"
@@ -331,9 +308,7 @@ const Shop = () => {
         },
         {
             id: "prod-7",
-            badges: [
-                { type: "accent", text: "CUSTOM CRAFT" }
-            ],
+            badge: null,
             image: {
                 src: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=800&auto=format&fit=crop&q=80",
                 alt: "Custom Aviator USB-C Fast Charge Cable"

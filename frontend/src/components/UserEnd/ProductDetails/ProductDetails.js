@@ -184,9 +184,11 @@ const ProductDetails = () => {
                                     id="details-main-img"
                                 />
 
-                                <span className="details-badge-overlay">
-                                    {product?.badgeOverlay}
-                                </span>
+                                {product?.badge && product?.badge?.text && (
+                                    <span className={`details-badge-overlay badge-${product.badge.type}`}>
+                                        {product.badge.text}
+                                    </span>
+                                )}
                             </div>
 
                             <div className="details-thumbs-row" id="details-thumbs-row">
@@ -295,11 +297,11 @@ const ProductDetails = () => {
                             <h1 className="details-product-title">{product?.title}</h1>
 
                             {/* PRODUCT BADGES ROW */}
-                            {/* <div className="details-hero-badges-row">
-                                {product?.badges.map((badge, index) => (
-                                    <span key={index} className={`badge ${badge.style}`}>{badge.text}</span>
-                                ))}
-                            </div> */}
+                            {product?.badge && product?.badge?.text && (
+                                <div className="details-hero-badges-row">
+                                    <span className={`badge badge-${product.badge.type}`}>{product.badge.text}</span>
+                                </div>
+                            )}
 
                             {/* UPGRADED QUICK HARDWARE OVERVIEW (TELEMETRY SPEC MATRIX) */}
                             <div className="details-quick-overview-card">
