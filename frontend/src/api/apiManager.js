@@ -117,8 +117,6 @@ export const getHomepageProducts = async () => {
         '/homepage/products'
     );
 
-    console.log('homepage products result ', result);
-
     return {
         success: result.success,
         products: result.data?.products || {

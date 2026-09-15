@@ -90,7 +90,6 @@ const ProductDetails = () => {
 
         loadProduct();
 
-        console.log(product)
     }, [productId]);
 
     const handleVariantSelect = (variantData, option) => {

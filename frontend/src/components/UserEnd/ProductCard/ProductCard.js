@@ -135,8 +135,6 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
         setCartLoading(false);
     };
 
-    console.log(product)
-
 
     if (loading) {
         return (

@@ -467,6 +467,7 @@ def create_user():
     # -----------------------------------------------------
 
     profile = body.get("profile", {})
+    user_id = body.get("firebaseUid")
 
     first_name = profile.get("firstName")
     last_name = profile.get("lastName")
@@ -483,19 +484,19 @@ def create_user():
     # CHECK DUPLICATE EMAIL
     # -----------------------------------------------------
 
-    for user in users:
+    # for user in users:
 
-        existing_profile = user.get( "profile", {} )
+    #     existing_profile = user.get( "profile", {} )
 
-        existing_email = existing_profile.get( "email" )
-        if existing_email and existing_email.lower() == email.lower():
-            return error_response( "A user with this email already exists", 409 )
+    #     existing_email = existing_profile.get( "email" )
+    #     if existing_email and existing_email.lower() == email.lower():
+    #         return error_response( "A user with this email already exists", 409 )
 
     # -----------------------------------------------------
     # CREATE USER ID
     # -----------------------------------------------------
 
-    user_id = f"usr_{uuid.uuid4().hex[:12]}"
+    # user_id = f"usr_{uuid.uuid4().hex[:12]}"
 
     # -----------------------------------------------------
     # CREATE USER

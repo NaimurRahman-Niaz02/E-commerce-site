@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import './SignUp.css'
 import { Link, useNavigate } from 'react-router-dom';
+import './SignUp.css'
+
 import { AlertCircleIcon, ArrowLeftIcon, EyeOffIcon, EyeOnIcon, LockIcon, MailIcon, UserIcon } from '../../../../../assets/icons/icons';
-import { logout, register, sendLoginLink, updateNewProfile } from '../../Core/AuthService';
-import { createNewUser } from '../../../../../api/apiManager';
+import { sendRegisterLink } from '../../Core/AuthService';
 
 const SignUp = () => {
 
@@ -11,14 +11,14 @@ const SignUp = () => {
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConPassword, setShowConPassword] = useState(false);
-    
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
 
     // const from = location.state?.from;
     // const redirectTo = from ? (`${from.pathname}${from.search || ""}${from.hash || ""}`) : ("/home");
-    const redirectTo = "/authentication/verify-email"
+    const redirectLocation = "/authentication/verify-email"
 
     const [formData, setFormData] = useState({
         firstName: '',
@@ -73,137 +73,50 @@ const SignUp = () => {
 
 
     const handleCreateNewUser = async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
 
-    setError('');
-    setLoading(true);
+        setError('');
+        setLoading(true);
 
-    const firstName = formData.firstName.trim();
-    const lastName = formData.lastName.trim();
-    const email = formData.email.trim().toLowerCase();
-    const password = formData.password;
+        const firstName = formData.firstName.trim();
+        const lastName = formData.lastName.trim();
+        const email = formData.email.trim().toLowerCase();
+        const password = formData.password;
 
-    if (password !== formData.confirmPassword) {
-        setError('Passwords do not match.');
-        setLoading(false);
-        return;
-    }
-
-    if (!isPasswordValid) {
-        setError('Please meet all password requirements.');
-        setLoading(false);
-        return;
-    }
-
-
-    try {
-
-        sessionStorage.setItem( 'pendingSignup', JSON.stringify({ firstName, lastName, email }));
-        sessionStorage.setItem( 'pendingSignupPassword', password );
-
-        const result = await sendLoginLink(email);
-
-        if (!result.success) {
-            sessionStorage.removeItem('pendingSignup');
-            sessionStorage.removeItem('pendingSignupPassword');
-
-            setError(result.error);
+        if (password !== formData.confirmPassword) {
+            setError('Passwords do not match.');
+            setLoading(false);
             return;
         }
 
-        navigate( '/authentication/verify-email', { replace: true } );
-
-    } catch (error) {
-
-        setError( error?.message || 'Unable to start registration.' );
-    } finally {
-        
-        setLoading(false);
-    }
-};
+        if (!isPasswordValid) {
+            setError('Please meet all password requirements.');
+            setLoading(false);
+            return;
+        }
 
 
-    // const handleCreateNewUser = async (e) => {
-    //     e.preventDefault();
-
-    //     if (formData.password !== formData.confirmPassword) {
-    //         setConfirmPasswordError("Passwords do not match.");
-    //         return;
-    //     }
-
-    //     if (!isPasswordValid) {
-    //         setError("Please meet all password requirements.");
-    //         return;
-    //     }
-
-    //     setLoading(true);
-    //     setError('');
-
-    //     const resultReg = await register({
-    //         email: formData.email.trim().toLowerCase(),
-    //         password: formData.password,
-    //         displayName: `${formData.firstName} ${formData.lastName}`.trim()
-    //     });
-
-    //     if (!resultReg.success) {
-    //         setError(resultReg.error);
-    //         setLoading(false);
-    //         return;
-    //     }
-
-    //     const newUserData = {
-    //         profile: {
-    //             firstName: formData.firstName.trim(),
-    //             lastName: formData.lastName.trim(),
-    //             email: formData.email.trim().toLowerCase()
-    //         }
-    //     };
-
-    //     const resultServer = await createNewUser(newUserData);
-
-    //     if (!resultServer.success) {
-    //         setError(resultServer.error);
-    //         setLoading(false);
-    //         return;
-    //     }
+        try {
+            localStorage.setItem('pendingSignupInfo', JSON.stringify({ firstName, lastName, email, password }));
 
 
-    //     const resultUpdated = await updateNewProfile({
-    //         displayName: `${resultServer.user.profile.firstName} ${resultServer.user.profile.lastName}`,
-    //         photoURL: resultServer.user.profile.avatarUrl || null
-    //     });
+            const result = await sendRegisterLink(email);
+            if (!result.success) {
+                localStorage.removeItem('pendingSignupInfo');
 
-    //     if (!resultUpdated.success) {
-    //         setError(resultUpdated.error);
-    //         setLoading(false);
-    //         return;
-    //     }
+                setError(result.error);
+                setLoading(false)
+                return;
+            }
 
-
-    //     const resultLogOut = await logout();
-
-    //     if (!resultLogOut.success) {
-    //         setError(resultLogOut.error);
-    //         setLoading(false);
-    //         return;
-    //     }
-
-
-    //     const resultLoginLink = await sendLoginLink(
-    //         formData.email.trim().toLowerCase()
-    //     );
-
-    //     if (!resultLoginLink.success) {
-    //         setError(resultLoginLink.error);
-    //         setLoading(false);
-    //         return;
-    //     }
-
-    //     setLoading(false);
-
-    //     navigate(redirectTo, { replace: true });
-    // };
+            navigate( redirectLocation, { replace: true });
+        } catch (error) {
+            setError(error?.message || 'Unable to start registration.');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const handleQuickDemoFill = () => {
         setFormData({
