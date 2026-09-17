@@ -7,9 +7,7 @@ import { sendRegisterLink, completePasswordlessSignIn, addAccountPassword, updat
 import useAuth from '../../Core/useAuth';
 import { createNewUser } from '../../../../../api/apiManager';
 
-
 const VerifyEmail = () => {
-
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { user } = useAuth();
@@ -18,12 +16,9 @@ const VerifyEmail = () => {
 
     const [email, setEmail] = useState('');
     const [viewState, setViewState] = useState('processing');
-
     const [resending, setResending] = useState(false);
     const [statusMessage, setStatusMessage] = useState('');
     const [error, setError] = useState('');
-
-
 
     useEffect(() => {
         if (hasProcessedRef.current) {
@@ -54,9 +49,7 @@ const VerifyEmail = () => {
             return;
         }
 
-
         const completeRegistration = async () => {
-
             setViewState('processing');
             setError('');
             setStatusMessage('');
@@ -66,8 +59,7 @@ const VerifyEmail = () => {
                     throw new Error('This is not a valid registration link.');
                 }
 
-
-                let signUpEmail = pendingSignupInfo.email;
+                let signUpEmail = pendingSignupInfo?.email;
                 if (!signUpEmail) {
                     signUpEmail = window.prompt('Enter the email address you used to register:');
                 }
@@ -75,31 +67,13 @@ const VerifyEmail = () => {
                     throw new Error('Email address is required to complete sign in.');
                 }
                 signUpEmail = signUpEmail.trim().toLowerCase();
-                const password = pendingSignupInfo.password
-
+                const password = pendingSignupInfo?.password;
 
                 const resultAuth = await completePasswordlessSignIn(signUpEmail);
                 if (!resultAuth.success) {
                     throw new Error(resultAuth.error);
                 }
                 const firebaseUser = resultAuth.user;
-
-
-                // --------------------------------------------------
-                // 6. EXISTING USER
-                // --------------------------------------------------
-
-                // if (!resultAuth.isNewUser) {
-
-                //     setEmail(firebaseUser.email);
-                //     localStorage.removeItem('emailForSignIn');
-                //     setViewState('email_verified');
-
-                //     return;
-                // }
-
-
-
 
                 const newUserData = {
                     profile: {
@@ -114,7 +88,6 @@ const VerifyEmail = () => {
                 if (!resultServer.success) {
                     throw new Error(resultServer.error);
                 }
-
 
                 const resultUpdated = await updateNewProfile({
                     displayName: `${pendingSignupInfo.firstName} ${pendingSignupInfo.lastName}`.trim(),
@@ -133,46 +106,27 @@ const VerifyEmail = () => {
 
                 setEmail(firebaseUser.email);
                 setViewState('email_verified');
-
-
             } catch (error) {
-
                 console.error(error);
-
                 setError(error?.message || 'Unable to complete registration.');
                 setViewState('email_sent');
-
             } finally {
-
                 setViewState(prev => prev === 'email_sent' ? prev : 'email_verified');
-
             }
         };
 
-
         if (mode === 'signIn' && oobCode) {
-            setEmail(pendingSignupInfo.email || '');
+            setEmail(pendingSignupInfo?.email || '');
             completeRegistration();
-
-        } else if (pendingSignupInfo.emailpendingSignupInfo && (pendingSignupInfo.email || '')) {
-
+        } else if (pendingSignupInfo?.email) {
             setEmail(pendingSignupInfo.email);
             setViewState('email_sent');
-
         } else {
             setViewState('enter_email');
         }
-
     }, [searchParams, user]);
 
-
-
-    // --------------------------------------------------
-    // RESEND PASSWORDLESS LINK
-    // --------------------------------------------------
-
     const handleResend = async () => {
-
         if (resending) {
             return;
         }
@@ -183,18 +137,14 @@ const VerifyEmail = () => {
             return;
         }
 
-
         setResending(true);
         setError('');
         setStatusMessage('');
 
-
         const result = await sendRegisterLink(normalizedEmail);
-
         if (!result.success) {
             setError(result.error);
             setResending(false);
-
             return;
         }
 
@@ -202,31 +152,17 @@ const VerifyEmail = () => {
         setResending(false);
     };
 
-
-    // --------------------------------------------------
-    // DEMO EMAIL
-    // --------------------------------------------------
-
     const handleQuickDemoFill = () => {
         setEmail('demo.account@lumen.com');
         setError('');
     };
 
-
-    // --------------------------------------------------
-    // RENDER
-    // --------------------------------------------------
-
     return (
-
         <div className="auth-form-scroll-container">
-
             <div className="verify-top-bar">
-
-                <Link to="/" className="verify-back-link" >
-                    <ArrowLeftIcon />  <span> Back to Store </span>
+                <Link to="/" className="verify-back-link">
+                    <ArrowLeftIcon /> <span>Back to Store</span>
                 </Link>
-
 
                 {viewState === 'enter_email' && (
                     <button
@@ -234,74 +170,51 @@ const VerifyEmail = () => {
                         className="verify-state-toggle-btn"
                         onClick={handleQuickDemoFill}
                     >
-                        <span className="verify-toggle-dot" /> <span> Demo Email </span>
+                        <span className="verify-toggle-dot" /> <span>Demo Email</span>
                     </button>
-
                 )}
             </div>
 
-
-
             <div className="verify-card-body">
-
                 {error && (
-                    <div className="verify-alert-banner error" role="alert" >
-                        <AlertCircleIcon /> <span> {error} </span>
+                    <div className="verify-alert-banner error" role="alert">
+                        <AlertCircleIcon /> <span>{error}</span>
                     </div>
                 )}
-
 
                 {statusMessage && viewState === 'email_sent' && (
-                    <div className="verify-alert-banner success" role="status" >
-                        <MailIcon /> <span> {statusMessage} </span>
+                    <div className="verify-alert-banner success" role="status">
+                        <MailIcon /> <span>{statusMessage}</span>
                     </div>
                 )}
-
-
 
                 {viewState === 'processing' && (
                     <div className="verify-success-view">
                         <div className="verify-spinner" />
-                        <h1 className="verify-success-title">
-                            Verifying Your Email
-                        </h1>
-                        <p className="verify-success-desc">
-                            We're completing your secure sign-in.
-                        </p>
+                        <h1 className="verify-success-title">Verifying Your Email</h1>
+                        <p className="verify-success-desc">We're completing your secure sign-in.</p>
                     </div>
                 )}
 
-
-                {/* =====================================
-                    EMAIL SENT
-                ===================================== */}
-
                 {viewState === 'email_sent' && (
-
                     <div className="verify-pending-view">
                         <div className="verify-title-row">
                             <div className="verify-icon-badge">
                                 <MailIcon size={24} />
                             </div>
-                            <h1 className="verify-title">
-                                Check Your Email
-                            </h1>
+                            <h1 className="verify-title">Check Your Email</h1>
                         </div>
 
                         <p className="verify-subtitle">
                             We've sent a secure sign-in link to your email address. Click the link to verify your email and complete your first sign-in.
                         </p>
 
-
                         <div className="verify-email-card">
                             <div className="verify-email-content">
-                                <div className="verify-email-icon"> <MailIcon /> </div>
-                                <span className="verify-email-text">
-                                    {email}
-                                </span>
+                                <div className="verify-email-icon"><MailIcon /></div>
+                                <span className="verify-email-text">{email}</span>
                             </div>
                         </div>
-
 
                         <div className="verify-actions-group">
                             <button
@@ -311,51 +224,42 @@ const VerifyEmail = () => {
                                 disabled={resending}
                             >
                                 {resending ? (
-                                    <> <span className="verify-spinner" /> Sending... </>
+                                    <>
+                                        <span className="verify-spinner" /> Sending...
+                                    </>
                                 ) : (
-                                    <> <RefreshIcon /> Resend Secure Link </>
+                                    <>
+                                        <RefreshIcon /> Resend Secure Link
+                                    </>
                                 )}
                             </button>
                         </div>
 
-
                         <div className="verify-footer-text">
                             Already completed verification?{' '}
-                            <Link to="/authentication/signin" className="verify-accent-link" >
+                            <Link to="/authentication/signin" className="verify-accent-link">
                                 Sign in here
                             </Link>
                         </div>
                     </div>
                 )}
 
-
-
-                {/* =====================================
-                    VERIFIED / FIRST LOGIN COMPLETE
-                ===================================== */}
-
                 {viewState === 'email_verified' && (
                     <div className="verify-success-view">
-                        <div className="verify-success-icon"> <CheckIcon size={34} /> </div>
-                        <span className="verify-success-badge">
-                            Account Activated
-                        </span>
-
-                        <h1 className="verify-success-title"> Email Verified! </h1>
+                        <div className="verify-success-icon"><CheckIcon size={34} /></div>
+                        <span className="verify-success-badge">Account Activated</span>
+                        <h1 className="verify-success-title">Email Verified!</h1>
                         <p className="verify-success-desc">
                             Your email address has been verified and your first sign-in is complete.
                         </p>
-
-
                         <div className="verify-actions-group">
-                            <Link to="/" className="verify-primary-btn" style={{ padding: '0 30px' }} >
+                            <Link to="/" className="verify-primary-btn" style={{ padding: '0 30px' }}>
                                 Continue to LUMEN
                             </Link>
                         </div>
                     </div>
                 )}
             </div>
-
         </div>
     );
 };

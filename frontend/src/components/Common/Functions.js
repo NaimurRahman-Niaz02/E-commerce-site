@@ -1,5 +1,5 @@
 export const generateSlug = (name) => {
-    if (!name) return 'unknown'; 
+    if (!name) return 'unknown';
 
     return name
         .toLowerCase()

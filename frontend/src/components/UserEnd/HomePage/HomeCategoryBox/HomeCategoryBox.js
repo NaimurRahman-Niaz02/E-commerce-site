@@ -1,5 +1,5 @@
 import React from 'react';
-import './HomeCategoryBox.css'
+import './HomeCategoryBox.css';
 
 const HomeCategoryBox = ({ info }) => {
     return (

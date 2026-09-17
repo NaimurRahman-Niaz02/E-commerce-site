@@ -1,36 +1,49 @@
-import { createContext, useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { login, register, logout } from "./AuthService";
-import { auth } from "../../../../Firebase/firebase.config";
+import { createContext, useEffect, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '../../../../Firebase/firebase.config';
 
 export const AuthContext = createContext(null);
+const STORAGE_KEY = 'authUser';
 
 const AuthProvider = ({ children }) => {
+    const storedAuth = sessionStorage.getItem(STORAGE_KEY);
 
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
+    let initialUser = null;
+    if (storedAuth && storedAuth !== 'loggedOut') {
+        initialUser = JSON.parse(storedAuth);
+    }
 
+    const [user, setUser] = useState(initialUser);
+    const [uid, setUid] = useState(initialUser?.uid || null);
+    const [loading, setLoading] = useState(!storedAuth);
 
     useEffect(() => {
-
-        const unsubscribe = onAuthStateChanged(
-            auth,
-            (currentUser) => {
-                setUser(currentUser);
-                setLoading(false);
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+            if (currentUser) {
+                const userData = {
+                    uid: currentUser.uid,
+                    displayName: currentUser.displayName || null,
+                    phoneNumber: currentUser.phoneNumber || null,
+                    photoURL: currentUser.photoURL || null,
+                };
+                setUser(userData);
+                setUid(currentUser.uid);
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+            } else {
+                setUser(null);
+                setUid(null);
+                sessionStorage.setItem(STORAGE_KEY, 'loggedOut');
             }
-        );
+            setLoading(false);
+        });
 
-        return () => unsubscribe();
-
+        return unsubscribe;
     }, []);
 
     const authInfo = {
         user,
-        loading,
-        login,
-        register,
-        logout,
+        uid,
+        loading
     };
 
     return (
@@ -38,7 +51,6 @@ const AuthProvider = ({ children }) => {
             {children}
         </AuthContext.Provider>
     );
-
 };
 
 export default AuthProvider;

@@ -4,10 +4,7 @@ import BuildPCStage from './BuildPCStage/BuildPCStage';
 import './BuildPC.css';
 
 const BuildPC = () => {
-    const breadcrumbSections = [
-        "Home",
-        "Custom PC Builder"
-    ];
+    const breadcrumbSections = ['Home', 'Custom PC Builder'];
 
     const pcBuilderData = {
         stages: [
@@ -1378,75 +1375,71 @@ const BuildPC = () => {
         ]
     };
 
-
-
     return (
+        <main className="build-main-content">
+            {/* Breadcrumb */}
+            <BreadcrumbNavigation path={breadcrumbSections} />
 
-        <main class="build-main-content">
-
-            {/* Breadcrumb --> */}
-            <BreadcrumbNavigation path={breadcrumbSections}></BreadcrumbNavigation>
-
-            {/* 1. BUILDER INTRODUCTION --> */}
-            <section class="build-intro-section">
-                <div class="container">
-                    <div class="build-intro-box">
-                        <div class="build-intro-text-col">
-                            <div class="build-intro-badge">
-                                <span class="home-badge-icon">🛠️</span>
+            {/* 1. Builder Introduction */}
+            <section className="build-intro-section">
+                <div className="container">
+                    <div className="build-intro-box">
+                        <div className="build-intro-text-col">
+                            <div className="build-intro-badge">
+                                <span className="home-badge-icon">🛠️</span>
                                 <span>100% COMPATIBILITY GUARANTEE &bull; SYSTEM CONFIGURATOR</span>
                             </div>
-                            <h1 class="build-intro-title">Build Your Dream PC Component by Component</h1>
-                            <p class="build-intro-desc">
+                            <h1 className="build-intro-title">Build Your Dream PC Component by Component</h1>
+                            <p className="build-intro-desc">
                                 Select perfectly matched hardware with real-time socket validation, power supply wattage calculations, and physical case clearance verification.
                             </p>
                         </div>
-                        <div class="build-intro-action-col">
-                            <a href="#pc-builder-workbench" class="btn btn-lg btn-primary">Start System Build &darr;</a>
+                        <div className="build-intro-action-col">
+                            <a href="#pc-builder-workbench" className="btn btn-lg btn-primary">Start System Build &darr;</a>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* 2. CHOOSE YOUR PURPOSE --> */}
-            <section class="build-purpose-section" aria-label="Select Workload Purpose">
-                <div class="container">
-                    <div class="home-section-box">
-                        <div class="home-section-header">
+            {/* 2. Choose Your Purpose */}
+            <section className="build-purpose-section" aria-label="Select Workload Purpose">
+                <div className="container">
+                    <div className="home-section-box">
+                        <div className="home-section-header">
                             <div>
-                                <h2 class="home-section-title">What Are You Building For?</h2>
-                                <span class="home-section-eyebrow">STEP 1: SELECT YOUR PRIMARY WORKLOAD</span>
+                                <h2 className="home-section-title">What Are You Building For?</h2>
+                                <span className="home-section-eyebrow">STEP 1: SELECT YOUR PRIMARY WORKLOAD</span>
                             </div>
                         </div>
 
-                        <div class="build-purpose-grid" id="build-purpose-options">
-                            <button class="build-purpose-card active" data-purpose="gaming">
-                                <span class="build-purpose-icon">🎮</span>
+                        <div className="build-purpose-grid" id="build-purpose-options">
+                            <button className="build-purpose-card active" data-purpose="gaming">
+                                <span className="build-purpose-icon">🎮</span>
                                 <strong>Gaming & Esports</strong>
                                 <small>High FPS & Low Latency</small>
                             </button>
-                            <button class="build-purpose-card" data-purpose="creation">
-                                <span class="build-purpose-icon">🎨</span>
+                            <button className="build-purpose-card" data-purpose="creation">
+                                <span className="build-purpose-icon">🎨</span>
                                 <strong>3D & 4K Creation</strong>
                                 <small>Blender, Premiere & CAD</small>
                             </button>
-                            <button class="build-purpose-card" data-purpose="streaming">
-                                <span class="build-purpose-icon">📡</span>
+                            <button className="build-purpose-card" data-purpose="streaming">
+                                <span className="build-purpose-icon">📡</span>
                                 <strong>Streaming & Broadcast</strong>
                                 <small>Dual AV1 Encoding</small>
                             </button>
-                            <button class="build-purpose-card" data-purpose="coding">
-                                <span class="build-purpose-icon">💻</span>
+                            <button className="build-purpose-card" data-purpose="coding">
+                                <span className="build-purpose-icon">💻</span>
                                 <strong>Software & Compiling</strong>
                                 <small>Multi-Threaded Workloads</small>
                             </button>
-                            <button class="build-purpose-card" data-purpose="ai">
-                                <span class="build-purpose-icon">🤖</span>
+                            <button className="build-purpose-card" data-purpose="ai">
+                                <span className="build-purpose-icon">🤖</span>
                                 <strong>AI & Machine Learning</strong>
                                 <small>High VRAM & Tensor Compute</small>
                             </button>
-                            <button class="build-purpose-card" data-purpose="productivity">
-                                <span class="build-purpose-icon">🏢</span>
+                            <button className="build-purpose-card" data-purpose="productivity">
+                                <span className="build-purpose-icon">🏢</span>
                                 <strong>Office & Productivity</strong>
                                 <small>Silent & Multi-Display</small>
                             </button>
@@ -1455,39 +1448,39 @@ const BuildPC = () => {
                 </div>
             </section>
 
-            {/* 3. CHOOSE YOUR BUDGET --> */}
-            <section class="build-budget-section" aria-label="Select Target Budget">
-                <div class="container">
-                    <div class="home-section-box">
-                        <div class="home-section-header">
+            {/* 3. Choose Your Budget */}
+            <section className="build-budget-section" aria-label="Select Target Budget">
+                <div className="container">
+                    <div className="home-section-box">
+                        <div className="home-section-header">
                             <div>
-                                <h2 class="home-section-title">What's Your Target Budget?</h2>
-                                <span class="home-section-eyebrow">STEP 2: SELECT SYSTEM INVESTMENT LEVEL</span>
+                                <h2 className="home-section-title">What's Your Target Budget?</h2>
+                                <span className="home-section-eyebrow">STEP 2: SELECT SYSTEM INVESTMENT LEVEL</span>
                             </div>
                         </div>
 
-                        <div class="build-budget-grid" id="build-budget-options">
-                            <button class="build-budget-card" data-budget="under600">
+                        <div className="build-budget-grid" id="build-budget-options">
+                            <button className="build-budget-card" data-budget="under600">
                                 <strong>Under $600</strong>
                                 <small>Entry Esports</small>
                             </button>
-                            <button class="build-budget-card" data-budget="600-900">
+                            <button className="build-budget-card" data-budget="600-900">
                                 <strong>$600 – $900</strong>
                                 <small>1080p Ultra</small>
                             </button>
-                            <button class="build-budget-card active" data-budget="900-1200">
+                            <button className="build-budget-card active" data-budget="900-1200">
                                 <strong>$900 – $1,200</strong>
                                 <small>1440p Sweet Spot</small>
                             </button>
-                            <button class="build-budget-card" data-budget="1200-1500">
+                            <button className="build-budget-card" data-budget="1200-1500">
                                 <strong>$1,200 – $1,500</strong>
                                 <small>High FPS 1440p</small>
                             </button>
-                            <button class="build-budget-card" data-budget="1500-2000">
+                            <button className="build-budget-card" data-budget="1500-2000">
                                 <strong>$1,500 – $2,000</strong>
                                 <small>4K Enthusiast</small>
                             </button>
-                            <button class="build-budget-card" data-budget="2000plus">
+                            <button className="build-budget-card" data-budget="2000plus">
                                 <strong>$2,000+</strong>
                                 <small>Ultimate Flagship</small>
                             </button>
@@ -1496,207 +1489,200 @@ const BuildPC = () => {
                 </div>
             </section>
 
-            {/* 4. MAIN PC BUILDER WORKBENCH (2-COLUMN INTERFACE) --> */}
-            {/* 4. MAIN PC BUILDER WORKBENCH (2-COLUMN INTERFACE) --> */}
-            <section class="build-workbench-section" id="pc-builder-workbench" aria-label="Interactive PC Builder">
-                <div class="container">
-
-                    <div class="build-workbench-layout">
-
-                        {/* LEFT COLUMN: COMPONENT SELECTION STAGES --> */}
-                        <div class="build-stages-col">
-                            {pcBuilderData.stages.map(stage => (<BuildPCStage key={stage.id} stage={stage} ></BuildPCStage>))}
+            {/* 4. Main PC Builder Workbench */}
+            <section className="build-workbench-section" id="pc-builder-workbench" aria-label="Interactive PC Builder">
+                <div className="container">
+                    <div className="build-workbench-layout">
+                        {/* Left Column: Component Selection Stages */}
+                        <div className="build-stages-col">
+                            {pcBuilderData.stages.map(stage => (
+                                <BuildPCStage key={stage.id} stage={stage} />
+                            ))}
                         </div>
 
-                        {/* RIGHT COLUMN: STICKY BUILD SUMMARY & COMPATIBILITY --> */}
-                        <aside class="build-summary-sidebar" aria-label="System Build Summary">
-                            <div class="build-summary-card">
-
-                                <div class="build-summary-top">
+                        {/* Right Column: Sticky Build Summary & Compatibility */}
+                        <aside className="build-summary-sidebar" aria-label="System Build Summary">
+                            <div className="build-summary-card">
+                                <div className="build-summary-top">
                                     <div>
-                                        <h3 class="build-summary-title">Your Custom PC Build</h3>
-                                        <small class="build-summary-sub">All components verified</small>
+                                        <h3 className="build-summary-title">Your Custom PC Build</h3>
+                                        <small className="build-summary-sub">All components verified</small>
                                     </div>
-                                    <span class="badge badge-success" id="build-compat-badge">✓ 100% Compatible</span>
+                                    <span className="badge badge-success" id="build-compat-badge">✓ 100% Compatible</span>
                                 </div>
 
-                                {/* Itemized List with Change/Remove Actions --> */}
-                                <div class="build-summary-items" id="build-summary-lines">
-                                    {/* Dynamically updated by js/build-pc.js --> */}
+                                {/* Itemized List with Change/Remove Actions */}
+                                <div className="build-summary-items" id="build-summary-lines">
+                                    {/* Dynamically updated by js/build-pc.js */}
                                 </div>
 
-                                <hr class="divider" style={{ marginBlock: 'var(--space-4)' }} />
+                                <hr className="divider" style={{ marginBlock: 'var(--space-4)' }} />
 
-                                {/* Wattage Meter --> */}
-                                <div class="build-wattage-box">
-                                    <div class="build-wattage-header">
+                                {/* Wattage Meter */}
+                                <div className="build-wattage-box">
+                                    <div className="build-wattage-header">
                                         <span>Estimated Peak System Load:</span>
                                         <strong id="build-total-watts">415 Watts</strong>
                                     </div>
-                                    <div class="build-wattage-bar">
-                                        <div class="build-wattage-fill" id="build-wattage-fill" style={{ width: '48%' }}></div>
+                                    <div className="build-wattage-bar">
+                                        <div className="build-wattage-fill" id="build-wattage-fill" style={{ width: '48%' }} />
                                     </div>
-                                    <small class="build-wattage-note" id="build-wattage-note">Recommended PSU: <strong>650W – 850W</strong> (Selected: 850W ✓)</small>
+                                    <small className="build-wattage-note" id="build-wattage-note">Recommended PSU: <strong>650W – 850W</strong> (Selected: 850W ✓)</small>
                                 </div>
 
-                                {/* Compatibility Verification Checklist --> */}
-                                <div class="build-compat-box" id="build-compat-checklist">
-                                    <div class="build-compat-item match">✓ CPU and Motherboard socket match (AM5)</div>
-                                    <div class="build-compat-item match">✓ DDR5 RAM generation supported</div>
-                                    <div class="build-compat-item match">✓ Cooler AM5 mounting bracket verified</div>
-                                    <div class="build-compat-item match">✓ GPU length fits case clearance (280mm &lt; 435mm)</div>
-                                    <div class="build-compat-item match">✓ PSU capacity exceeds peak system wattage</div>
+                                {/* Compatibility Verification Checklist */}
+                                <div className="build-compat-box" id="build-compat-checklist">
+                                    <div className="build-compat-item match">✓ CPU and Motherboard socket match (AM5)</div>
+                                    <div className="build-compat-item match">✓ DDR5 RAM generation supported</div>
+                                    <div className="build-compat-item match">✓ Cooler AM5 mounting bracket verified</div>
+                                    <div className="build-compat-item match">✓ GPU length fits case clearance (280mm &lt; 435mm)</div>
+                                    <div className="build-compat-item match">✓ PSU capacity exceeds peak system wattage</div>
                                 </div>
 
-                                <hr class="divider" style={{ marginBlock: 'var(--space-4)' }} />
+                                <hr className="divider" style={{ marginBlock: 'var(--space-4)' }} />
 
-                                {/* Performance Radar Meters --> */}
-                                <div class="build-performance-box">
-                                    <div class="build-perf-heading">ESTIMATED WORKLOAD SCORES</div>
-                                    <div class="build-perf-row">
+                                {/* Performance Radar Meters */}
+                                <div className="build-performance-box">
+                                    <div className="build-perf-heading">ESTIMATED WORKLOAD SCORES</div>
+                                    <div className="build-perf-row">
                                         <span>1440p / 4K Gaming:</span>
                                         <strong>100 / 100</strong>
                                     </div>
-                                    <div class="build-perf-row">
+                                    <div className="build-perf-row">
                                         <span>3D Rendering & Blender:</span>
                                         <strong>92 / 100</strong>
                                     </div>
-                                    <div class="build-perf-row">
+                                    <div className="build-perf-row">
                                         <span>Streaming & Video Editing:</span>
                                         <strong>98 / 100</strong>
                                     </div>
                                 </div>
 
-                                <hr class="divider" style={{ marginBlock: 'var(--space-4)' }} />
+                                <hr className="divider" style={{ marginBlock: 'var(--space-4)' }} />
 
-                                {/* Total Price & Actions --> */}
-                                <div class="build-summary-total-row">
+                                {/* Total Price & Actions */}
+                                <div className="build-summary-total-row">
                                     <span>Estimated Total:</span>
-                                    <strong class="build-total-price" id="build-total-price-display">$1,943.00</strong>
+                                    <strong className="build-total-price" id="build-total-price-display">$1,943.00</strong>
                                 </div>
 
-                                <div class="build-summary-actions">
-                                    <button class="btn btn-lg btn-primary btn-block" id="build-add-cart-btn">
+                                <div className="build-summary-actions">
+                                    <button className="btn btn-lg btn-primary btn-block" id="build-add-cart-btn">
                                         <span>🛒 Add Complete Build to Cart</span>
                                     </button>
-                                    <button class="btn btn-secondary btn-block" id="build-save-config-btn">
+                                    <button className="btn btn-secondary btn-block" id="build-save-config-btn">
                                         <span>💾 Save Build Configuration</span>
                                     </button>
                                 </div>
 
-                                <div class="build-guarantee-note">
+                                <div className="build-guarantee-note">
                                     <small>🔒 Includes full manufacturer warranties, free insured shipping, and expert compatibility verification prior to dispatch.</small>
                                 </div>
-
                             </div>
                         </aside>
-
                     </div>
-
                 </div>
             </section>
 
-            {/* 5. RECOMMENDED PRE-CONFIGURED BUILDS --> */}
-            <section class="home-section" aria-label="Recommended Pre-Configured Builds">
-                <div class="container">
-                    <div class="home-section-box">
-                        <div class="home-section-header">
+            {/* 5. Recommended Pre-Configured Builds */}
+            <section className="home-section" aria-label="Recommended Pre-Configured Builds">
+                <div className="container">
+                    <div className="home-section-box">
+                        <div className="home-section-header">
                             <div>
-                                <h2 class="home-section-title">Pre-Configured Hardware Builds</h2>
-                                <span class="home-section-eyebrow">TESTED & OPTIMIZED FOR POPULAR BUDGET TIERS</span>
+                                <h2 className="home-section-title">Pre-Configured Hardware Builds</h2>
+                                <span className="home-section-eyebrow">TESTED & OPTIMIZED FOR POPULAR BUDGET TIERS</span>
                             </div>
                         </div>
 
-                        <div class="build-recommended-grid">
-
-                            <div class="build-rec-card">
-                                <div class="build-rec-badge">ESPORTS SWEET SPOT</div>
-                                <h3 class="build-rec-title">1080p Ultra Esports Rig</h3>
-                                <p class="build-rec-specs">Ryzen 5 7600 &bull; RX 7600 8GB &bull; 16GB DDR5 &bull; 1TB NVMe &bull; 650W PSU</p>
-                                <div class="build-rec-footer">
-                                    <span class="build-rec-price">$699.00</span>
-                                    <button class="btn btn-xs btn-outline load-rec-build" data-rec="699">Load Config</button>
+                        <div className="build-recommended-grid">
+                            <div className="build-rec-card">
+                                <div className="build-rec-badge">ESPORTS SWEET SPOT</div>
+                                <h3 className="build-rec-title">1080p Ultra Esports Rig</h3>
+                                <p className="build-rec-specs">Ryzen 5 7600 &bull; RX 7600 8GB &bull; 16GB DDR5 &bull; 1TB NVMe &bull; 650W PSU</p>
+                                <div className="build-rec-footer">
+                                    <span className="build-rec-price">$699.00</span>
+                                    <button className="btn btn-xs btn-outline load-rec-build" data-rec="699">Load Config</button>
                                 </div>
                             </div>
 
-                            <div class="build-rec-card featured">
-                                <div class="build-rec-badge">MOST POPULAR</div>
-                                <h3 class="build-rec-title">1440p High FPS Gaming Rig</h3>
-                                <p class="build-rec-specs">Ryzen 7 7800X3D &bull; RTX 5070 12GB &bull; 32GB DDR5 &bull; 2TB Gen5 &bull; 850W PSU</p>
-                                <div class="build-rec-footer">
-                                    <span class="build-rec-price">$1,663.00</span>
-                                    <button class="btn btn-xs btn-primary load-rec-build" data-rec="1663">Current Load</button>
+                            <div className="build-rec-card featured">
+                                <div className="build-rec-badge">MOST POPULAR</div>
+                                <h3 className="build-rec-title">1440p High FPS Gaming Rig</h3>
+                                <p className="build-rec-specs">Ryzen 7 7800X3D &bull; RTX 5070 12GB &bull; 32GB DDR5 &bull; 2TB Gen5 &bull; 850W PSU</p>
+                                <div className="build-rec-footer">
+                                    <span className="build-rec-price">$1,663.00</span>
+                                    <button className="btn btn-xs btn-primary load-rec-build" data-rec="1663">Current Load</button>
                                 </div>
                             </div>
 
-                            <div class="build-rec-card">
-                                <div class="build-rec-badge">4K ENTHUSIAST</div>
-                                <h3 class="build-rec-title">4K Ultimate Battlestation</h3>
-                                <p class="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 &bull; 4TB Gen5 &bull; 1000W Platinum</p>
-                                <div class="build-rec-footer">
-                                    <span class="build-rec-price">$2,683.00</span>
-                                    <button class="btn btn-xs btn-outline load-rec-build" data-rec="2683">Load Config</button>
+                            <div className="build-rec-card">
+                                <div className="build-rec-badge">4K ENTHUSIAST</div>
+                                <h3 className="build-rec-title">4K Ultimate Battlestation</h3>
+                                <p className="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 &bull; 4TB Gen5 &bull; 1000W Platinum</p>
+                                <div className="build-rec-footer">
+                                    <span className="build-rec-price">$2,683.00</span>
+                                    <button className="btn btn-xs btn-outline load-rec-build" data-rec="2683">Load Config</button>
                                 </div>
                             </div>
 
-                            <div class="build-rec-card">
-                                <div class="build-rec-badge">3D & CAD WORKSTATION</div>
-                                <h3 class="build-rec-title">Creator Studio Pro Rig</h3>
-                                <p class="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 7200 &bull; 4TB Gen5 &bull; 360mm AIO</p>
-                                <div class="build-rec-footer">
-                                    <span class="build-rec-price">$2,842.00</span>
-                                    <button class="btn btn-xs btn-outline load-rec-build" data-rec="2842">Load Config</button>
+                            <div className="build-rec-card">
+                                <div className="build-rec-badge">3D & CAD WORKSTATION</div>
+                                <h3 className="build-rec-title">Creator Studio Pro Rig</h3>
+                                <p className="build-rec-specs">Ryzen 9 9950X &bull; RTX 5080 16GB &bull; 64GB DDR5 7200 &bull; 4TB Gen5 &bull; 360mm AIO</p>
+                                <div className="build-rec-footer">
+                                    <span className="build-rec-price">$2,842.00</span>
+                                    <button className="btn btn-xs btn-outline load-rec-build" data-rec="2842">Load Config</button>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* 6. HARDWARE BUILD GUIDES --> */}
-            <section class="home-section" aria-label="PC Building Guides">
-                <div class="container">
-                    <div class="home-section-box">
-                        <div class="home-section-header">
+            {/* 6. Hardware Build Guides */}
+            <section className="home-section" aria-label="PC Building Guides">
+                <div className="container">
+                    <div className="home-section-box">
+                        <div className="home-section-header">
                             <div>
-                                <h2 class="home-section-title">Hardware Buyer & Builder Guides</h2>
-                                <span class="home-section-eyebrow">STEP-BY-STEP ADVICE FROM BENCHMARK LABS</span>
+                                <h2 className="home-section-title">Hardware Buyer & Builder Guides</h2>
+                                <span className="home-section-eyebrow">STEP-BY-STEP ADVICE FROM BENCHMARK LABS</span>
                             </div>
-                            <a href="blog.html" class="home-view-all-link">Browse All Guides &rarr;</a>
+                            <a href="blog.html" className="home-view-all-link">Browse All Guides &rarr;</a>
                         </div>
 
-                        <div class="home-guides-grid">
-                            <div class="home-guide-card">
-                                <div class="home-guide-img">
+                        <div className="home-guides-grid">
+                            <div className="home-guide-card">
+                                <div className="home-guide-img">
                                     <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&auto=format&fit=crop&q=80" alt="GPU Guide" />
-                                    <span class="home-guide-badge">GPU SIZING</span>
+                                    <span className="home-guide-badge">GPU SIZING</span>
                                 </div>
-                                <div class="home-guide-body">
-                                    <h3 class="home-guide-title">How to Size Your GPU: 1080p, 1440p & 4K Recommendations</h3>
-                                    <p class="home-guide-excerpt">Understand VRAM buffer requirements and PCIe lane saturation for high-refresh gaming.</p>
+                                <div className="home-guide-body">
+                                    <h3 className="home-guide-title">How to Size Your GPU: 1080p, 1440p & 4K Recommendations</h3>
+                                    <p className="home-guide-excerpt">Understand VRAM buffer requirements and PCIe lane saturation for high-refresh gaming.</p>
                                 </div>
                             </div>
 
-                            <div class="home-guide-card">
-                                <div class="home-guide-img">
+                            <div className="home-guide-card">
+                                <div className="home-guide-img">
                                     <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80" alt="PSU Guide" />
-                                    <span class="home-guide-badge">POWER SPIKES</span>
+                                    <span className="home-guide-badge">POWER SPIKES</span>
                                 </div>
-                                <div class="home-guide-body">
-                                    <h3 class="home-guide-title">Choosing a Power Supply: ATX 3.1 & 12V-2x6 Safety Standards</h3>
-                                    <p class="home-guide-excerpt">Calculate transient loads and Gold vs. Platinum efficiency curves for long-term reliability.</p>
+                                <div className="home-guide-body">
+                                    <h3 className="home-guide-title">Choosing a Power Supply: ATX 3.1 & 12V-2x6 Safety Standards</h3>
+                                    <p className="home-guide-excerpt">Calculate transient loads and Gold vs. Platinum efficiency curves for long-term reliability.</p>
                                 </div>
                             </div>
 
-                            <div class="home-guide-card">
-                                <div class="home-guide-img">
+                            <div className="home-guide-card">
+                                <div className="home-guide-img">
                                     <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&auto=format&fit=crop&q=80" alt="Cooling Guide" />
-                                    <span class="home-guide-badge">THERMAL TUNING</span>
+                                    <span className="home-guide-badge">THERMAL TUNING</span>
                                 </div>
-                                <div class="home-guide-body">
-                                    <h3 class="home-guide-title">Air vs Liquid Cooling: What Does Your Processor Actually Need?</h3>
-                                    <p class="home-guide-excerpt">Comparing dual-tower heatsinks with 360mm AIO radiators under sustained Blender rendering.</p>
+                                <div className="home-guide-body">
+                                    <h3 className="home-guide-title">Air vs Liquid Cooling: What Does Your Processor Actually Need?</h3>
+                                    <p className="home-guide-excerpt">Comparing dual-tower heatsinks with 360mm AIO radiators under sustained Blender rendering.</p>
                                 </div>
                             </div>
                         </div>
@@ -1704,69 +1690,62 @@ const BuildPC = () => {
                 </div>
             </section>
 
-            {/* 7. PC BUILDER FAQ ACCORDION --> */}
-            <section class="home-section" aria-label="Frequently Asked Questions">
-                <div class="container">
-                    <div class="home-section-box">
-                        <div class="home-section-header">
+            {/* 7. PC Builder FAQ Accordion */}
+            <section className="home-section" aria-label="Frequently Asked Questions">
+                <div className="container">
+                    <div className="home-section-box">
+                        <div className="home-section-header">
                             <div>
-                                <h2 class="home-section-title">Frequently Asked Questions</h2>
-                                <span class="home-section-eyebrow">COMMON PC CONFIGURATION QUESTIONS</span>
+                                <h2 className="home-section-title">Frequently Asked Questions</h2>
+                                <span className="home-section-eyebrow">COMMON PC CONFIGURATION QUESTIONS</span>
                             </div>
                         </div>
 
-                        <div class="build-faq-accordion" id="build-faq-accordion">
-
-                            <div class="build-faq-item">
-                                <button class="build-faq-question">
+                        <div className="build-faq-accordion" id="build-faq-accordion">
+                            <div className="build-faq-item">
+                                <button className="build-faq-question">
                                     <span>How does LUMEN guarantee 100% hardware compatibility?</span>
-                                    <span class="build-faq-icon">+</span>
+                                    <span className="build-faq-icon">+</span>
                                 </button>
-                                <div class="build-faq-answer">
+                                <div className="build-faq-answer">
                                     <p>Our compatibility engine cross-references physical CPU sockets (e.g. AM5, LGA1851), memory generations (DDR5 vs DDR4), PSU transient headroom, PCIe lane bifurcation, and physical chassis clearances for GPU lengths and radiator thicknesses.</p>
                                 </div>
                             </div>
 
-                            <div class="build-faq-item">
-                                <button class="build-faq-question">
+                            <div className="build-faq-item">
+                                <button className="build-faq-question">
                                     <span>Can LUMEN assemble and test the PC for me before shipping?</span>
-                                    <span class="build-faq-icon">+</span>
+                                    <span className="build-faq-icon">+</span>
                                 </button>
-                                <div class="build-faq-answer">
+                                <div className="build-faq-answer">
                                     <p>Yes! When checking out with a complete build, you can select our optional "White-Glove Assembly & Stress Test" service ($79), which includes cable management, latest BIOS flashing, memory EXPO profile validation, and a 24-hour thermal burn-in.</p>
                                 </div>
                             </div>
 
-                            <div class="build-faq-item">
-                                <button class="build-faq-question">
+                            <div className="build-faq-item">
+                                <button className="build-faq-question">
                                     <span>Can I save my build and finish selecting parts later?</span>
-                                    <span class="build-faq-icon">+</span>
+                                    <span className="build-faq-icon">+</span>
                                 </button>
-                                <div class="build-faq-answer">
+                                <div className="build-faq-answer">
                                     <p>Absolutely. Clicking "Save Build Configuration" stores your selected parts in your browser and your customer account profile for instant retrieval on any device.</p>
                                 </div>
                             </div>
 
-                            <div class="build-faq-item">
-                                <button class="build-faq-question">
+                            <div className="build-faq-item">
+                                <button className="build-faq-question">
                                     <span>What warranty coverage comes with custom PC components?</span>
-                                    <span class="build-faq-icon">+</span>
+                                    <span className="build-faq-icon">+</span>
                                 </button>
-                                <div class="build-faq-answer">
+                                <div className="build-faq-answer">
                                     <p>Every individual part includes full official manufacturer warranty coverage (typically 3 years for CPUs & GPUs, 5 years for SSDs, and 10 years for PSUs). Additionally, LUMEN provides a 30-day hassle-free return and replacement policy.</p>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </section>
-
         </main>
-
-
-
-
     );
 };
 

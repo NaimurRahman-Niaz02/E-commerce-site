@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import './SignUp.css'
+import './SignUp.css';
 
 import { AlertCircleIcon, ArrowLeftIcon, EyeOffIcon, EyeOnIcon, LockIcon, MailIcon, UserIcon } from '../../../../../assets/icons/icons';
 import { sendRegisterLink } from '../../Core/AuthService';
 
 const SignUp = () => {
-
     const navigate = useNavigate();
 
     const [showPassword, setShowPassword] = useState(false);
@@ -16,9 +15,7 @@ const SignUp = () => {
     const [error, setError] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
 
-    // const from = location.state?.from;
-    // const redirectTo = from ? (`${from.pathname}${from.search || ""}${from.hash || ""}`) : ("/home");
-    const redirectLocation = "/authentication/verify-email"
+    const redirectLocation = '/authentication/verify-email';
 
     const [formData, setFormData] = useState({
         firstName: '',
@@ -27,54 +24,51 @@ const SignUp = () => {
         password: '',
         confirmPassword: ''
     });
+
     const handleFormDataChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
         setError('');
-        if (name === "confirmPassword") {
-            setConfirmPasswordError("");
+        if (name === 'confirmPassword') {
+            setConfirmPasswordError('');
         }
     };
 
     const passwordRequirements = [
         {
-            key: "minLength",
-            text: "At least 8 characters in length",
+            key: 'minLength',
+            text: 'At least 8 characters in length',
             valid: formData.password.length >= 8
         },
         {
-            key: "uppercase",
-            text: "At least one uppercase letter (A–Z)",
+            key: 'uppercase',
+            text: 'At least one uppercase letter (A–Z)',
             valid: /[A-Z]/.test(formData.password)
         },
         {
-            key: "numberOrSymbol",
-            text: "At least one number (0-9)",
+            key: 'numberOrSymbol',
+            text: 'At least one number (0-9)',
             valid: /\d/.test(formData.password)
         },
         {
-            key: "special",
-            text: "At least one special symbol",
+            key: 'special',
+            text: 'At least one special symbol',
             valid: /[^\w\s]/.test(formData.password)
         }
     ];
+
     const isPasswordValid = passwordRequirements.every(requirement => requirement.valid);
 
     const handleConfirmPasswordBlur = () => {
-        if (
-            formData.confirmPassword &&
-            formData.password !== formData.confirmPassword
-        ) {
-            setConfirmPasswordError("Passwords do not match.");
+        if (formData.confirmPassword && formData.password !== formData.confirmPassword) {
+            setConfirmPasswordError('Passwords do not match.');
         } else {
-            setConfirmPasswordError("");
+            setConfirmPasswordError('');
         }
     };
 
-
     const handleCreateNewUser = async (e) => {
         e.preventDefault();
-
 
         setError('');
         setLoading(true);
@@ -96,21 +90,18 @@ const SignUp = () => {
             return;
         }
 
-
         try {
             localStorage.setItem('pendingSignupInfo', JSON.stringify({ firstName, lastName, email, password }));
-
 
             const result = await sendRegisterLink(email);
             if (!result.success) {
                 localStorage.removeItem('pendingSignupInfo');
-
                 setError(result.error);
-                setLoading(false)
+                setLoading(false);
                 return;
             }
 
-            navigate( redirectLocation, { replace: true });
+            navigate(redirectLocation, { replace: true });
         } catch (error) {
             setError(error?.message || 'Unable to start registration.');
         } finally {
@@ -132,42 +123,43 @@ const SignUp = () => {
 
     return (
         <div className="auth-form-scroll-container">
-            {/* Top Action Bar */}
             <div className="signup-top-bar">
                 <Link to="/" className="signup-back-link">
                     <ArrowLeftIcon /> <span>Back to Store</span>
                 </Link>
 
-                <button type="button" className="signup-demo-btn" onClick={handleQuickDemoFill} title="Autofill sample registration details" >
+                <button
+                    type="button"
+                    className="signup-demo-btn"
+                    onClick={handleQuickDemoFill}
+                    title="Autofill sample registration details"
+                >
                     <span className="signup-demo-pulse" />
                     <span>Quick Demo Fill</span>
                 </button>
             </div>
 
-            {/* Form Card Content */}
             <div className="signup-card-body">
                 <div className="signup-header">
                     <h1 className="signup-title">Create an Account</h1>
                 </div>
 
                 <div className="signup-message-slot" aria-live="polite">
-                    {error ? (
+                    {error && (
                         <div className="signup-error-banner" role="alert">
-                            <AlertCircleIcon size='17' strokeWidth='2.2' /> <span>{error}</span>
+                            <AlertCircleIcon size={17} strokeWidth={2.2} /> <span>{error}</span>
                         </div>
-                    ) : null}
+                    )}
                 </div>
 
-                {/* Main Registration Form */}
                 <form id="register-form" className="signup-form" onSubmit={handleCreateNewUser}>
-                    {/* First & Last Name Grid */}
                     <div className="signup-name-grid">
                         <div className="form-group signup-form-group" style={{ marginBottom: 0 }}>
                             <label className="form-label" htmlFor="reg-fname">
                                 First Name <span className="required">*</span>
                             </label>
                             <div className="signup-input-wrapper">
-                                <span className="signup-input-icon"> <UserIcon /> </span>
+                                <span className="signup-input-icon"><UserIcon /></span>
                                 <input
                                     type="text"
                                     id="reg-fname"
@@ -187,7 +179,7 @@ const SignUp = () => {
                                 Last Name <span className="required">*</span>
                             </label>
                             <div className="signup-input-wrapper">
-                                <span className="signup-input-icon"> <UserIcon /> </span>
+                                <span className="signup-input-icon"><UserIcon /></span>
                                 <input
                                     type="text"
                                     id="reg-lname"
@@ -203,13 +195,12 @@ const SignUp = () => {
                         </div>
                     </div>
 
-                    {/* Email Address (Same Line) */}
                     <div className="form-group signup-form-group signup-inline-row">
                         <label className="form-label signup-inline-label" htmlFor="reg-email">
                             Email Address <span className="required">*</span>
                         </label>
                         <div className="signup-input-wrapper signup-inline-input">
-                            <span className="signup-input-icon"> <MailIcon /> </span>
+                            <span className="signup-input-icon"><MailIcon /></span>
                             <input
                                 type="email"
                                 id="reg-email"
@@ -224,14 +215,13 @@ const SignUp = () => {
                         </div>
                     </div>
 
-                    {/* Password (Same Line) */}
                     <div className="form-group signup-form-group">
                         <div className="signup-inline-row">
                             <label className="form-label signup-inline-label" htmlFor="reg-password">
                                 Password <span className="required">*</span>
                             </label>
                             <div className="signup-input-wrapper signup-inline-input">
-                                <span className="signup-input-icon"> <LockIcon /> </span>
+                                <span className="signup-input-icon"><LockIcon /></span>
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     id="reg-password"
@@ -256,17 +246,16 @@ const SignUp = () => {
                             </div>
                         </div>
 
-                        {/* Password Requirements Checklist */}
                         <div className="signup-requirements-box">
                             <div className="signup-requirements-heading">Password must contain:</div>
                             <ul className="signup-requirements-list">
                                 {passwordRequirements.map((requirement) => (
                                     <li
                                         key={requirement.key}
-                                        className={`signup-requirement-item ${requirement.valid ? "valid" : ""}`}
+                                        className={`signup-requirement-item ${requirement.valid ? 'valid' : ''}`}
                                     >
                                         <span className="signup-requirement-check" aria-hidden="true">
-                                            {requirement.valid ? "✓" : "○"}
+                                            {requirement.valid ? '✓' : '○'}
                                         </span>
                                         <span className="signup-requirement-text">{requirement.text}</span>
                                     </li>
@@ -275,14 +264,13 @@ const SignUp = () => {
                         </div>
                     </div>
 
-                    {/* Confirm Password (Same Line) */}
                     <div className="form-group signup-form-group">
                         <div className="signup-inline-row">
                             <label className="form-label signup-inline-label" htmlFor="reg-confirm-password">
                                 Confirm Password <span className="required">*</span>
                             </label>
                             <div className="signup-input-wrapper signup-inline-input">
-                                <span className="signup-input-icon"> <LockIcon /> </span>
+                                <span className="signup-input-icon"><LockIcon /></span>
                                 <input
                                     type={showConPassword ? 'text' : 'password'}
                                     id="reg-confirm-password"
@@ -313,7 +301,6 @@ const SignUp = () => {
                         )}
                     </div>
 
-                    {/* Terms & Conditions */}
                     <div className="signup-terms-row">
                         <label className="signup-checkbox-label">
                             <input type="checkbox" required />
@@ -325,7 +312,6 @@ const SignUp = () => {
                         </label>
                     </div>
 
-                    {/* Submit Button */}
                     <button
                         type="submit"
                         id="submit-reg-btn"
@@ -334,26 +320,20 @@ const SignUp = () => {
                     >
                         {loading ? (
                             <span className="signup-btn-loading">
-                                <span className="signup-spinner" />
-                                Creating Account...
+                                <span className="signup-spinner" /> Creating Account...
                             </span>
                         ) : (
-                            <span className="signup-btn-content">
-                                Create My Account
-                            </span>
+                            <span className="signup-btn-content">Create My Account</span>
                         )}
                     </button>
                 </form>
 
-                {/* Sign In Footer Link */}
                 <div className="signup-footer-signin">
                     Already have an account?{' '}
                     <Link to="/authentication/signin" className="signup-signin-link">
                         Sign in here
                     </Link>
                 </div>
-
-
             </div>
         </div>
     );

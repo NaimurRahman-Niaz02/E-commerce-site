@@ -1,5 +1,5 @@
 import React from 'react';
-import './HomeReviewCard.css'
+import './HomeReviewCard.css';
 
 const HomeReviewCard = ({ review }) => {
     return (
@@ -9,8 +9,10 @@ const HomeReviewCard = ({ review }) => {
             <div className="home-review-author">
                 <div className="home-author-avatar">{review.author.avatar}</div>
                 <div>
-                    <div className="home-author-name">{review.author.name}<span className="home-verified-check">✓ Verified
-                        Purchase</span></div>
+                    <div className="home-author-name">
+                        {review.author.name}
+                        <span className="home-verified-check">✓ Verified Purchase</span>
+                    </div>
                     <div className="home-author-role">{review.author.ruleInfo}</div>
                 </div>
             </div>

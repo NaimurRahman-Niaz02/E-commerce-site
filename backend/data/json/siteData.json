@@ -35,5 +35,18 @@
             "subtitle": "Verified authentic components, rapid priority shipping, and dedicated 24/7 technical support.",
             "badge": "AUTHENTIC TECH"
         }
+    ],
+    "userSupport": [
+        {
+            "id": "SUP-33001A56",
+            "userId": "cagGZxtUzPhrEKzykwIgzmjholu2",
+            "userName": "Naimurrr Rahman",
+            "userEmail": "nr.programmer@gmail.com",
+            "topic": "Order Tracking & Shipping",
+            "orderNumber": "",
+            "message": "need support about laptop",
+            "status": "open",
+            "createdAt": "2026-09-16T21:05:17.060724+00:00"
+        }
     ]
 }

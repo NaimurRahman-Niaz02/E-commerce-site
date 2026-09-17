@@ -2,6 +2,10 @@
     {
         "id": "usr_998811223",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Naimur",
             "lastName": "Rahman",
@@ -40,11 +44,17 @@
                 "street": "Bhawalia bari, Nagua",
                 "suite": "",
                 "city": "Sadar",
-                "state": "Kishoreganj",
+                "state": "Kishoreganj Sadar",
                 "zipCode": "2300",
                 "country": "Bangladesh",
                 "instructions": "",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "district": "Kishoreganj",
+                "thana": "Kishoreganj Sadar",
+                "villageArea": "Sadar",
+                "postalCode": "2300",
+                "postal": "2300"
             }
         ],
         "paymentMethods": [
@@ -69,21 +79,68 @@
                 "isDefault": true
             }
         ],
-        "wishlist": [],
+        "wishlist": [
+            "lap-002",
+            "lap-003",
+            "lap-006",
+            "lap-004",
+            "lap-008"
+        ],
         "cartList": [
             {
-                "id": "lap-002",
+                "id": "lap-001",
                 "quantity": 1,
                 "variant": []
             }
         ],
-        "recentOrdersSummary": [],
+        "ordersSummary": [],
         "reviewsSummary": [],
-        "notifications": []
+        "notifications": [
+            {
+                "id": "notif_001",
+                "type": "order_update",
+                "icon": "📦",
+                "title": "Order Processing Confirmed",
+                "message": "Your recent hardware order has been verified and is currently being packed in our fulfillment center.",
+                "timestamp": "2026-09-16T14:30:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_002",
+                "type": "security_alert",
+                "icon": "🔒",
+                "title": "New Login from Windows PC",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "timestamp": "2026-09-15T18:20:00Z",
+                "isRead": true
+            },
+            {
+                "id": "notif_003",
+                "type": "price_drop",
+                "icon": "🔥",
+                "title": "Price Drop on Saved Hardware",
+                "message": "Good news! The Dell XPS 17 (2026) in your saved collection just dropped in price by $100.00.",
+                "timestamp": "2026-09-14T10:15:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_004",
+                "type": "promotional",
+                "icon": "🎉",
+                "title": "Welcome to LUMEN Technology",
+                "message": "Thank you for creating an account with LUMEN. Enjoy premium warranty protection, priority shipping, and 24/7 dedicated engineering support.",
+                "timestamp": "2026-09-10T09:00:00Z",
+                "isRead": true
+            }
+        ]
     },
     {
         "id": "usr_892374982",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Naimur",
             "lastName": "Rahman",
@@ -120,11 +177,18 @@
                 "recipientName": "Naimur Rahman",
                 "street": "Sylhet Engineering College Area",
                 "city": "Sylhet",
-                "state": "Sylhet Division",
+                "state": "Shah Paran",
                 "zipCode": "3100",
                 "country": "Bangladesh",
                 "phone": "+880 1700 000000",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Sylhet",
+                "thana": "Shah Paran",
+                "villageArea": "Sylhet",
+                "postalCode": "3100",
+                "postal": "3100"
             }
         ],
         "paymentMethods": [
@@ -145,7 +209,7 @@
             "prod-11"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1024",
                 "orderNumber": "LUM-1024",
@@ -165,12 +229,8 @@
         ],
         "reviewsSummary": [
             {
-                "id": "rev_992",
-                "productId": "prod-1",
-                "productName": "Apex Pro CNC Aluminum Wireless Keyboard",
-                "rating": 5,
-                "date": "2026-08-20T16:00:00Z",
-                "comment": "Outstanding typing acoustics and 2.4GHz wireless latency is indistinguishable from wired gaming. Gasket feel is very premium."
+                "productId": "lap-001",
+                "reviewId": "rev-lap001-1"
             }
         ],
         "notifications": [
@@ -197,6 +257,10 @@
     {
         "id": "usr_773914562",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Ayesha",
             "lastName": "Khan",
@@ -233,11 +297,18 @@
                 "recipientName": "Ayesha Khan",
                 "street": "House 12, Road 5, Dhanmondi",
                 "city": "Dhaka",
-                "state": "Dhaka Division",
+                "state": "Dhanmondi",
                 "zipCode": "1209",
                 "country": "Bangladesh",
                 "phone": "+880 1812 345678",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Dhanmondi",
+                "villageArea": "Dhaka",
+                "postalCode": "1209",
+                "postal": "1209"
             },
             {
                 "id": "addr_2",
@@ -245,11 +316,18 @@
                 "recipientName": "Ayesha Khan",
                 "street": "Level 8, Tower 2, Banani",
                 "city": "Dhaka",
-                "state": "Dhaka Division",
+                "state": "Gulshan",
                 "zipCode": "1213",
                 "country": "Bangladesh",
                 "phone": "+880 1812 345678",
-                "isDefault": false
+                "isDefault": false,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Dhaka",
+                "postalCode": "1213",
+                "postal": "1213"
             }
         ],
         "paymentMethods": [
@@ -269,7 +347,7 @@
             "prod-31"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1035",
                 "orderNumber": "LUM-1035",
@@ -296,12 +374,8 @@
         ],
         "reviewsSummary": [
             {
-                "id": "rev_1010",
-                "productId": "prod-30",
-                "productName": "Logitech MX Anywhere 3 Wireless Mouse",
-                "rating": 4,
-                "date": "2026-08-18T09:20:00Z",
-                "comment": "Great mouse, but the scroll wheel takes some getting used to. Battery life is solid."
+                "productId": "lap-002",
+                "reviewId": "rev-lap002-1"
             }
         ],
         "notifications": [
@@ -319,6 +393,10 @@
     {
         "id": "usr_445566778",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Carlos",
             "lastName": "Mendez",
@@ -355,11 +433,18 @@
                 "recipientName": "Carlos Mendez",
                 "street": "555 Market St Apt 302",
                 "city": "San Francisco",
-                "state": "California",
+                "state": "Gulshan",
                 "zipCode": "94103",
-                "country": "United States",
+                "country": "Bangladesh",
                 "phone": "+1 415 555 0132",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "San Francisco",
+                "postalCode": "94103",
+                "postal": "94103"
             }
         ],
         "paymentMethods": [
@@ -390,7 +475,7 @@
             "prod-55"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1042",
                 "orderNumber": "LUM-1042",
@@ -424,12 +509,8 @@
         ],
         "reviewsSummary": [
             {
-                "id": "rev_1120",
-                "productId": "prod-45",
-                "productName": "AMD Ryzen 9 9950X 16-Core Processor",
-                "rating": 5,
-                "date": "2026-08-30T13:00:00Z",
-                "comment": "Insane multi-core performance for rendering. Runs cooler than expected with a 360mm AIO."
+                "productId": "lap-003",
+                "reviewId": "rev-lap003-1"
             }
         ],
         "notifications": [
@@ -447,6 +528,10 @@
     {
         "id": "usr_998877665",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Priya",
             "lastName": "Sharma",
@@ -483,11 +568,18 @@
                 "recipientName": "Priya Sharma",
                 "street": "402, Palm Residency, Andheri West",
                 "city": "Mumbai",
-                "state": "Maharashtra",
+                "state": "Gulshan",
                 "zipCode": "400053",
-                "country": "India",
+                "country": "Bangladesh",
                 "phone": "+91 98200 12345",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Mumbai",
+                "postalCode": "400053",
+                "postal": "400053"
             }
         ],
         "paymentMethods": [
@@ -508,7 +600,7 @@
             "prod-63"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1060",
                 "orderNumber": "LUM-1060",
@@ -542,6 +634,10 @@
     {
         "id": "usr_221100998",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Oliver",
             "lastName": "Brown",
@@ -578,11 +674,18 @@
                 "recipientName": "Oliver Brown",
                 "street": "14 Camden High Street",
                 "city": "London",
-                "state": "Greater London",
+                "state": "Gulshan",
                 "zipCode": "NW1 0JH",
-                "country": "United Kingdom",
+                "country": "Bangladesh",
                 "phone": "+44 7700 900123",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "London",
+                "postalCode": "NW1 0JH",
+                "postal": "NW1 0JH"
             }
         ],
         "paymentMethods": [
@@ -603,7 +706,7 @@
             "prod-52"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1075",
                 "orderNumber": "LUM-1075",
@@ -630,19 +733,56 @@
         ],
         "reviewsSummary": [
             {
-                "id": "rev_1201",
-                "productId": "prod-19",
-                "productName": "ASUS ROG Thor 1000W Platinum II PSU",
-                "rating": 5,
-                "date": "2026-07-25T15:30:00Z",
-                "comment": "Whisper quiet and stable even under heavy load. Cable quality is excellent."
+                "productId": "lap-004",
+                "reviewId": "rev-lap004-1"
             }
         ],
-        "notifications": []
+        "notifications": [
+            {
+                "id": "notif_001",
+                "type": "order_update",
+                "icon": "📦",
+                "title": "Order Processing Confirmed",
+                "message": "Your recent hardware order has been verified and is currently being packed in our fulfillment center.",
+                "timestamp": "2026-09-16T14:30:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_002",
+                "type": "security_alert",
+                "icon": "🔒",
+                "title": "New Login from Windows PC",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "timestamp": "2026-09-15T18:20:00Z",
+                "isRead": true
+            },
+            {
+                "id": "notif_003",
+                "type": "price_drop",
+                "icon": "🔥",
+                "title": "Price Drop on Saved Hardware",
+                "message": "Good news! The Dell XPS 17 (2026) in your saved collection just dropped in price by $100.00.",
+                "timestamp": "2026-09-14T10:15:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_004",
+                "type": "promotional",
+                "icon": "🎉",
+                "title": "Welcome to LUMEN Technology",
+                "message": "Thank you for creating an account with LUMEN. Enjoy premium warranty protection, priority shipping, and 24/7 dedicated engineering support.",
+                "timestamp": "2026-09-10T09:00:00Z",
+                "isRead": true
+            }
+        ]
     },
     {
         "id": "usr_667788990",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Sofia",
             "lastName": "Rossi",
@@ -679,11 +819,18 @@
                 "recipientName": "Sofia Rossi",
                 "street": "Via Montenapoleone 8",
                 "city": "Milan",
-                "state": "Lombardy",
+                "state": "Gulshan",
                 "zipCode": "20121",
-                "country": "Italy",
+                "country": "Bangladesh",
                 "phone": "+39 340 1234567",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Milan",
+                "postalCode": "20121",
+                "postal": "20121"
             }
         ],
         "paymentMethods": [
@@ -703,15 +850,11 @@
             "prod-33"
         ],
         "cartList": [],
-        "recentOrdersSummary": [],
+        "ordersSummary": [],
         "reviewsSummary": [
             {
-                "id": "rev_1330",
-                "productId": "prod-8",
-                "productName": "Dell UltraSharp 32\" 4K IPS Monitor",
-                "rating": 4,
-                "date": "2026-08-10T18:00:00Z",
-                "comment": "Excellent color accuracy out of the box. USB-C hub is very convenient."
+                "productId": "lap-005",
+                "reviewId": "rev-lap005-1"
             }
         ],
         "notifications": [
@@ -728,7 +871,11 @@
     },
     {
         "id": "usr_334455667",
-        "accountStatus": "inactive",
+        "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Liam",
             "lastName": "Johnson",
@@ -756,11 +903,18 @@
                 "recipientName": "Liam Johnson",
                 "street": "1200 Congress Ave",
                 "city": "Austin",
-                "state": "Texas",
+                "state": "Gulshan",
                 "zipCode": "78701",
-                "country": "United States",
+                "country": "Bangladesh",
                 "phone": "+1 512 555 0147",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Austin",
+                "postalCode": "78701",
+                "postal": "78701"
             }
         ],
         "paymentMethods": [
@@ -780,7 +934,7 @@
             "prod-42"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_0950",
                 "orderNumber": "LUM-0950",
@@ -799,11 +953,52 @@
             }
         ],
         "reviewsSummary": [],
-        "notifications": []
+        "notifications": [
+            {
+                "id": "notif_001",
+                "type": "order_update",
+                "icon": "📦",
+                "title": "Order Processing Confirmed",
+                "message": "Your recent hardware order has been verified and is currently being packed in our fulfillment center.",
+                "timestamp": "2026-09-16T14:30:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_002",
+                "type": "security_alert",
+                "icon": "🔒",
+                "title": "New Login from Windows PC",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "timestamp": "2026-09-15T18:20:00Z",
+                "isRead": true
+            },
+            {
+                "id": "notif_003",
+                "type": "price_drop",
+                "icon": "🔥",
+                "title": "Price Drop on Saved Hardware",
+                "message": "Good news! The Dell XPS 17 (2026) in your saved collection just dropped in price by $100.00.",
+                "timestamp": "2026-09-14T10:15:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_004",
+                "type": "promotional",
+                "icon": "🎉",
+                "title": "Welcome to LUMEN Technology",
+                "message": "Thank you for creating an account with LUMEN. Enjoy premium warranty protection, priority shipping, and 24/7 dedicated engineering support.",
+                "timestamp": "2026-09-10T09:00:00Z",
+                "isRead": true
+            }
+        ]
     },
     {
         "id": "usr_901234567",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Yuki",
             "lastName": "Tanaka",
@@ -840,11 +1035,18 @@
                 "recipientName": "Yuki Tanaka",
                 "street": "Shibuya 2-21-1",
                 "city": "Tokyo",
-                "state": "Tokyo",
+                "state": "Gulshan",
                 "zipCode": "150-0002",
-                "country": "Japan",
+                "country": "Bangladesh",
                 "phone": "+81 90 1234 5678",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Tokyo",
+                "postalCode": "150-0002",
+                "postal": "150-0002"
             }
         ],
         "paymentMethods": [
@@ -865,7 +1067,7 @@
             "prod-61"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1088",
                 "orderNumber": "LUM-1088",
@@ -892,12 +1094,8 @@
         ],
         "reviewsSummary": [
             {
-                "id": "rev_1400",
-                "productId": "prod-3",
-                "productName": "Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe SSD",
-                "rating": 5,
-                "date": "2026-09-01T10:00:00Z",
-                "comment": "Blazing fast, stays cool even under sustained writes. Best Gen5 SSD."
+                "productId": "lap-006",
+                "reviewId": "rev-lap006-1"
             }
         ],
         "notifications": [
@@ -915,6 +1113,10 @@
     {
         "id": "usr_112233445",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Fatima",
             "lastName": "Al-Sayed",
@@ -951,11 +1153,18 @@
                 "recipientName": "Fatima Al-Sayed",
                 "street": "Marina Walk, Dubai Marina",
                 "city": "Dubai",
-                "state": "Dubai",
+                "state": "Gulshan",
                 "zipCode": "00000",
-                "country": "United Arab Emirates",
+                "country": "Bangladesh",
                 "phone": "+971 50 123 4567",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Dubai",
+                "postalCode": "00000",
+                "postal": "00000"
             }
         ],
         "paymentMethods": [
@@ -977,7 +1186,7 @@
             "prod-38"
         ],
         "cartList": [],
-        "recentOrdersSummary": [],
+        "ordersSummary": [],
         "reviewsSummary": [],
         "notifications": [
             {
@@ -994,6 +1203,10 @@
     {
         "id": "usr_556677889",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
             "firstName": "Michael",
             "lastName": "Chen",
@@ -1030,11 +1243,18 @@
                 "recipientName": "Michael Chen",
                 "street": "12 Orchard Road, #05-01",
                 "city": "Singapore",
-                "state": "Singapore",
+                "state": "Gulshan",
                 "zipCode": "238888",
-                "country": "Singapore",
+                "country": "Bangladesh",
                 "phone": "+65 9123 4567",
-                "isDefault": true
+                "isDefault": true,
+                "apartment": "",
+                "suite": "",
+                "district": "Dhaka",
+                "thana": "Gulshan",
+                "villageArea": "Singapore",
+                "postalCode": "238888",
+                "postal": "238888"
             }
         ],
         "paymentMethods": [
@@ -1056,7 +1276,7 @@
             "prod-44"
         ],
         "cartList": [],
-        "recentOrdersSummary": [
+        "ordersSummary": [
             {
                 "id": "ord_1100",
                 "orderNumber": "LUM-1100",
@@ -1097,11 +1317,15 @@
     {
         "id": "cagGZxtUzPhrEKzykwIgzmjholu2",
         "accountStatus": "active",
+        "membership": {
+            "type": "pro",
+            "status": "active"
+        },
         "profile": {
-            "firstName": "Naimur",
+            "firstName": "Naimurrr",
             "lastName": "Rahman",
             "email": "nr.programmer@gmail.com",
-            "phone": "",
+            "phone": "01782963038",
             "avatarInitials": "NR",
             "avatarUrl": "",
             "joinedDate": ""
@@ -1117,12 +1341,373 @@
             "orderUpdatesSms": false,
             "theme": "light"
         },
-        "addresses": [],
-        "paymentMethods": [],
+        "addresses": [
+            {
+                "label": "Office",
+                "recipientName": "Naimur Rahman",
+                "phone": "01782963038",
+                "street": "Vawalia Bari",
+                "suite": "",
+                "city": "Nagua",
+                "state": "Kishoreganj Sadar",
+                "zipCode": "2300",
+                "country": "Bangladesh",
+                "instructions": "",
+                "isDefault": false,
+                "id": "b241c336-5328-425f-9a61-89d2335e6c39",
+                "apartment": "",
+                "district": "Kishoreganj",
+                "thana": "Kishoreganj Sadar",
+                "villageArea": "Nagua",
+                "postalCode": "2300",
+                "postal": "2300"
+            },
+            {
+                "label": "Home",
+                "recipientName": "Naimur Rahman",
+                "phone": "+8801782963038",
+                "apartment": "dokan",
+                "suite": "dokan",
+                "street": "Vawalia Bari",
+                "villageArea": "Nagua",
+                "city": "Nagua",
+                "thana": "Kishoreganj",
+                "state": "Kishoreganj",
+                "postalCode": "2300",
+                "zipCode": "2300",
+                "postal": "2300",
+                "district": "Kishoreganj",
+                "country": "Bangladesh",
+                "instructions": "",
+                "isDefault": true,
+                "id": "dbd38437-e091-4357-ae4e-8c75ac21e8a2"
+            }
+        ],
+        "paymentMethods": [
+            {
+                "provider": "VISA",
+                "brandColor": "#1A1F71",
+                "lastFour": "3344",
+                "expMonth": "03",
+                "expYear": "12",
+                "cardholderName": "Naimur Rahman",
+                "isDefault": false,
+                "id": "9bfab970-6471-47c6-a356-30c74fc331ba"
+            },
+            {
+                "provider": "Mastercard",
+                "brandColor": "#EB001B",
+                "lastFour": "5566",
+                "expMonth": "02",
+                "expYear": "34",
+                "cardholderName": "Naimur Rahman",
+                "isDefault": true,
+                "id": "131cd808-3d7f-4938-bfbd-b72ac8cc1a23"
+            }
+        ],
         "wishlist": [],
         "cartList": [],
-        "recentOrdersSummary": [],
-        "reviewsSummary": [],
-        "notifications": []
+        "ordersSummary": [
+            {
+                "orderId": "ORD-20260916-5614",
+                "items": [
+                    {
+                        "productId": "lap-002",
+                        "quantity": 1,
+                        "variants": [
+                            {
+                                "name": "Platinum Silver",
+                                "priceModifier": 0,
+                                "type": "Color"
+                            },
+                            {
+                                "name": "64GB DDR5",
+                                "priceModifier": 0,
+                                "type": "Memory"
+                            },
+                            {
+                                "name": "2TB SSD",
+                                "priceModifier": 0,
+                                "type": "Storage"
+                            },
+                            {
+                                "name": "1-Year Mail-In Service",
+                                "priceModifier": 0,
+                                "type": "Care"
+                            }
+                        ],
+                        "unitPrice": 3199,
+                        "totalPrice": 3199
+                    },
+                    {
+                        "productId": "lap-007",
+                        "quantity": 1,
+                        "variants": [
+                            {
+                                "name": "Nightfall Black",
+                                "priceModifier": 0,
+                                "type": "Color"
+                            },
+                            {
+                                "name": "16GB DDR4",
+                                "priceModifier": 0,
+                                "type": "Memory"
+                            },
+                            {
+                                "name": "1TB SSD",
+                                "priceModifier": 0,
+                                "type": "Storage"
+                            },
+                            {
+                                "name": "1-Year Limited",
+                                "priceModifier": 0,
+                                "type": "Care"
+                            }
+                        ],
+                        "unitPrice": 1699,
+                        "totalPrice": 1699
+                    },
+                    {
+                        "productId": "lap-003",
+                        "quantity": 4,
+                        "variants": [
+                            {
+                                "name": "Black",
+                                "priceModifier": 0,
+                                "type": "Color"
+                            },
+                            {
+                                "name": "16GB DDR5",
+                                "priceModifier": -200,
+                                "type": "Memory"
+                            },
+                            {
+                                "name": "2TB SSD",
+                                "priceModifier": 300,
+                                "type": "Storage"
+                            },
+                            {
+                                "name": "1-Year Depot Warranty",
+                                "priceModifier": 0,
+                                "type": "Care"
+                            }
+                        ],
+                        "unitPrice": 2599,
+                        "totalPrice": 10396
+                    }
+                ],
+                "address": {
+                    "name": "Naimur Rahman",
+                    "phone": "01782963038",
+                    "street": "nagua, kishoreganj",
+                    "apartment": "",
+                    "city": "dhaka",
+                    "postal": "1200"
+                },
+                "delivery": {
+                    "name": "Express Priority Air (Recommended for GPUs)",
+                    "price": 14.99
+                },
+                "cost": {
+                    "subtotal": 15294.0,
+                    "discount": 0.0,
+                    "tax": 1223.52,
+                    "grandTotal": 16532.51
+                },
+                "payment": {
+                    "method": "card",
+                    "status": "paid",
+                    "transaction": "TXN-89105351",
+                    "card": {
+                        "last4": "3344"
+                    }
+                },
+                "orderStatus": "processing",
+                "orderDate": "2026-09-16T11:48:59.130739Z"
+            },
+            {
+                "orderId": "ORD-20260916-8449",
+                "items": [
+                    {
+                        "productId": "lap-011",
+                        "quantity": 3,
+                        "variants": [
+                            {
+                                "type": "Color",
+                                "name": "Cloud Blue",
+                                "priceModifier": 0
+                            },
+                            {
+                                "type": "Memory",
+                                "name": "8GB LPDDR5",
+                                "priceModifier": -150
+                            },
+                            {
+                                "type": "Storage",
+                                "name": "512GB SSD",
+                                "priceModifier": -100
+                            },
+                            {
+                                "type": "Care",
+                                "name": "1-Year Limited",
+                                "priceModifier": 0
+                            }
+                        ],
+                        "unitPrice": 949,
+                        "totalPrice": 2847
+                    }
+                ],
+                "address": {
+                    "name": "Naimur Rahman",
+                    "phone": "01782963038",
+                    "street": "nagua, kishoreganj",
+                    "apartment": "",
+                    "city": "dhaka",
+                    "postal": "1200"
+                },
+                "delivery": {
+                    "name": "Same-Day Priority Courier (Bay Area Only)",
+                    "price": 24.99
+                },
+                "cost": {
+                    "subtotal": 2847.0,
+                    "discount": 0.0,
+                    "tax": 227.76,
+                    "grandTotal": 3099.75
+                },
+                "payment": {
+                    "method": "card",
+                    "status": "paid",
+                    "transaction": "TXN-74304581",
+                    "card": {
+                        "last4": "2211"
+                    }
+                },
+                "orderStatus": "processing",
+                "orderDate": "2026-09-16T11:51:55.649862Z"
+            },
+            {
+                "orderId": "ORD-20260916-8415",
+                "items": [
+                    {
+                        "productId": "lap-002",
+                        "quantity": 1,
+                        "variants": [
+                            {
+                                "type": "Color",
+                                "name": "Platinum Silver",
+                                "priceModifier": 0
+                            },
+                            {
+                                "type": "Memory",
+                                "name": "96GB DDR5",
+                                "priceModifier": 400
+                            },
+                            {
+                                "type": "Storage",
+                                "name": "4TB SSD",
+                                "priceModifier": 600
+                            },
+                            {
+                                "type": "Care",
+                                "name": "1-Year Mail-In Service",
+                                "priceModifier": 0
+                            }
+                        ],
+                        "unitPrice": 4199,
+                        "totalPrice": 4199
+                    }
+                ],
+                "address": {
+                    "name": "Naimur Rahman",
+                    "recipientName": "Naimur Rahman",
+                    "phone": "01782963038",
+                    "apartment": "",
+                    "suite": "",
+                    "street": "Vawalia Bari",
+                    "villageArea": "Nagua",
+                    "city": "Nagua",
+                    "thana": "Kishoreganj Sadar",
+                    "state": "Kishoreganj Sadar",
+                    "postalCode": "2300",
+                    "zipCode": "2300",
+                    "postal": "2300",
+                    "district": "Kishoreganj",
+                    "country": "Bangladesh"
+                },
+                "delivery": {
+                    "name": "Standard Carbon-Neutral Delivery",
+                    "price": 0
+                },
+                "cost": {
+                    "subtotal": 4199.0,
+                    "discount": 0.0,
+                    "tax": 335.92,
+                    "grandTotal": 4534.92
+                },
+                "payment": {
+                    "method": "card",
+                    "status": "paid",
+                    "transaction": "TXN-40874994",
+                    "card": {
+                        "last4": "5566"
+                    }
+                },
+                "orderStatus": "processing",
+                "orderDate": "2026-09-16T21:29:18.222837Z"
+            }
+        ],
+        "reviewsSummary": [
+            {
+                "productId": "lap-002",
+                "reviewId": "rev-lap-002-734250"
+            },
+            {
+                "productId": "lap-002",
+                "reviewId": "rev-lap-002-4c5e55"
+            },
+            {
+                "productId": "lap-002",
+                "reviewId": "rev-lap-002-9a3594"
+            }
+        ],
+        "notifications": [
+            {
+                "id": "notif_001",
+                "type": "order_update",
+                "icon": "📦",
+                "title": "Order Processing Confirmed",
+                "message": "Your recent hardware order has been verified and is currently being packed in our fulfillment center.",
+                "timestamp": "2026-09-16T14:30:00Z",
+                "isRead": true
+            },
+            {
+                "id": "notif_002",
+                "type": "security_alert",
+                "icon": "🔒",
+                "title": "New Login from Windows PC",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "timestamp": "2026-09-15T18:20:00Z",
+                "isRead": true
+            },
+            {
+                "id": "notif_003",
+                "type": "price_drop",
+                "icon": "🔥",
+                "title": "Price Drop on Saved Hardware",
+                "message": "Good news! The Dell XPS 17 (2026) in your saved collection just dropped in price by $100.00.",
+                "timestamp": "2026-09-14T10:15:00Z",
+                "isRead": false
+            },
+            {
+                "id": "notif_004",
+                "type": "promotional",
+                "icon": "🎉",
+                "title": "Welcome to LUMEN Technology",
+                "message": "Thank you for creating an account with LUMEN. Enjoy premium warranty protection, priority shipping, and 24/7 dedicated engineering support.",
+                "timestamp": "2026-09-10T09:00:00Z",
+                "isRead": true
+            }
+        ]
     }
 ]

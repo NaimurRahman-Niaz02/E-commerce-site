@@ -3,7 +3,6 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { AuthContext } from './AuthProvider';
 
 const ProtectedRoute = () => {
-
     const { user, loading } = useContext(AuthContext);
 
     if (loading) {

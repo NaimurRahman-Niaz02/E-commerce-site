@@ -4,14 +4,14 @@ const BreadcrumbNavigation = ({ path }) => {
     const pathLenght = path.length;
 
     return (
-        <div class="catalog-breadcrumb-wrapper">
-            <div class="container">
-                <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+        <div className="catalog-breadcrumb-wrapper">
+            <div className="container">
+                <nav className="catalog-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         {path.map((page, index) => (
                             <React.Fragment key={index}>
                                 <li><a href="../index.html">{page}</a></li>
-                                {index !== pathLenght -1 && <li class="catalog-sep">/</li>}
+                                {index !== pathLenght - 1 && <li className="catalog-sep">/</li>}
                             </React.Fragment>
                         ))}
                     </ol>

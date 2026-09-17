@@ -1,5 +1,5 @@
 import React from 'react';
-import './HomeAboutTrust.css'
+import './HomeAboutTrust.css';
 
 const HomeAboutTrust = ({ trust }) => {
     return (

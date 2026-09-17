@@ -3,6 +3,9 @@ from flask_cors import CORS
 import json
 from pathlib import Path
 import uuid
+from datetime import datetime
+import os
+import random
 
 
 # =========================================================
@@ -212,6 +215,76 @@ def get_auth_banners():
     })
 
 
+@app.post("/api/user-support")
+def create_user_support_ticket():
+    site_data = load_json(SITE_DATA_FILE)
+
+    if site_data is None:
+        return error_response(
+            "Unable to load site data",
+            500
+        )
+
+    if "userSupport" not in site_data:
+        site_data["userSupport"] = []
+
+    body = request.get_json(silent=True) or {}
+
+    topic = body.get("topic", "").strip()
+    message = body.get("message", "").strip()
+    order_number = body.get("orderNumber", "").strip()
+    user_id = body.get("userId", "").strip()
+    user_email = body.get("userEmail", "").strip()
+    user_name = body.get("userName", "").strip()
+
+    if not message:
+        return error_response("Support request message is required", 400)
+
+    import uuid
+    from datetime import datetime, timezone
+
+    ticket_id = f"SUP-{uuid.uuid4().hex[:8].upper()}"
+    new_ticket = {
+        "id": ticket_id,
+        "userId": user_id,
+        "userName": user_name,
+        "userEmail": user_email,
+        "topic": topic or "General Hardware Support",
+        "orderNumber": order_number,
+        "message": message,
+        "status": "open",
+        "createdAt": datetime.now(timezone.utc).isoformat()
+    }
+
+    site_data["userSupport"].append(new_ticket)
+
+    if not save_json(SITE_DATA_FILE, site_data):
+        return error_response("Unable to save support ticket", 500)
+
+    return jsonify({
+        "success": True,
+        "ticket": new_ticket,
+        "message": "Support ticket created successfully"
+    }), 201
+
+
+@app.get("/api/user-support")
+def get_user_support_tickets():
+    site_data = load_json(SITE_DATA_FILE)
+    if site_data is None:
+        return error_response("Unable to load site data", 500)
+
+    user_id = request.args.get("userId")
+    tickets = site_data.get("userSupport", [])
+    if user_id:
+        tickets = [t for t in tickets if str(t.get("userId")) == str(user_id)]
+
+    return jsonify({
+        "success": True,
+        "userSupport": tickets
+    })
+
+
 # =========================================================
 # IMAGE SERVING
 # =========================================================
@@ -243,36 +316,14 @@ def get_products_route():
     return jsonify(products)
 
 
-@app.get("/api/products/<product_id>")
-def get_product(product_id):
-
-    products = get_products()
-
-    if products is None:
-        return error_response(
-            "Unable to load product data",
-            500
-        )
-
-    product = find_product(
-        products,
-        product_id
-    )
-
-    if product is None:
-        return error_response(
-            "Product not found",
-            404
-        )
-
-    return jsonify(product)
 
 
-def get_homepage_product(product):
+
+def get_card_product(product):
 
     sales_metrics = product.get("salesMetrics", {})
     flash_deal = sales_metrics.get("flashDeal", {})
-    reviews = product.get("reviews", {})
+    reviews = product.get("review") or product.get("reviews", {})
     price = product.get("price", {})
     badge = product.get("badge", {})
 
@@ -302,6 +353,56 @@ def get_homepage_product(product):
         "soldThisMonth": sales_metrics.get("unitsSoldThisMonth", 0),
         "reviewScore": reviews.get("score", 0),
         "reviewCount": reviews.get("count", 0)
+    }
+
+
+def get_details_product(product):
+    
+    price = product.get("price", {})
+    badge = product.get("badge", {})
+    description = product.get("description", {})
+    reviews = product.get("review") or product.get("reviews", {})
+    review_data = {
+        "score": reviews.get("score", 0),
+        "count": reviews.get("count", 0),
+        "bars": reviews.get("bars", []),
+        "list": reviews.get("list", [])
+    }
+
+    return {
+        "id": product.get("id"),
+        "title": product.get("title"),
+        "name": product.get("name"),
+        "sku": product.get("sku"),
+        "brandPill": product.get("brandPill"),
+
+        "mainImage": product.get("mainImage"),
+        "thumbnails": product.get("thumbnails", []),
+        "badge": {
+            "text": badge.get("text"),
+            "type": badge.get("type")
+        } if badge else None,
+
+        "price": {
+            "current": price.get("current", 0),
+            "old": price.get("old", 0),
+            "discount": price.get("discount", "")
+        },
+        
+        "variants": product.get("variants", []),
+        "quickOverview": product.get("quickOverview", []),
+        
+        "specs": product.get("specs", []),
+        
+        "description": {
+            "heading": description.get("heading", ""),
+            "paragraphs": description.get("paragraphs", []),
+            "boxContents": description.get("boxContents", [])
+        },
+        "compatibilityChecks": product.get("compatibilityChecks", []),
+        "review": review_data,
+        "reviews": review_data,
+        "faq": product.get("faq", [])
     }
 
 
@@ -335,7 +436,7 @@ def get_homepage_best_seller(product):
 
 def get_homepage_top_rated(product):
 
-    reviews = product.get("reviews", {})
+    reviews = product.get("review") or product.get("reviews", {})
     price = product.get("price", {})
 
     return {
@@ -349,7 +450,131 @@ def get_homepage_top_rated(product):
         "reviewCount": reviews.get("count", 0)
     }
 
-@app.get("/api/homepage/products")
+@app.get("/api/products/<product_id>")
+def get_product(product_id):
+
+    products = get_products()
+
+    if products is None:
+        return error_response(
+            "Unable to load product data",
+            500
+        )
+
+    product = find_product( products, product_id )
+
+    if product is None:
+        return error_response(
+            "Product not found",
+            404
+        )
+
+    formatted_product = get_details_product(product)
+
+    return jsonify(formatted_product)
+
+
+
+@app.post("/api/products/<product_id>/reviews")
+def add_product_review(product_id):
+
+    data = request.json
+    user_id = data.get("userId")
+    stars = data.get("stars", 5)
+    title = data.get("title")
+    description = data.get("description")
+
+    if not user_id or not title or not description:
+        return jsonify({"success": False, "error": "Missing required fields"}), 400
+
+    products = get_products()
+    product = find_product(products, product_id)
+    if not product:
+        return jsonify({"success": False, "error": "Product not found"}), 404
+
+    users = get_users()
+    user = find_user(users, user_id)
+    userProfile = user.get("profile", {})
+    if not user:
+        return jsonify({"success": False, "error": "User not found"}), 404
+
+
+    new_review_id = f"rev-{product_id}-{uuid.uuid4().hex[:6]}"
+    current_date = datetime.now().strftime("%b %-d, %Y") 
+    reviewer_name = userProfile.get("firstName", '') + ' ' + userProfile.get("lastName", '')
+    new_review = {
+        "id": new_review_id,
+        "reviewerName": reviewer_name,
+        "reviewerId": user_id,
+        "date": current_date,
+        "stars": stars,
+        "title": title,
+        "description": description
+    }
+
+    reviews_data = product.get("reviews", {})
+    if "list" not in reviews_data:
+        reviews_data["list"] = []
+
+
+    reviews_data["list"].insert(0, new_review) 
+    reviews_data["count"] = reviews_data.get("count", 0) + 1
+    for bar in reviews_data.get("bars", []):
+        if bar["stars"] == stars:
+            bar["count"] += 1
+            break
+    total_stars = sum([bar["stars"] * bar["count"] for bar in reviews_data.get("bars", [])])
+    if reviews_data["count"] > 0:
+        reviews_data["score"] = round(total_stars / reviews_data["count"], 1)
+    product["reviews"] = reviews_data
+
+
+    if "reviewsSummary" not in user:
+        user["reviewsSummary"] = []
+    user["reviewsSummary"].append({
+        "productId": product_id,
+        "reviewId": new_review_id
+    })
+
+
+    save_successful = save_json(USER_DATA_FILE, users)
+    if not save_successful:
+            return jsonify({"success": False, "error": "Failed to save user data"}), 500
+    save_successful = save_json(PRODUCT_DATA_FILE, products)
+    if not save_successful:
+         return jsonify({"success": False, "error": "Failed to save product data"}), 500
+
+
+    formatted_product = get_details_product(product)
+    return jsonify({"success": True, "product": formatted_product}) 
+
+
+@app.post("/api/products/<product_id>/faq")
+def add_product_faq(product_id):
+    data = request.json
+    question = data.get("question")
+    if not question:
+        return jsonify({"success": False, "error": "Question is required"}), 400
+
+
+    products = get_products()
+    product = find_product(products, product_id)
+    if not product:
+        return jsonify({"success": False, "error": "Product not found"}), 404
+
+    new_faq = {
+        "q": question,
+        "a": "Thanks for asking! Our team will answer this question shortly."
+    }
+
+    if "faq" not in product:
+        product["faq"] = []
+    product["faq"].insert(0, new_faq)
+
+    formatted_product = get_details_product(product)
+    return jsonify({"success": True, "product": formatted_product})
+
+@app.get("/api/products/homepage-products")
 def get_homepage_products():
 
     products = get_products()
@@ -360,60 +585,26 @@ def get_homepage_products():
             500
         )
 
-
     product_map = {
         product.get("id"): product
         for product in products
     }
 
 
-    product_group_1_ids = [
-        "lap-001",
-        "lap-002",
-        "lap-003",
-        "lap-004",
-        "lap-005",
-        "lap-006",
-        "lap-007",
-        "lap-008",
-        "lap-009"
-    ]
-
-    product_group_2_ids = [
-        "lap-010",
-        "lap-011",
-        "lap-012",
-        "lap-013",
-        "lap-014",
-        "lap-015",
-        "lap-016",
-        "lap-017",
-        "lap-018"
-    ]
-
-    best_seller_ids = [
-        "lap-019",
-        "lap-020",
-        "lap-021",
-        "lap-022"
-    ]
-
-    top_rated_ids = [
-        "lap-008",
-        "lap-009",
-        "lap-010",
-        "lap-011"
-    ]
+    product_group_1_ids = [ "lap-001", "lap-002", "lap-003", "lap-004", "lap-005", "lap-006", "lap-007", "lap-008", "lap-009" ]
+    product_group_2_ids = [ "lap-010", "lap-011", "lap-012", "lap-013", "lap-014", "lap-015", "lap-016", "lap-017", "lap-018" ]
+    best_seller_ids = [ "lap-019", "lap-020", "lap-021", "lap-022" ]
+    top_rated_ids = [ "lap-008", "lap-009", "lap-010", "lap-011" ]
 
 
     group_1 = [
-        get_homepage_product(product_map[product_id])
+        get_card_product(product_map[product_id])
         for product_id in product_group_1_ids
         if product_id in product_map
     ]
 
     group_2 = [
-        get_homepage_product(product_map[product_id])
+        get_card_product(product_map[product_id])
         for product_id in product_group_2_ids
         if product_id in product_map
     ]
@@ -438,6 +629,61 @@ def get_homepage_products():
         },
         "bestSellers": best_sellers,
         "topRated": top_rated
+    })
+
+
+@app.get("/api/products/shoppage-products")
+def get_shoppage_products():
+
+    products = get_products()
+
+    if products is None:
+        return error_response(
+            "Unable to load product data",
+            500
+        )
+
+    product_map = {
+        product.get("id"): product
+        for product in products
+    }
+
+    product_ids = [ "lap-001", "lap-002", "lap-003", "lap-004", "lap-005", "lap-006", "lap-007", "lap-008", "lap-009", "lap-010", "lap-011", "lap-012", "lap-013", "lap-014", "lap-015" ]
+
+    shop_products = [
+        get_card_product(product_map[product_id])
+        for product_id in product_ids
+        if product_id in product_map
+    ]
+
+    return jsonify( shop_products )
+
+
+@app.get("/api/products/<product_id>/similar")
+def get_similar_products(product_id):
+    products = get_products()
+
+    if products is None:
+        return jsonify({"success": False, "error": "Unable to load product data"}), 500
+
+    product_map = { p.get("id"): p for p in products }
+
+    # Intentionally fixed data (Provide at least 6 so we always have 5 after removing the current one)
+    fixed_ids = ["lap-001", "lap-002", "lap-003", "lap-004", "lap-005", "lap-006", "lap-007"]
+
+    # Remove the current product being viewed, and keep exactly 5
+    similar_ids = [pid for pid in fixed_ids if pid != product_id][:5]
+
+    # Map them using your standard card function
+    similar_products_data = [
+        get_card_product(product_map[pid])
+        for pid in similar_ids
+        if pid in product_map
+    ]
+
+    return jsonify({
+        "success": True,
+        "products": similar_products_data
     })
 
 
@@ -593,7 +839,118 @@ def get_user(user_id):
     if user is None:
         return user_not_found_response()
 
-    return jsonify(user)
+    # Enrich reviewsSummary with product details and review information
+    products = get_products() or []
+    prod_map = {p.get("id"): p for p in products}
+
+    enriched_user = dict(user)
+    enriched_reviews = []
+    for r in user.get("reviewsSummary", []):
+        p_id = r.get("productId")
+        r_id = r.get("reviewId")
+        prod = prod_map.get(p_id)
+        if prod:
+            reviews_list = prod.get("reviews", {}).get("list", [])
+            matched_rev = next((x for x in reviews_list if str(x.get("id")) == str(r_id)), None)
+            item = dict(r)
+            full_title = prod.get("title") or prod.get("name", "")
+            item["productTitle"] = full_title
+            item["productName"] = full_title
+            item["slug"] = prod.get("name", "")
+            item["productImage"] = prod.get("images", [""])[0] if prod.get("images") else ""
+            item["brand"] = prod.get("brand", "")
+            item["category"] = prod.get("category", "")
+            if matched_rev:
+                item["title"] = matched_rev.get("title", "")
+                item["description"] = matched_rev.get("description", "")
+                item["stars"] = matched_rev.get("stars", 5)
+                item["date"] = matched_rev.get("date", "")
+            enriched_reviews.append(item)
+        else:
+            enriched_reviews.append(r)
+    enriched_user["reviewsSummary"] = enriched_reviews
+
+    return jsonify(enriched_user)
+
+
+@app.route(
+    "/api/users/<user_id>/profile",
+    methods=["PATCH", "PUT"]
+)
+def update_user_profile(user_id):
+    users = get_users()
+    if users is None:
+        return error_response("Unable to load user data", 500)
+
+    user = find_user(users, user_id)
+    if user is None:
+        return user_not_found_response()
+
+    body = request.get_json(silent=True) or {}
+    profile = user.setdefault("profile", {})
+
+    if "firstName" in body:
+        profile["firstName"] = str(body["firstName"]).strip()
+    if "lastName" in body:
+        profile["lastName"] = str(body["lastName"]).strip()
+    if "phone" in body:
+        profile["phone"] = str(body["phone"]).strip()
+
+    # Recalculate avatar initials if names updated
+    fn = profile.get("firstName", "")
+    ln = profile.get("lastName", "")
+    initials = ""
+    if fn:
+        initials += fn[0].upper()
+    if ln:
+        initials += ln[0].upper()
+    if initials:
+        profile["avatarInitials"] = initials
+
+    if not save_json(USER_DATA_FILE, users):
+        return error_response("Unable to save user profile", 500)
+
+    return jsonify({
+        "success": True,
+        "user": user,
+        "profile": profile
+    })
+
+
+@app.route(
+    "/api/users/<user_id>/notifications",
+    methods=["PATCH", "PUT"]
+)
+def update_user_notifications(user_id):
+    users = get_users()
+    if users is None:
+        return error_response("Unable to load user data", 500)
+
+    user = find_user(users, user_id)
+    if user is None:
+        return user_not_found_response()
+
+    body = request.get_json(silent=True) or {}
+    notifications = user.setdefault("notifications", [])
+
+    if body.get("markAllRead"):
+        for notif in notifications:
+            notif["isRead"] = True
+    elif "notifId" in body:
+        notif_id = str(body["notifId"])
+        is_read = bool(body.get("isRead", True))
+        for notif in notifications:
+            if str(notif.get("id")) == notif_id:
+                notif["isRead"] = is_read
+                break
+
+    if not save_json(USER_DATA_FILE, users):
+        return error_response("Unable to save notifications", 500)
+
+    return jsonify({
+        "success": True,
+        "notifications": notifications
+    })
 
 
 # =========================================================
@@ -836,6 +1193,148 @@ def move_wishlist_to_cart(user_id):
     return jsonify({
         "user": user
     })
+
+
+
+
+def generate_order_id():
+
+    now = datetime.utcnow()
+    random_number = random.randint( 1000, 9999 )
+    return (
+        f"ORD-"
+        f"{now.strftime('%Y%m%d')}-"
+        f"{random_number}"
+    )
+
+def generate_transaction_id():
+
+    random_number = random.randint( 10000000, 99999999 )
+    return f"TXN-{random_number}"
+
+
+
+
+@app.post("/api/users/<user_id>/orders")
+def create_order(user_id):
+
+    data = request.get_json()
+    if not data:
+        return jsonify({
+            "success": False,
+            "message": "Order data is missing."
+        }), 400
+
+
+    items = data.get("items", [])
+    address = data.get("address")
+    delivery = data.get("delivery")
+    cost = data.get("cost")
+    payment = data.get("payment")
+
+
+    if not items:
+        return jsonify({
+            "success": False,
+            "message": "No order items provided."
+        }), 400
+    if not address:
+        return jsonify({
+            "success": False,
+            "message": "Shipping address is missing."
+        }), 400
+    if not delivery:
+        return jsonify({
+            "success": False,
+            "message": "Delivery information is missing."
+        }), 400
+    if not cost:
+        return jsonify({
+            "success": False,
+            "message": "Order cost is missing."
+        }), 400
+    if not payment:
+        return jsonify({
+            "success": False,
+            "message": "Payment information is missing."
+        }), 400
+
+    
+    users = get_users()
+    if users is None:
+        return jsonify({
+            "success": False,
+            "message": "Unable to load user data."
+        }), 500
+
+    user = find_user(users, user_id)
+    if user is None:
+        return jsonify({
+            "success": False,
+            "message": "User not found."
+        }), 404
+
+
+    if "ordersSummary" not in user:
+        user["ordersSummary"] = []
+
+
+    order_id = generate_order_id()
+    transaction_id = generate_transaction_id()
+    order_date = ( datetime.utcnow().isoformat() + "Z" )
+
+
+    payment_method = payment.get( "method", "cod" )
+    payment_status = payment.get( "status", "pending" )
+    payment_data = {
+        "method": payment_method,
+        "status": payment_status,
+        "transaction": transaction_id
+    }
+    if payment_method == "card":
+        card_last4 = ( payment.get("card", {}).get("last4", "") ) # Only store the last four card digits.
+        if ( not card_last4 or len(card_last4) != 4 ):
+            return jsonify({
+                "success": False,
+                "message":
+                    "Valid card information is required."
+            }), 400
+        payment_data["card"] = { "last4": card_last4 }
+
+
+    order = {
+        "orderId": order_id,
+        "items": items,
+        "address": address,
+        "delivery": delivery,
+        "cost": {
+            "subtotal": float( cost.get("subtotal", 0) ),
+            "discount": float( cost.get("discount", 0) ),
+            "tax": float( cost.get("tax", 0) ),
+            "grandTotal": float( cost.get("grandTotal", 0) )
+        },
+        "payment": payment_data,
+        "orderStatus": "processing",
+        "orderDate": order_date
+    }
+
+
+    user["ordersSummary"].append( order )
+    if not save_json(USER_DATA_FILE, users):
+        return jsonify({
+            "success": False,
+            "message": "Unable to save order."
+        }), 500
+
+
+    return jsonify({
+        "success": True,
+        "message": "Order created successfully.",
+        "order": order
+    }), 201
+
+
+
 
 
 # =========================================================
@@ -1386,8 +1885,9 @@ def add_address(user_id):
     })
 
 
-@app.patch(
-    "/api/users/<user_id>/addresses/<address_id>"
+@app.route(
+    "/api/users/<user_id>/addresses/<address_id>",
+    methods=["PATCH", "PUT"]
 )
 def update_address(
     user_id,

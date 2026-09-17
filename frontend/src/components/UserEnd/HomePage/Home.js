@@ -1,5 +1,5 @@
 import React from 'react';
-import './home.css'
+import './home.css';
 
 import HomeHero from './HomeHero/HomeHero';
 import HomeCategory from './HomeCategory/HomeCategory';
@@ -18,19 +18,18 @@ import HomeProductsList from './HomeProductsList/HomeProductsList';
 const Home = () => {
     return (
         <main>
-            {/* <HomeHero></HomeHero> */}
-            {/* <HomeCategory></HomeCategory> */}
-            {/* <HomeFlashDeal></HomeFlashDeal> */}
-            {/* <HomeNew></HomeNew> */}
-            {/* <HomeTopRated></HomeTopRated> */}
-            <HomeProductsList></HomeProductsList>
-            {/* <HomeRecommand></HomeRecommand> */}
-            {/* <HomeBuildPC></HomeBuildPC> */}
-            {/* <HomeEvents></HomeEvents> */}
-            <HomeBlogs></HomeBlogs>
-            <HomeAbout></HomeAbout>
-            <HomeNewsletter></HomeNewsletter>
-
+            {/* <HomeHero /> */}
+            {/* <HomeCategory /> */}
+            {/* <HomeFlashDeal /> */}
+            {/* <HomeNew /> */}
+            {/* <HomeTopRated /> */}
+            <HomeProductsList />
+            {/* <HomeRecommand /> */}
+            {/* <HomeBuildPC /> */}
+            {/* <HomeEvents /> */}
+            {/* <HomeBlogs /> */}
+            {/* <HomeAbout /> */}
+            {/* <HomeNewsletter /> */}
         </main>
     );
 };

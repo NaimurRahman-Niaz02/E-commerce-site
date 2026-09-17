@@ -1,15 +1,29 @@
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, signOut, sendPasswordResetEmail, updateProfile, sendSignInLinkToEmail, signInWithEmailLink, isSignInWithEmailLink, EmailAuthProvider, linkWithCredential, updatePassword } from "firebase/auth";
-import { auth, facebookProvider, googleProvider } from "../../../../Firebase/firebase.config";
+import {
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signInWithPopup,
+    signOut,
+    sendPasswordResetEmail,
+    updateProfile,
+    sendSignInLinkToEmail,
+    signInWithEmailLink,
+    isSignInWithEmailLink,
+    EmailAuthProvider,
+    updatePassword,
+    reauthenticateWithCredential
+} from 'firebase/auth';
+import { auth, facebookProvider, googleProvider } from '../../../../Firebase/firebase.config';
 
 export const getAuthErrorMessage = (error) => {
     switch (error?.code) {
-        // --- General / Sign-in / Sign-up ---
         case 'auth/invalid-email':
             return 'Please enter a valid email address.';
         case 'auth/user-not-found':
             return 'No account found with this email.';
         case 'auth/wrong-password':
-            return 'Incorrect password.';
+            return 'Incorrect current password.';
+        case 'auth/requires-recent-login':
+            return 'This operation is sensitive and requires recent authentication. Please log out and log in again before retrying.';
         case 'auth/invalid-credential':
             return 'Invalid email/password, or your verification link is no longer valid.';
         case 'auth/email-already-in-use':
@@ -18,14 +32,10 @@ export const getAuthErrorMessage = (error) => {
             return 'Password should be at least 6 characters.';
         case 'auth/user-disabled':
             return 'This account has been disabled.';
-
-        // --- Passwordless / Email Verification Links ---
         case 'auth/expired-action-code':
             return 'This verification link has expired. Please request a new link.';
         case 'auth/invalid-action-code':
             return 'This verification link is invalid or has already been used.';
-
-        // --- Popups & Network ---
         case 'auth/popup-closed-by-user':
             return 'The sign-in popup was closed.';
         case 'auth/popup-blocked':
@@ -38,42 +48,33 @@ export const getAuthErrorMessage = (error) => {
             return 'Network error. Please check your internet connection.';
         case 'auth/too-many-requests':
             return 'Too many attempts. Please try again later.';
-
-        // --- Default Fallback ---
         default:
             return error?.message || 'Something went wrong. Please try again.';
     }
 };
 
 export const login = async ({ method, email, password }) => {
-
     try {
         let result;
-
         switch (method) {
-            case "email":
+            case 'email':
                 result = await signInWithEmailAndPassword(auth, email, password);
                 break;
-
-            case "google":
+            case 'google':
                 result = await signInWithPopup(auth, googleProvider);
                 break;
-
-            case "facebook":
+            case 'facebook':
                 result = await signInWithPopup(auth, facebookProvider);
                 break;
-
             default:
-                throw new Error("Invalid authentication method.");
+                throw new Error('Invalid authentication method.');
         }
-
 
         return {
             success: true,
             user: result.user,
             error: null
         };
-
     } catch (error) {
         return {
             success: false,
@@ -85,7 +86,6 @@ export const login = async ({ method, email, password }) => {
 
 
 export const sendRegisterLink = async (email) => {
-
     const cleanEmail = email.trim().toLowerCase();
 
     try {
@@ -94,17 +94,12 @@ export const sendRegisterLink = async (email) => {
             handleCodeInApp: true
         };
 
-        await sendSignInLinkToEmail(
-            auth,
-            cleanEmail,
-            actionCodeSettings
-        );
+        await sendSignInLinkToEmail(auth, cleanEmail, actionCodeSettings);
 
         return {
             success: true,
             error: null
         };
-
     } catch (error) {
         return {
             success: false,
@@ -114,8 +109,34 @@ export const sendRegisterLink = async (email) => {
 };
 
 
-export const addAccountPassword = async (password) => {
+export const completePasswordlessSignIn = async (email) => {
+    try {
+        if (!isSignInWithEmailLink(auth, window.location.href)) {
+            return {
+                success: false,
+                error: 'This is not a valid passwordless sign-in link.'
+            };
+        }
 
+        const result = await signInWithEmailLink(auth, email, window.location.href);
+
+        return {
+            success: true,
+            user: result.user,
+            error: null
+        };
+    } catch (error) {
+        console.error('completePasswordlessSignIn:', error);
+        return {
+            success: false,
+            user: null,
+            error: getAuthErrorMessage(error)
+        };
+    }
+};
+
+
+export const addAccountPassword = async (password) => {
     const user = auth.currentUser;
 
     if (!user) {
@@ -132,17 +153,13 @@ export const addAccountPassword = async (password) => {
         };
     }
 
-
     try {
-
-        await updatePassword(user, password)
-
+        await updatePassword(user, password);
         return {
             success: true,
-            user: user,
+            user,
             error: null
         };
-
     } catch (error) {
         return {
             success: false,
@@ -153,34 +170,36 @@ export const addAccountPassword = async (password) => {
 };
 
 
-export const completePasswordlessSignIn = async (email) => {
-    try {
-        if (!isSignInWithEmailLink(auth, window.location.href)) {
-            return {
-                success: false,
-                error: 'This is not a valid passwordless sign-in link.'
-            };
-        }
+export const changeAccountPassword = async (currentPassword, newPassword) => {
+    const user = auth.currentUser;
 
-        const result = await signInWithEmailLink(
-            auth,
-            email,
-            window.location.href
-        );
-
-        // localStorage.removeItem('emailForSignIn');
-        return {
-            success: true,
-            user: result.user,
-            error: null
-        };
-
-    } catch (error) {
-        console.error('completePasswordlessSignIn:', error);
-
+    if (!user) {
         return {
             success: false,
-            user: null,
+            error: 'No authenticated user found. Please log in again.'
+        };
+    }
+
+    if (!user.email) {
+        return {
+            success: false,
+            error: 'No email address is associated with this account.'
+        };
+    }
+
+    try {
+        const credential = EmailAuthProvider.credential(user.email, currentPassword);
+        await reauthenticateWithCredential(user, credential);
+        await updatePassword(user, newPassword);
+
+        return {
+            success: true,
+            error: null
+        };
+    } catch (error) {
+        console.error('changeAccountPassword error:', error);
+        return {
+            success: false,
             error: getAuthErrorMessage(error)
         };
     }
@@ -188,7 +207,6 @@ export const completePasswordlessSignIn = async (email) => {
 
 
 export const register = async ({ email, password, displayName }) => {
-
     try {
         const result = await createUserWithEmailAndPassword(auth, email, password);
         await updateProfile(result.user, { displayName });
@@ -198,7 +216,6 @@ export const register = async ({ email, password, displayName }) => {
             user: result.user,
             error: null
         };
-
     } catch (error) {
         return {
             success: false,
@@ -207,6 +224,7 @@ export const register = async ({ email, password, displayName }) => {
         };
     }
 };
+
 
 export const sendResetEmail = async (email) => {
     try {
@@ -229,7 +247,6 @@ export const sendResetEmail = async (email) => {
 };
 
 
-
 export const updateNewProfile = async ({ displayName, photoURL }) => {
     try {
         const user = auth.currentUser;
@@ -237,7 +254,7 @@ export const updateNewProfile = async ({ displayName, photoURL }) => {
             return {
                 success: false,
                 user: null,
-                error: "No authenticated user"
+                error: 'No authenticated user'
             };
         }
 
@@ -248,13 +265,11 @@ export const updateNewProfile = async ({ displayName, photoURL }) => {
 
         return {
             success: true,
-            user: user,
+            user,
             error: null
         };
-
     } catch (error) {
-        console.error("updateFirebaseProfile:", error);
-
+        console.error('updateFirebaseProfile:', error);
         return {
             success: false,
             user: null,
@@ -267,12 +282,10 @@ export const updateNewProfile = async ({ displayName, photoURL }) => {
 export const logout = async () => {
     try {
         await signOut(auth);
-
         return {
             success: true,
             error: null
         };
-
     } catch (error) {
         return {
             success: false,

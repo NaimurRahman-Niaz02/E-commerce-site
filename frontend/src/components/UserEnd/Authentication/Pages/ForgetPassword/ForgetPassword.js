@@ -14,17 +14,17 @@ const ForgetPassword = () => {
         if (e) e.preventDefault();
 
         if (!email.trim()) {
-            setError("Please enter your email address.");
+            setError('Please enter your email address.');
             return;
         }
 
-        setError("");
+        setError('');
         setLoading(true);
         const result = await sendResetEmail(email.trim().toLowerCase());
 
         setLoading(false);
         if (!result.success) {
-            setError(result.error || "Failed to send reset email. Please try again.");
+            setError(result.error || 'Failed to send reset email. Please try again.');
             return;
         }
         setSent(true);
@@ -42,14 +42,12 @@ const ForgetPassword = () => {
 
     return (
         <div className="auth-form-scroll-container">
-            {/* Top Action Bar */}
             <div className="forgot-top-bar">
                 <Link to="/" className="forgot-back-link">
                     <ArrowLeftIcon />
                     <span>Back to Store</span>
                 </Link>
 
-                {/* Demo Autofill Shortcut */}
                 <button
                     type="button"
                     className="forgot-demo-btn"
@@ -61,16 +59,13 @@ const ForgetPassword = () => {
                 </button>
             </div>
 
-            {/* Form Card Body */}
             <div className="forgot-card-body">
                 {!sent ? (
                     <>
-                        {/* Visual Icon Badge */}
                         <div className="forgot-icon-badge">
                             <LockIcon size={24} />
                         </div>
 
-                        {/* Card Header */}
                         <div className="forgot-header">
                             <h1 className="forgot-title">Forgot Password?</h1>
                             <p className="forgot-subtitle">
@@ -78,9 +73,8 @@ const ForgetPassword = () => {
                             </p>
                         </div>
 
-                        {/* Message / Error Area (Fixed slot prevents layout shift) */}
                         <div className="forgot-message-slot" aria-live="polite">
-                            {error ? (
+                            {error && (
                                 <div className="forgot-error-banner" role="alert">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <circle cx="12" cy="12" r="10" />
@@ -89,10 +83,9 @@ const ForgetPassword = () => {
                                     </svg>
                                     <span>{error}</span>
                                 </div>
-                            ) : null}
+                            )}
                         </div>
 
-                        {/* Recovery Form */}
                         <form id="forgot-password-form" className="forgot-form" onSubmit={handleSendResetEmail}>
                             <div className="form-group forgot-form-group">
                                 <label className="form-label" htmlFor="recovery-email">
@@ -119,7 +112,6 @@ const ForgetPassword = () => {
                                 </div>
                             </div>
 
-                            {/* Security Notice Box */}
                             <div className="forgot-security-notice">
                                 <div className="notice-icon">
                                     <ShieldIcon />
@@ -129,7 +121,6 @@ const ForgetPassword = () => {
                                 </span>
                             </div>
 
-                            {/* Submit Action Button */}
                             <button
                                 type="submit"
                                 id="send-reset-btn"
@@ -138,8 +129,7 @@ const ForgetPassword = () => {
                             >
                                 {loading ? (
                                     <span className="forgot-btn-loading">
-                                        <span className="forgot-spinner" />
-                                        Sending Reset Link...
+                                        <span className="forgot-spinner" /> Sending Reset Link...
                                     </span>
                                 ) : (
                                     <span className="forgot-btn-content">
@@ -152,7 +142,6 @@ const ForgetPassword = () => {
                                 )}
                             </button>
 
-                            {/* Back to Sign In Link */}
                             <div className="forgot-footer-signin">
                                 Remember your password?{' '}
                                 <Link to="/authentication/signin" className="forgot-signin-link">
@@ -162,7 +151,6 @@ const ForgetPassword = () => {
                         </form>
                     </>
                 ) : (
-                    /* Success Confirmation Card */
                     <div className="forgot-success-card">
                         <div className="forgot-success-icon">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

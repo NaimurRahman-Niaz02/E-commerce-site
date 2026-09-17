@@ -37,17 +37,12 @@ const PaymentMethod = ({ user }) => {
             isDefault: document.getElementById('payment-is-default').checked
         };
 
-        const result = await addPaymentMethod(
-            user.id,
-            newPaymentMethod
-        );
+        const result = await addPaymentMethod(user.id, newPaymentMethod);
 
         if (result.success) {
             setPaymentMethods(result.user.paymentMethods || []);
-
             setIsAddModalOpen(false);
 
-            // Clear form
             setCardNumber('');
             setCardName('');
             setExpiry('');
@@ -64,8 +59,24 @@ const PaymentMethod = ({ user }) => {
         }
     };
 
+    const handleSetDefault = async (methodId) => {
+        const result = await setDefaultPaymentMethod(user.id, methodId);
+        if (result.success) {
+            setPaymentMethods(result.user.paymentMethods || []);
+        } else {
+            console.error(result.error);
+        }
+    };
 
-    // Format display card number with spaces for live preview
+    const handleDeleteMethod = async (methodId) => {
+        const result = await deletePaymentMethod(user.id, methodId);
+        if (result.success) {
+            setPaymentMethods(result.user.paymentMethods || []);
+        } else {
+            console.error(result.error);
+        }
+    };
+
     const formatCardDisplay = (num) => {
         if (!num || !num.trim()) return '•••• •••• •••• ••••';
         const cleaned = num.replace(/\s+/g, '');
@@ -90,7 +101,6 @@ const PaymentMethod = ({ user }) => {
                     </button>
                 </div>
 
-                {/* Payment Cards Grid or Empty State */}
                 {paymentMethods.length > 0 ? (
                     <div className="payments-cards-grid" id="payments-cards-list">
                         {paymentMethods.map((method) => (
@@ -116,40 +126,14 @@ const PaymentMethod = ({ user }) => {
                                         <div style={{ display: 'flex', gap: '6px' }}>
                                             <button
                                                 className="btn btn-xs btn-outline"
-                                                onClick={async () => {
-                                                    const result = await setDefaultPaymentMethod(
-                                                        user.id,
-                                                        method.id
-                                                    );
-
-                                                    if (result.success) {
-                                                        setPaymentMethods(
-                                                            result.user.paymentMethods || []
-                                                        );
-                                                    } else {
-                                                        console.error(result.error);
-                                                    }
-                                                }}
+                                                onClick={() => handleSetDefault(method.id)}
                                             >
                                                 Set Default
                                             </button>
                                             <button
                                                 className="btn btn-xs btn-ghost text-error"
                                                 title="Delete payment method"
-                                                onClick={async () => {
-                                                    const result = await deletePaymentMethod(
-                                                        user.id,
-                                                        method.id
-                                                    );
-
-                                                    if (result.success) {
-                                                        setPaymentMethods(
-                                                            result.user.paymentMethods || []
-                                                        );
-                                                    } else {
-                                                        console.error(result.error);
-                                                    }
-                                                }}
+                                                onClick={() => handleDeleteMethod(method.id)}
                                             >
                                                 Delete
                                             </button>
@@ -160,7 +144,6 @@ const PaymentMethod = ({ user }) => {
                         ))}
                     </div>
                 ) : (
-                    /* Small Empty State for when no payment method is added */
                     <div className="empty-payment-box" id="empty-payment-box">
                         <div className="empty-payment-icon-circle">
                             <span className="empty-payment-icon">💳</span>
@@ -180,7 +163,6 @@ const PaymentMethod = ({ user }) => {
                 )}
             </div>
 
-            {/* ADD NEW PAYMENT METHOD MODAL */}
             {isAddModalOpen && (
                 <div
                     className="payment-modal-backdrop"
@@ -193,7 +175,6 @@ const PaymentMethod = ({ user }) => {
                         aria-modal="true"
                         aria-labelledby="add-payment-modal-title"
                     >
-                        {/* Modal Header */}
                         <div className="payment-modal-header">
                             <div className="payment-modal-header-info">
                                 <h2 className="payment-modal-title" id="add-payment-modal-title">Add Payment Method</h2>
@@ -209,11 +190,8 @@ const PaymentMethod = ({ user }) => {
                             </button>
                         </div>
 
-                        {/* Modal Form */}
                         <form className="payment-modal-form" onSubmit={handleFormSubmit}>
                             <div className="payment-modal-body">
-
-                                {/* Virtual Card Mockup Preview */}
                                 <div className="virtual-card-preview">
                                     <div className="virtual-card-top">
                                         <div className="virtual-card-chip"></div>
@@ -238,7 +216,6 @@ const PaymentMethod = ({ user }) => {
                                     </div>
                                 </div>
 
-                                {/* Supported Card Networks */}
                                 <div>
                                     <label className="form-label">Card Network</label>
                                     <div className="payment-brand-pills">
@@ -259,7 +236,6 @@ const PaymentMethod = ({ user }) => {
                                     </div>
                                 </div>
 
-                                {/* Cardholder Name */}
                                 <div>
                                     <label className="form-label" htmlFor="cardholder-name">
                                         Cardholder Name <span className="required">*</span>
@@ -275,7 +251,6 @@ const PaymentMethod = ({ user }) => {
                                     />
                                 </div>
 
-                                {/* Card Number */}
                                 <div>
                                     <label className="form-label" htmlFor="card-number">
                                         Card Number <span className="required">*</span>
@@ -295,7 +270,6 @@ const PaymentMethod = ({ user }) => {
                                     </div>
                                 </div>
 
-                                {/* Expiry & Security Code Row */}
                                 <div className="payment-form-row-2">
                                     <div>
                                         <label className="form-label" htmlFor="card-expiry">
@@ -332,7 +306,6 @@ const PaymentMethod = ({ user }) => {
                                     </div>
                                 </div>
 
-                                {/* Set as Default Checkbox */}
                                 <label className="payment-checkbox-wrapper" htmlFor="payment-is-default">
                                     <input type="checkbox" id="payment-is-default" />
                                     <div className="payment-checkbox-label">
@@ -341,15 +314,12 @@ const PaymentMethod = ({ user }) => {
                                     </div>
                                 </label>
 
-                                {/* Security Trust Guarantee */}
                                 <div className="payment-security-notice">
                                     <span className="security-icon">🛡️</span>
                                     <span>PCI-DSS compliant 256-bit SSL encryption. We never store full card CVV codes.</span>
                                 </div>
-
                             </div>
 
-                            {/* Modal Actions */}
                             <div className="payment-modal-footer">
                                 <button
                                     type="button"
@@ -358,10 +328,7 @@ const PaymentMethod = ({ user }) => {
                                 >
                                     Cancel
                                 </button>
-                                <button
-                                    type="submit"
-                                    className="btn btn-primary"
-                                >
+                                <button type="submit" className="btn btn-primary">
                                     Save Payment Method
                                 </button>
                             </div>

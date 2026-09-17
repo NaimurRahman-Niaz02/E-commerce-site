@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom';
 import { generateSlug } from '../../../Common/Functions';
 
 const HomeProductsList = () => {
-
     const [products, setProducts] = useState({
         group1: [],
         group2: []
@@ -14,13 +13,11 @@ const HomeProductsList = () => {
     const [bestSellers, setBestSellers] = useState([]);
     const [topRated, setTopRated] = useState([]);
 
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
     useEffect(() => {
-
         const loadHomepageProducts = async () => {
-
             const result = await getHomepageProducts();
 
             if (!result.success) {
@@ -40,22 +37,17 @@ const HomeProductsList = () => {
         <section className="home-section home-top-rated-section" aria-label="Current Sales, Best Sales and Top Rated Hardware">
             <div className="container">
                 <div className="home-two-col-layout">
-
-                    {/* Left Column: Best Sales + Top Rated mini cards */}
                     <div className="home-left-col">
-                        {/* Group 1: BEST SALES */}
                         <div className="home-left-group">
                             <h3 className="home-col-title">BEST SALES</h3>
                             <div className="home-mini-list">
-                                {bestSellers.map(item => (
-                                    <div className="home-mini-card">
-                                        <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`}
-                                            className="home-mini-thumb">
+                                {bestSellers.map((item, index) => (
+                                    <div key={item.id || index} className="home-mini-card">
+                                        <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`} className="home-mini-thumb">
                                             <img src={item.mainImage} alt={item.title} loading="lazy" />
                                         </Link>
                                         <div className="home-mini-info">
-                                            <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`}
-                                                className="home-mini-title">
+                                            <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`} className="home-mini-title">
                                                 {item.title}
                                             </Link>
 
@@ -64,8 +56,8 @@ const HomeProductsList = () => {
                                                     <div className="home-stock-fill" style={{ width: `${item.salesPercentage}%` }} />
                                                 </div>
                                                 <div className="home-stock-text">
-                                                    <span> Sold: {item.salesMetrics?.unitsSoldThisMonth} </span>
-                                                    <span className="home-stock-avail"> Only {item.remaining} units left! </span>
+                                                    <span>Sold: {item.salesMetrics?.unitsSoldThisMonth}</span>
+                                                    <span className="home-stock-avail">Only {item.remaining} units left!</span>
                                                 </div>
                                             </div>
 
@@ -79,24 +71,21 @@ const HomeProductsList = () => {
                             </div>
                         </div>
 
-                        {/* Group 2: TOP RATED */}
                         <div className="home-left-group">
                             <h3 className="home-col-title">TOP RATED</h3>
                             <div className="home-mini-list">
-                                {topRated.map(item => (
-                                    <div className="home-mini-card">
-                                        <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`}
-                                            className="home-mini-thumb">
+                                {topRated.map((item, index) => (
+                                    <div key={item.id || index} className="home-mini-card">
+                                        <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`} className="home-mini-thumb">
                                             <img src={item.mainImage} alt={item.title} loading="lazy" />
                                         </Link>
                                         <div className="home-mini-info">
-                                            <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`}
-                                                className="home-mini-title">
+                                            <Link to={`/product-details/${item.id}/${generateSlug(item.name)}`} className="home-mini-title">
                                                 {item.title}
                                             </Link>
 
                                             <div className="product-rating">
-                                                <span className="star-rating"> ★★★★★ </span>
+                                                <span className="star-rating">★★★★★</span>
                                                 <span className="rating-text">
                                                     {`${item.reviewScore || 0} (${item.reviewCount || 0} reviews)`}
                                                 </span>
@@ -108,25 +97,21 @@ const HomeProductsList = () => {
                                         </div>
                                     </div>
                                 ))}
-
                             </div>
                         </div>
                     </div>
 
-                    {/* Right Column: CURRENT SALES Products -> Build PC -> Products */}
                     <div className="home-right-col">
                         <div className="home-right-header">
                             <h3 className="home-right-title">CURRENT SALES</h3>
                         </div>
 
-                        {/* Products: Part 1 */}
                         <div className="home-right-grid">
                             {products.group1.map((item, index) => (
                                 <ProductCard key={index} productId={item.id} productData={item} block="home" />
                             ))}
                         </div>
 
-                        {/* Middle: Build PC Banner */}
                         <div className="home-inline-buildpc-card">
                             <div className="home-inline-buildpc-content">
                                 <div className="home-inline-buildpc-badge">
@@ -186,14 +171,12 @@ const HomeProductsList = () => {
                             </div>
                         </div>
 
-                        {/* Products: Part 2 */}
                         <div className="home-right-grid">
                             {products.group2.map((item, index) => (
                                 <ProductCard key={index} productId={item.id} productData={item} block="home" />
                             ))}
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>

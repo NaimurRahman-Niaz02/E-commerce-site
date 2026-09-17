@@ -3,12 +3,12 @@ import HomeNewProduct from '../HomeNewProduct/HomeNewProduct';
 import ProductCard from '../../ProductCard/ProductCard';
 
 const HomeNew = () => {
-    const prodcutsData = ["lap-001", "lap-002", "lap-003", "lap-004"];
+    const prodcutsData = ['lap-001', 'lap-002', 'lap-003', 'lap-004'];
+
     return (
         <div>
             <section className="home-section" id="new-arrivals" aria-label="New Hardware Arrivals">
                 <div className="container">
-
                     <div className="home-section-box">
                         <div className="home-section-header">
                             <div>
@@ -19,13 +19,13 @@ const HomeNew = () => {
                         </div>
 
                         <div className="home-product-grid">
-                            {prodcutsData.map(productID => (<ProductCard key={productID} productId={productID} block='homeNewProduct'></ProductCard>))}
+                            {prodcutsData.map((productID) => (
+                                <ProductCard key={productID} productId={productID} block="homeNewProduct" />
+                            ))}
                         </div>
                     </div>
-
                 </div>
             </section>
-
         </div>
     );
 };

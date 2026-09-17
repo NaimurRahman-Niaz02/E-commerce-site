@@ -1,18 +1,33 @@
 import React, { useEffect, useState } from 'react';
-import './ProductDetails.css'
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { CartIcon, SettingsIcon, WishlistHeartIcon } from '../../../assets/icons/icons';
-import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../api/apiManager';
+import {
+    addProductToCartlist,
+    addProductToWishlist,
+    checkWishlistCartStatus,
+    getProductDataById,
+    getProductSimilar,
+    removeProductFromWishlist,
+    submitProductFAQ,
+    submitProductReview
+} from '../../../api/apiManager';
+import useAuth from '../Authentication/Core/useAuth';
+import { useCheckout } from '../ProductPurchase/CheckoutContext/CheckoutContext';
+import './ProductDetails.css';
 
 const ProductDetails = () => {
-    const user_id = 'usr_998811223';
+    const { user } = useAuth();
+    const user_id = user?.uid;
 
-    const { productId } = useParams()
+    const { productId } = useParams();
+    const navigate = useNavigate();
+    const location = useLocation();
+    const { setCheckout } = useCheckout();
 
     const [product, setProduct] = useState(null);
     const [selectedImage, setSelectedImage] = useState('');
     const [variant, setVariant] = useState([]);
-    const [quantity, setQuantity] = useState(1)
+    const [quantity, setQuantity] = useState(1);
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -24,16 +39,24 @@ const ProductDetails = () => {
     const [wishlistLoading, setWishlistLoading] = useState(false);
     const [cartLoading, setCartLoading] = useState(false);
 
+    const [showAskQuestion, setShowAskQuestion] = useState(false);
+    const [faqQuestion, setFaqQuestion] = useState('');
+    const [showWriteReview, setShowWriteReview] = useState(false);
+    const [selectedStars, setSelectedStars] = useState(5);
+    const [hoverStars, setHoverStars] = useState(0);
+    const [reviewTitle, setReviewTitle] = useState('');
+    const [reviewDesc, setReviewDesc] = useState('');
+    const [similarProducts, setSimilarProducts] = useState([]);
+
+    let unitPrice = 0;
+    let totalPrice = 0;
 
     useEffect(() => {
-
         const loadProduct = async () => {
-
             setLoading(true);
             setError('');
 
             const result = await getProductDataById(productId);
-
             if (!result.success) {
                 setError(result.error);
                 setLoading(false);
@@ -43,12 +66,7 @@ const ProductDetails = () => {
             let savedVariant = [];
             let savedCartData = null;
             if (user_id) {
-
-                const statusResult = await checkWishlistCartStatus(
-                    user_id,
-                    productId
-                );
-
+                const statusResult = await checkWishlistCartStatus(user_id, productId);
                 if (!statusResult.success) {
                     setError(statusResult.error);
                     setLoading(false);
@@ -63,10 +81,7 @@ const ProductDetails = () => {
             }
 
             const defaultVariant = result.product.variants.map(variantData => {
-                const defaultOption = variantData.options.find(
-                    option => option.isDefault
-                );
-
+                const defaultOption = variantData.options.find(option => option.isDefault);
                 return {
                     type: variantData.type,
                     name: defaultOption?.name || '',
@@ -85,12 +100,39 @@ const ProductDetails = () => {
             setLoading(false);
         };
 
-
-
+        const loadSimilarProducts = async () => {
+            const result = await getProductSimilar(productId);
+            if (result.success) {
+                setSimilarProducts(result.products);
+            }
+        };
 
         loadProduct();
+        loadSimilarProducts();
+    }, [productId, user_id]);
 
-    }, [productId]);
+    useEffect(() => {
+        if (!loading && product && (location.state?.tab === 'reviews' || location.hash === '#reviews')) {
+            setActiveTab('reviews');
+            const timer = setTimeout(() => {
+                if (location.state?.reviewId) {
+                    const specificReview = document.getElementById(`review-${location.state.reviewId}`);
+                    if (specificReview) {
+                        specificReview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        specificReview.style.transition = 'box-shadow 0.4s ease, border-color 0.4s ease';
+                        specificReview.style.borderColor = 'var(--color-primary)';
+                        specificReview.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.25)';
+                        return;
+                    }
+                }
+                const el = document.getElementById('tab-pane-reviews');
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 350);
+            return () => clearTimeout(timer);
+        }
+    }, [location.state, location.hash, product, loading]);
 
     const handleVariantSelect = (variantData, option) => {
         setVariant(prevVariant => {
@@ -106,9 +148,15 @@ const ProductDetails = () => {
         });
     };
 
+    const variantPriceModifier = variant.reduce(
+        (total, item) => total + item.priceModifier,
+        0
+    );
+
+    unitPrice = (product?.price.current || 0) + variantPriceModifier;
+    totalPrice = unitPrice * quantity;
 
     const handleWishlistClick = async () => {
-
         if (wishlistLoading) {
             return;
         }
@@ -117,17 +165,10 @@ const ProductDetails = () => {
         setError('');
 
         let result;
-
         if (wishlistStatus) {
-            result = await removeProductFromWishlist(
-                user_id,
-                productId
-            );
+            result = await removeProductFromWishlist(user_id, productId);
         } else {
-            result = await addProductToWishlist(
-                user_id,
-                productId
-            );
+            result = await addProductToWishlist(user_id, productId);
         }
 
         if (result.success) {
@@ -139,11 +180,7 @@ const ProductDetails = () => {
         setWishlistLoading(false);
     };
 
-
-
     const handleCartListClick = async () => {
-
-        // Don't do anything if already in cart
         if (cartlistStatus || cartLoading) {
             return;
         }
@@ -167,22 +204,60 @@ const ProductDetails = () => {
         setCartLoading(false);
     };
 
+    // --- Review Handler ---
+    const handleReviewSubmit = async () => {
+        if (!user_id) {
+            setError('You must be logged in to leave a review.');
+            return;
+        }
 
+        if (!reviewTitle.trim() || !reviewDesc.trim()) {
+            setError('Please fill out both the title and description.');
+            return;
+        }
+
+        const result = await submitProductReview(user_id, productId, selectedStars, reviewTitle, reviewDesc);
+        if (result.success) {
+            setProduct(result.product);
+            setShowWriteReview(false);
+            setReviewTitle('');
+            setReviewDesc('');
+            setSelectedStars(5);
+        } else {
+            setError(result.error);
+        }
+    };
+
+    // --- FAQ Handler ---
+    const handleFaqSubmit = async () => {
+        if (!faqQuestion.trim()) {
+            setError('Please enter a question.');
+            return;
+        }
+
+        const result = await submitProductFAQ(productId, faqQuestion);
+        if (result.success) {
+            setProduct(result.product);
+            setShowAskQuestion(false);
+            setFaqQuestion('');
+        } else {
+            setError(result.error);
+        }
+    };
+
+    if (loading || !product) {
+        return <div>{error || 'Loading product details...'}</div>;
+    }
 
     return (
         <main>
             <section className="details-main-section">
                 <div className="container">
                     <div className="details-grid">
-                        {/* --------------- LEFT COLUMN --------------- */}
+                        {/* Left Column: Gallery & Chooser */}
                         <div className="details-gallery-col">
                             <div className="details-main-image-frame" id="details-main-image-frame">
-                                <img
-                                    src={selectedImage || product?.mainImage}
-                                    alt={product?.name}
-                                    id="details-main-img"
-                                />
-
+                                <img src={selectedImage || product?.mainImage} alt={product?.name} id="details-main-img" />
                                 {product?.badge && product?.badge?.text && (
                                     <span className={`details-badge-overlay badge-${product.badge.type}`}>
                                         {product.badge.text}
@@ -194,85 +269,43 @@ const ProductDetails = () => {
                                 {product?.thumbnails.map((thumbnail, index) => (
                                     <button
                                         key={index}
-                                        className={`details-thumb-btn ${selectedImage === thumbnail ? 'active' : ''
-                                            }`}
+                                        className={`details-thumb-btn ${selectedImage === thumbnail ? 'active' : ''}`}
                                         onClick={() => setSelectedImage(thumbnail)}
                                         aria-label={`View product image ${index + 1}`}
                                     >
-                                        <img
-                                            src={thumbnail}
-                                            alt={`${product?.name} view ${index + 1}`}
-                                        />
+                                        <img src={thumbnail} alt={`${product?.name} view ${index + 1}`} />
                                     </button>
                                 ))}
                             </div>
 
-                            {/* UPGRADED HARDWARE SPECIFICATION CHOOSER CARD */}
+                            {/* Hardware Specification Chooser Card */}
                             <div className="details-chooser-card">
                                 <div className="details-chooser-header">
                                     <div className="details-chooser-title">
-                                        <SettingsIcon />
-                                        <span>Hardware Specification Chooser</span>
+                                        <SettingsIcon /> <span>Hardware Specification Chooser</span>
                                     </div>
-
-                                    {/* <span className="details-chooser-badge">
-                                        Select Specs
-                                    </span> */}
                                 </div>
 
                                 {product?.variants.map((variantData, vIndex) => {
-
-                                    const selectedVariant = variant.find(
-                                        item => item.type === variantData.type
-                                    );
-
+                                    const selectedVariant = variant.find(item => item.type === variantData.type);
                                     return (
-                                        <div
-                                            className="details-chooser-group"
-                                            key={vIndex}
-                                        >
+                                        <div className="details-chooser-group" key={vIndex}>
                                             <div className="details-chooser-label-row">
-                                                <span><strong>{variantData.label}:</strong></span>
-
-                                                {/* <strong
-                                                    id={`selected-${variantData.type.toLowerCase()}-label`}
-                                                >
-                                                    {selectedVariant?.name}
-                                                </strong> */}
+                                                <strong>{variantData.label}:</strong>
                                             </div>
-
                                             <div className="details-chooser-options">
                                                 {variantData.options.map((opt, oIndex) => {
-
-                                                    const isActive =
-                                                        selectedVariant?.name === opt.name;
-
+                                                    const isActive = selectedVariant?.name === opt.name;
                                                     return (
                                                         <button
                                                             key={oIndex}
                                                             type="button"
-                                                            className={`details-choice-btn ${isActive ? 'active' : ''
-                                                                }`}
+                                                            className={`details-choice-btn ${isActive ? 'active' : ''}`}
                                                             disabled={opt.stock === 'Out of Stock'}
-                                                            title={
-                                                                opt.stock === 'Out of Stock'
-                                                                    ? 'Currently out of stock'
-                                                                    : ''
-                                                            }
-                                                            onClick={() =>
-                                                                handleVariantSelect(
-                                                                    variantData,
-                                                                    opt
-                                                                )
-                                                            }
+                                                            title={opt.stock === 'Out of Stock' ? 'Currently out of stock' : ''}
+                                                            onClick={() => handleVariantSelect(variantData, opt)}
                                                         >
                                                             <span>{opt.name}</span>
-
-                                                            {/* <span className="choice-price-tag">
-                                                                {opt.priceModifier > 0
-                                                                    ? `+$${opt.priceModifier}`
-                                                                    : opt.stock}
-                                                            </span> */}
                                                         </button>
                                                     );
                                                 })}
@@ -281,12 +314,9 @@ const ProductDetails = () => {
                                     );
                                 })}
                             </div>
-
-
-
                         </div>
 
-                        {/* --------------- RIGHT COLUMN --------------- */}
+                        {/* Right Column: Info & Actions */}
                         <div className="details-info-col">
                             <div className="details-meta-top">
                                 <span className="details-brand-pill">{product?.brandPill}</span>
@@ -295,103 +325,79 @@ const ProductDetails = () => {
 
                             <h1 className="details-product-title">{product?.title}</h1>
 
-                            {/* PRODUCT BADGES ROW */}
+                            {/* Badges Row */}
                             {product?.badge && product?.badge?.text && (
                                 <div className="details-hero-badges-row">
                                     <span className={`badge badge-${product.badge.type}`}>{product.badge.text}</span>
                                 </div>
                             )}
 
-                            {/* UPGRADED QUICK HARDWARE OVERVIEW (TELEMETRY SPEC MATRIX) */}
+                            {/* Telemetry Spec Matrix */}
                             <div className="details-quick-overview-card">
                                 <div className="details-quick-overview-header">
                                     <div className="details-telemetry-badge">
-                                        <span className="telemetry-live-dot"></span>
+                                        <span className="telemetry-live-dot" />
                                         <span className="telemetry-title">Primary Hardware Specifications</span>
                                     </div>
-                                    {/* <span className="badge badge-accent">{product?.category}</span> */}
                                 </div>
 
-                                {/* Modular Stat Matrix Grid (3 Columns on Desktop) */}
                                 <div className="details-stat-matrix-grid">
                                     {product?.quickOverview.map((spec, index) => (
                                         <div className="details-stat-tile" key={index}>
-                                            {/* <div className="stat-tile-icon">{spec.icon}</div> */}
                                             <div className="stat-tile-content">
                                                 <span className="stat-tile-val">{spec.value}</span>
                                                 <span className="stat-tile-lbl">{spec.label}</span>
-                                                {/* <span className="stat-tile-sub">{spec.sub}</span> */}
                                             </div>
                                         </div>
                                     ))}
                                 </div>
-
-                                {/* Technology Pills Strip */}
-                                {/* <div className="details-feature-pills-strip">
-                                    {product?.featurePills.map((pill, index) => (
-                                        <span key={index} className="quick-feature-pill">{pill}</span>
-                                    ))}
-                                </div> */}
                             </div>
 
-                            {/* PRICING PART WITH STOCK INFORMATION IN RIGHT BLOCK */}
+                            {/* Pricing & Stock Information */}
                             <div className="details-price-stock-box">
                                 <div className="details-price-pane">
                                     <div className="details-price-main-row">
-                                        <span className="details-price-current">${product?.price.current.toFixed(2)}</span>
+                                        <span className="details-price-current">${unitPrice.toFixed(2)}</span>
                                         <span className="details-price-old">${product?.price.old.toFixed(2)}</span>
                                         <span className="badge badge-error">{product?.price.discount}</span>
                                     </div>
-                                    {/* <div className="details-savings-text">
-                                        <span className="details-tag-icon">⚡</span>
-                                        <span>{product?.promo.savingsText} with code: <strong>{product?.promo.code}</strong></span>
-                                    </div> */}
+                                    <div className="details-price-total">
+                                        {` ${quantity}×${unitPrice.toFixed(2)} = ${totalPrice.toFixed(2)}`}
+                                    </div>
                                 </div>
-                                {/* <div className="details-price-stock-divider"></div> */}
-                                {/* <div className="details-stock-pane">
-                                    <div className="details-stock-badge in-stock">
-                                        <span className="details-dot"></span>
-                                        <span>{product?.stock.status}</span>
-                                    </div>
-                                    <div className="details-dispatch-note">
-                                        {product?.stock.dispatchNote}
-                                    </div>
-                                    <div className="details-shipping-tag">
-                                        <span>{product?.stock.shippingTag}</span>
-                                    </div>
-                                </div> */}
                             </div>
 
-                            {/* Compatibility Notice Box */}
-                            {/* <div className="details-compat-notice-box">
-                                <div className="details-compat-icon">⚠️</div>
-                                <div className="details-compat-text">
-                                    <strong>{product?.compatibilityNotice.title}</strong>
-                                    <div>{product?.compatibilityNotice.text}</div>
-                                </div>
-                            </div> */}
-
-                            {/* Purchase Actions: Quantity + Add to Cart + Wishlist */}
+                            {/* Purchase Actions */}
                             <div className="details-purchase-row">
                                 <div className="details-quantity-control">
-                                    <button className="details-qty-btn" id="qty-minus-btn" onClick={() => setQuantity(preQnt => preQnt !== 1 ? preQnt - 1 : 1)} disabled={quantity === 1}>-</button>
-                                    <input type="number" id="details-qty-input" value={quantity} />
-                                    <button className="details-qty-btn" id="qty-plus-btn" onClick={() => setQuantity(preQnt => preQnt + 1)}>+</button>
+                                    <button
+                                        className="details-qty-btn"
+                                        id="qty-minus-btn"
+                                        onClick={() => setQuantity(preQnt => preQnt !== 1 ? preQnt - 1 : 1)}
+                                        disabled={quantity === 1}
+                                    >
+                                        -
+                                    </button>
+                                    <input type="number" id="details-qty-input" value={quantity} readOnly />
+                                    <button
+                                        className="details-qty-btn"
+                                        id="qty-plus-btn"
+                                        onClick={() => setQuantity(preQnt => preQnt + 1)}
+                                    >
+                                        +
+                                    </button>
                                 </div>
 
                                 <button
                                     className="btn btn-lg btn-primary details-add-cart-btn"
                                     data-action="add-to-cart"
                                     data-product-id={product?.id}
-                                    title={
-                                        cartlistStatus
-                                            ? 'This item has already been added to cart'
-                                            : 'Add to cart'
-                                    }
+                                    title={cartlistStatus ? 'This item has already been added to cart' : 'Add to cart'}
                                     onClick={handleCartListClick}
                                     disabled={cartLoading || cartlistStatus}
                                 >
-                                    <CartIcon /><span>{cartlistStatus ? 'Added to Cart' : 'Add to Cart'}</span>
+                                    <CartIcon />
+                                    <span>{cartlistStatus ? 'Added to Cart' : 'Add to Cart'}</span>
                                 </button>
 
                                 <button
@@ -408,9 +414,23 @@ const ProductDetails = () => {
 
                             {/* Instant Buy Now Action */}
                             <Link
-                                to="/product-delivary"
-                                state={{ source: 'direct', checkoutItems: [{ id: product?.id, quantity, variant }] }}
-                                className="btn btn-lg btn-outline details-buy-now-btn" >
+                                to="/product-delivery"
+                                onClick={() => {
+                                    setCheckout({
+                                        source: 'direct',
+                                        checkoutItems: [
+                                            {
+                                                id: product.id,
+                                                quantity,
+                                                variant
+                                            }
+                                        ],
+                                        address: null,
+                                        delivery: null
+                                    });
+                                }}
+                                className="btn btn-lg btn-outline details-buy-now-btn"
+                            >
                                 <span>Buy Now with Express 1-Click Checkout &rarr;</span>
                             </Link>
                         </div>
@@ -418,39 +438,14 @@ const ProductDetails = () => {
                 </div>
             </section>
 
-            {/* =========================================================================
-                5. LOWER SECTION: TABS FILTER + DETAILED CONTENT + NARROW SIMILAR SIDEBAR
-                ========================================================================= */}
+            {/* Lower Section: Tabs Filter + Content + Sidebar */}
             <section className="details-bottom-section">
                 <div className="container">
                     <div className="details-bottom-layout-grid">
-                        {/* LEFT / MAIN CONTENT AREA */}
+                        {/* Main Content Column */}
                         <div className="details-main-content-col">
                             {/* Tab Navigation Filter Buttons */}
-                            {/* <div className="details-nav-tabs-bar" role="tablist" aria-label="Product Details Navigation">
-                                <button className="details-nav-tab-btn active" data-target="all" role="tab" aria-selected="true">
-                                    <span>📋 All Details</span>
-                                </button>
-                                <button className="details-nav-tab-btn" data-target="specs" role="tab" aria-selected="false">
-                                    <span>⚙️ Specifications</span>
-                                </button>
-                                <button className="details-nav-tab-btn" data-target="description" role="tab" aria-selected="false">
-                                    <span>📖 Description & Overview</span>
-                                </button>
-                                <button className="details-nav-tab-btn" data-target="reviews" role="tab" aria-selected="false">
-                                    <span>⭐ Customer Reviews ({product?.reviews.count})</span>
-                                </button>
-                                <button className="details-nav-tab-btn" data-target="faq" role="tab" aria-selected="false">
-                                    <span>💬 FAQ</span>
-                                </button>
-                            </div> */}
-
-                            {/* Tab Navigation Filter Buttons */}
-                            <div
-                                className="details-nav-tabs-bar"
-                                role="tablist"
-                                aria-label="Product Details Navigation"
-                            >
+                            <div className="details-nav-tabs-bar" role="tablist" aria-label="Product Details Navigation">
                                 <button
                                     className={`details-nav-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
                                     onClick={() => setActiveTab('all')}
@@ -459,7 +454,6 @@ const ProductDetails = () => {
                                 >
                                     <span>📋 All Details</span>
                                 </button>
-
                                 <button
                                     className={`details-nav-tab-btn ${activeTab === 'specs' ? 'active' : ''}`}
                                     onClick={() => setActiveTab('specs')}
@@ -468,25 +462,22 @@ const ProductDetails = () => {
                                 >
                                     <span>⚙️ Specifications</span>
                                 </button>
-
                                 <button
                                     className={`details-nav-tab-btn ${activeTab === 'description' ? 'active' : ''}`}
                                     onClick={() => setActiveTab('description')}
                                     role="tab"
                                     aria-selected={activeTab === 'description'}
                                 >
-                                    <span>📖 Description & Overview</span>
+                                    <span>📖 Description</span>
                                 </button>
-
                                 <button
                                     className={`details-nav-tab-btn ${activeTab === 'reviews' ? 'active' : ''}`}
                                     onClick={() => setActiveTab('reviews')}
                                     role="tab"
                                     aria-selected={activeTab === 'reviews'}
                                 >
-                                    <span>⭐ Customer Reviews ({product?.reviews.count})</span>
+                                    <span>⭐ Customer Reviews ({(product?.review || product?.reviews)?.count || 0})</span>
                                 </button>
-
                                 <button
                                     className={`details-nav-tab-btn ${activeTab === 'faq' ? 'active' : ''}`}
                                     onClick={() => setActiveTab('faq')}
@@ -497,34 +488,14 @@ const ProductDetails = () => {
                                 </button>
                             </div>
 
-
-
-
                             <div className="details-tabs-content-wrapper">
-
-                                {/* SPECIFICATIONS */}
+                                {/* Specifications */}
                                 {(activeTab === 'all' || activeTab === 'specs') && (
-                                    <div
-                                        className="details-tab-pane"
-                                        id="tab-pane-specs"
-                                        data-tab="specs"
-                                    >
-                                        <div
-                                            className="home-section-header"
-                                            style={{ marginBottom: 'var(--space-4)' }}
-                                        >
-                                            <div>
-                                                <span className="home-section-eyebrow">
-                                                    COMPREHENSIVE HARDWARE DATA
-                                                </span>
-
-                                                <h2
-                                                    className="home-section-title"
-                                                    style={{ fontSize: '1.4rem' }}
-                                                >
-                                                    Technical Specifications
-                                                </h2>
-                                            </div>
+                                    <div className="details-tab-pane" id="tab-pane-specs" data-tab="specs">
+                                        <div className="home-section-header" style={{ marginBottom: 'var(--space-4)' }}>
+                                            <h2 className="home-section-title" style={{ fontSize: '1.4rem' }}>
+                                                Technical Specifications
+                                            </h2>
                                         </div>
 
                                         <div className="details-specs-table-wrapper">
@@ -533,20 +504,12 @@ const ProductDetails = () => {
                                                     {product?.specs.map((spec, index) => (
                                                         <React.Fragment key={index}>
                                                             <tr className="details-spec-category">
-                                                                <th colSpan="2">
-                                                                    {spec.category}
-                                                                </th>
+                                                                <th colSpan="2">{spec.category}</th>
                                                             </tr>
-
                                                             {spec.rows.map((row, rIndex) => (
                                                                 <tr key={rIndex}>
-                                                                    <td className="details-spec-name">
-                                                                        {row.name}
-                                                                    </td>
-
-                                                                    <td className="details-spec-val">
-                                                                        {row.value}
-                                                                    </td>
+                                                                    <td className="details-spec-name">{row.name}</td>
+                                                                    <td className="details-spec-val">{row.value}</td>
                                                                 </tr>
                                                             ))}
                                                         </React.Fragment>
@@ -557,215 +520,181 @@ const ProductDetails = () => {
                                     </div>
                                 )}
 
-                                {/* DESCRIPTION */}
+                                {/* Description */}
                                 {(activeTab === 'all' || activeTab === 'description') && (
-                                    <div
-                                        className="details-tab-pane"
-                                        id="tab-pane-description"
-                                        data-tab="description"
-                                    >
-                                        <div
-                                            className="home-section-header"
-                                            style={{ marginBottom: 'var(--space-4)' }}
-                                        >
-                                            <div>
-                                                <span className="home-section-eyebrow">
-                                                    ENGINEERING & OVERVIEW
-                                                </span>
-
-                                                <h2
-                                                    className="home-section-title"
-                                                    style={{ fontSize: '1.4rem' }}
-                                                >
-                                                    Product Overview & Box Contents
-                                                </h2>
-                                            </div>
+                                    <div className="details-tab-pane" id="tab-pane-description" data-tab="description">
+                                        <div className="home-section-header" style={{ marginBottom: 'var(--space-4)' }}>
+                                            <h2 className="home-section-title" style={{ fontSize: '1.4rem' }}>
+                                                Product Description
+                                            </h2>
                                         </div>
 
                                         <div className="details-overview-box">
                                             <div className="details-overview-grid">
-
                                                 <div className="details-overview-text">
                                                     <h3 className="details-section-heading">
                                                         {product?.description.heading}
                                                     </h3>
 
-                                                    {product?.description.paragraphs.map(
-                                                        (paragraph, index) => (
-                                                            <p key={index}>{paragraph}</p>
-                                                        )
-                                                    )}
+                                                    {product?.description.paragraphs.map((paragraph, index) => (
+                                                        <p key={index}>{paragraph}</p>
+                                                    ))}
 
-                                                    <h4
-                                                        style={{
-                                                            marginTop: 'var(--space-5)',
-                                                            fontSize: '1.05rem',
-                                                            fontWeight: '700'
-                                                        }}
-                                                    >
+                                                    <h4 style={{ marginTop: 'var(--space-5)', fontSize: '1.05rem', fontWeight: '700' }}>
                                                         What's in the Box
                                                     </h4>
-
                                                     <ul className="details-box-list">
-                                                        {product?.description.boxContents.map(
-                                                            (content, index) => (
-                                                                <li key={index}>{content}</li>
-                                                            )
-                                                        )}
+                                                        {product?.description.boxContents.map((content, index) => (
+                                                            <li key={index}>{content}</li>
+                                                        ))}
                                                     </ul>
                                                 </div>
 
                                                 <div className="details-overview-visual">
                                                     <div className="details-box-card">
-                                                        <h4
-                                                            style={{
-                                                                fontSize: '0.95rem',
-                                                                fontWeight: '700',
-                                                                color: 'var(--color-text-primary)',
-                                                                marginBottom: 'var(--space-3)'
-                                                            }}
-                                                        >
+                                                        <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: 'var(--color-text-primary)', marginBottom: 'var(--space-3)' }}>
                                                             Verified Clearance & Compatibility
                                                         </h4>
-
                                                         <div className="details-compat-check-list">
-                                                            {product?.compatibilityChecks.map(
-                                                                (compatibility, index) => (
-                                                                    <div
-                                                                        key={index}
-                                                                        className={`compat-check-item ${compatibility.icon}`}
-                                                                    >
-                                                                        <strong>
-                                                                            {compatibility.text}
-                                                                        </strong>
-                                                                    </div>
-                                                                )
-                                                            )}
+                                                            {product?.compatibilityChecks.map((compatibility, index) => (
+                                                                <div key={index} className={`compat-check-item ${compatibility.icon}`}>
+                                                                    <strong>{compatibility.text}</strong>
+                                                                </div>
+                                                            ))}
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </div>
                                         </div>
                                     </div>
                                 )}
 
-                                {/* REVIEWS */}
+                                {/* Reviews */}
                                 {(activeTab === 'all' || activeTab === 'reviews') && (
-                                    <div
-                                        className="details-tab-pane"
-                                        id="tab-pane-reviews"
-                                        data-tab="reviews"
-                                    >
-                                        <div
-                                            className="home-section-header"
-                                            style={{ marginBottom: 'var(--space-4)' }}
-                                        >
-                                            <div>
-                                                <span className="home-section-eyebrow">
-                                                    VERIFIED BUILDER FEEDBACK
-                                                </span>
-
-                                                <h2
-                                                    className="home-section-title"
-                                                    style={{ fontSize: '1.4rem' }}
-                                                >
-                                                    Customer Reviews & Benchmarks
-                                                </h2>
-                                            </div>
-
-                                            <button className="btn btn-outline">
-                                                Write a Review
+                                    <div className="details-tab-pane" id="tab-pane-reviews" data-tab="reviews">
+                                        <div className="home-section-header" style={{ marginBottom: 'var(--space-4)' }}>
+                                            <h2 className="home-section-title" style={{ fontSize: '1.4rem' }}>
+                                                Customer Reviews & Benchmarks
+                                            </h2>
+                                            <button
+                                                className={`btn ${showWriteReview ? 'btn-secondary' : 'btn-outline'}`}
+                                                onClick={() => setShowWriteReview(!showWriteReview)}
+                                            >
+                                                {showWriteReview ? 'Hide Review' : 'Write a Review'}
                                             </button>
                                         </div>
 
                                         <div className="details-reviews-summary-grid">
-
                                             <div className="details-reviews-score-box">
-                                                <div className="details-score-number">
-                                                    {product?.reviews.score}
-                                                </div>
-
-                                                <div
-                                                    className="star-rating"
-                                                    style={{
-                                                        fontSize: '1.35rem',
-                                                        marginBottom: '4px'
-                                                    }}
-                                                >
+                                                <div className="details-score-number">{(product?.review || product?.reviews)?.score}</div>
+                                                <div className="star-rating" style={{ fontSize: '1.35rem', marginBottom: '4px' }}>
                                                     ★★★★★
                                                 </div>
-
                                                 <div className="details-score-count">
-                                                    Based on {product?.reviews.count} verified purchases
-                                                </div>
-
-                                                <div className="details-recommend-rate">
-                                                    {product?.reviews.recommendRate}% of customers
-                                                    recommend this product
+                                                    Based on {(product?.review || product?.reviews)?.count} verified purchases
                                                 </div>
                                             </div>
 
                                             <div className="details-rating-bars">
-                                                {product?.reviews.bars.map((bar, index) => (
-                                                    <div
-                                                        key={index}
-                                                        className="details-bar-row"
-                                                    >
-                                                        <span>{bar.stars} Stars</span>
-
-                                                        <div className="details-bar-track">
-                                                            <div
-                                                                className="details-bar-fill"
-                                                                style={{
-                                                                    width: `${bar.percentage}%`
-                                                                }}
-                                                            />
+                                                {(product?.review || product?.reviews)?.bars.map((bar, index) => {
+                                                    const totalCount = (product?.review || product?.reviews)?.count || 1;
+                                                    const percentage = bar.percentage !== undefined ? bar.percentage : Math.round((bar.count / totalCount) * 100);
+                                                    return (
+                                                        <div key={index} className="details-bar-row">
+                                                            <span>{bar.stars} Stars</span>
+                                                            <div className="details-bar-track">
+                                                                <div className="details-bar-fill" style={{ width: `${percentage}%` }} />
+                                                            </div>
+                                                            <span>{bar.count !== undefined ? bar.count : `${percentage}%`}</span>
                                                         </div>
-
-                                                        <span>{bar.percentage}%</span>
-                                                    </div>
-                                                ))}
+                                                    );
+                                                })}
                                             </div>
-
                                         </div>
 
+                                        {/* Write a Review Form */}
+                                        {showWriteReview && (
+                                            <div className="details-write-review-card">
+                                                <h4 className="details-form-heading">Write a Review</h4>
+
+                                                <div className="details-form-row">
+                                                    <label className="details-form-label">Rating:</label>
+                                                    <div className="details-star-buttons" role="radiogroup" aria-label="Select star rating">
+                                                        {[1, 2, 3, 4, 5].map((star) => (
+                                                            <button
+                                                                key={star}
+                                                                type="button"
+                                                                className={`details-star-btn ${star <= (hoverStars || selectedStars) ? 'active' : ''}`}
+                                                                onClick={() => setSelectedStars(star)}
+                                                                onMouseEnter={() => setHoverStars(star)}
+                                                                onMouseLeave={() => setHoverStars(0)}
+                                                                aria-label={`${star} star${star > 1 ? 's' : ''}`}
+                                                            >
+                                                                ★
+                                                            </button>
+                                                        ))}
+                                                        <span className="details-star-count-label">
+                                                            ({selectedStars} of 5 Stars)
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div className="details-form-row">
+                                                    <label className="details-form-label" htmlFor="review-title-input">
+                                                        Review Title:
+                                                    </label>
+                                                    <input
+                                                        id="review-title-input"
+                                                        type="text"
+                                                        className="details-form-input"
+                                                        placeholder="e.g., Exceptional speed and whisper quiet thermals"
+                                                        value={reviewTitle}
+                                                        onChange={(e) => setReviewTitle(e.target.value)}
+                                                    />
+                                                </div>
+
+                                                <div className="details-form-row details-form-row-textarea">
+                                                    <label className="details-form-label" htmlFor="review-desc-input">
+                                                        Review Description:
+                                                    </label>
+                                                    <textarea
+                                                        id="review-desc-input"
+                                                        className="details-form-textarea"
+                                                        rows="4"
+                                                        placeholder="Write your review here..."
+                                                        value={reviewDesc}
+                                                        onChange={(e) => setReviewDesc(e.target.value)}
+                                                    />
+                                                </div>
+
+                                                <div className="details-form-actions details-form-actions-aligned">
+                                                    <button type="button" className="btn btn-primary btn-sm" onClick={handleReviewSubmit}>
+                                                        Submit Review
+                                                    </button>
+                                                    <button type="button" className="btn btn-outline btn-sm" onClick={() => setShowWriteReview(false)}>
+                                                        Cancel
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )}
+
                                         <div className="details-reviews-list">
-                                            {product?.reviews.list.map((review, index) => (
-                                                <div
-                                                    key={index}
-                                                    className="details-review-card"
-                                                >
+                                            {(product?.review || product?.reviews)?.list.map((review, index) => (
+                                                <div key={review.id || index} id={review.id ? `review-${review.id}` : undefined} className="details-review-card">
                                                     <div className="details-review-header">
                                                         <div>
                                                             <div className="star-rating">
-                                                                ★★★★★
+                                                                {'★'.repeat(review.stars || 5)}{'☆'.repeat(5 - (review.stars || 5))}
                                                             </div>
-
-                                                            <h4 className="details-review-title">
-                                                                {review.title}
-                                                            </h4>
+                                                            <h4 className="details-review-title">{review.title}</h4>
                                                         </div>
-
-                                                        <span className="details-review-date">
-                                                            {review.date}
-                                                        </span>
+                                                        <span className="details-review-date">{review.date}</span>
                                                     </div>
 
-                                                    <p className="details-review-body">
-                                                        {review.body}
-                                                    </p>
+                                                    <p className="details-review-body">{review.description || review.body}</p>
 
                                                     <div className="details-reviewer-meta">
-                                                        <strong>{review.reviewer}</strong>
-
-                                                        <span className="home-verified-check">
-                                                            ✓ Verified Purchase
-                                                        </span>
-
-                                                        <span className="details-helpful-count">
-                                                            Helpful ({review.helpful})
-                                                        </span>
+                                                        <strong>{review.reviewerName || review.reviewer}</strong>
                                                     </div>
                                                 </div>
                                             ))}
@@ -775,43 +704,50 @@ const ProductDetails = () => {
 
                                 {/* FAQ */}
                                 {(activeTab === 'all' || activeTab === 'faq') && (
-                                    <div
-                                        className="details-tab-pane"
-                                        id="tab-pane-faq"
-                                        data-tab="faq"
-                                    >
-                                        <div
-                                            className="home-section-header"
-                                            style={{ marginBottom: 'var(--space-4)' }}
-                                        >
-                                            <div>
-                                                <span className="home-section-eyebrow">
-                                                    COMMUNITY HARDWARE QUESTIONS
-                                                </span>
-
-                                                <h2
-                                                    className="home-section-title"
-                                                    style={{ fontSize: '1.4rem' }}
-                                                >
-                                                    Frequently Asked Questions
-                                                </h2>
-                                            </div>
-
-                                            <button className="btn btn-outline">
-                                                Ask a Question
+                                    <div className="details-tab-pane" id="tab-pane-faq" data-tab="faq">
+                                        <div className="home-section-header" style={{ marginBottom: 'var(--space-4)' }}>
+                                            <h2 className="home-section-title" style={{ fontSize: '1.4rem' }}>
+                                                Frequently Asked Questions
+                                            </h2>
+                                            <button
+                                                className={`btn ${showAskQuestion ? 'btn-secondary' : 'btn-outline'}`}
+                                                onClick={() => setShowAskQuestion(!showAskQuestion)}
+                                            >
+                                                {showAskQuestion ? 'Hide Question' : 'Ask a Question'}
                                             </button>
                                         </div>
 
+                                        {/* Ask a Question Form */}
+                                        {showAskQuestion && (
+                                            <div className="details-ask-question-card">
+                                                <h4 className="details-form-heading">Ask a Question</h4>
+                                                <div className="details-form-field">
+                                                    <textarea
+                                                        className="details-form-textarea"
+                                                        rows="3"
+                                                        placeholder="Ask your question here..."
+                                                        value={faqQuestion}
+                                                        onChange={(e) => setFaqQuestion(e.target.value)}
+                                                    />
+                                                </div>
+
+                                                <div className="details-form-actions">
+                                                    <button type="button" className="btn btn-primary btn-sm" onClick={handleFaqSubmit}>
+                                                        Submit Question
+                                                    </button>
+                                                    <button type="button" className="btn btn-outline btn-sm" onClick={() => setShowAskQuestion(false)}>
+                                                        Cancel
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )}
+
                                         <div className="details-qa-list">
                                             {product?.faq.map((faq, index) => (
-                                                <div
-                                                    key={index}
-                                                    className="details-qa-item"
-                                                >
+                                                <div key={index} className="details-qa-item">
                                                     <div className="details-qa-q">
                                                         <strong>Q:</strong> {faq.q}
                                                     </div>
-
                                                     <div className="details-qa-a">
                                                         <strong>A:</strong> {faq.a}
                                                     </div>
@@ -820,103 +756,52 @@ const ProductDetails = () => {
                                         </div>
                                     </div>
                                 )}
-
                             </div>
-
-
-
-
-                            {/* Tab Content Wrapper */}
-
                         </div>
 
-                        {/* RIGHT COLUMN: NARROW VERTICAL BLOCK OF SIMILAR PRODUCTS */}
-                        {/* <aside className="details-similar-sidebar-col" aria-label="Similar Hardware">
+                        {/* Right Column: Similar Products Sidebar */}
+                        <aside className="details-similar-sidebar-col" aria-label="Similar Hardware">
                             <div className="details-similar-sidebar-card">
                                 <div className="details-similar-header">
                                     <div>
                                         <span className="details-similar-eyebrow">MATCHING GEAR</span>
                                         <h3 className="details-similar-title">Similar Products</h3>
                                     </div>
-                                    <a href="products.html?category=graphics-cards" className="details-similar-view-all">All GPUs &rarr;</a>
+                                    <Link to="/shop" className="details-similar-view-all">All Products &rarr;</Link>
                                 </div>
+
                                 <div className="details-similar-list">
-                                    
-                                    {product?.similarProducts.map((product, index) => (
-                                        <div key={index} className="similar-product-card">
-                                            <img src={product?.image} alt={product?.title} className="similar-product-thumb" />
+                                    {similarProducts.map((similarItem, index) => (
+                                        <div key={similarItem.id || index} className="similar-product-card">
+                                            <img src={similarItem.mainImage} alt={similarItem.title} className="similar-product-thumb" />
                                             <div className="similar-product-details">
-                                                <span className="similar-product-brand">{product?.brand}</span>
-                                                <h4 className="similar-product-title" title={product?.title}>{product?.title}</h4>
-                                                <span className="similar-product-spec">{product?.spec}</span>
+                                                <span className="similar-product-brand">{similarItem.brandPill}</span>
+                                                <h4 className="similar-product-title" title={similarItem.title}>{similarItem.title}</h4>
+
+                                                <span className="similar-product-spec">
+                                                    {similarItem.cardSpecs?.length > 0
+                                                        ? similarItem.cardSpecs[0].name
+                                                        : 'Standard Specs'}
+                                                </span>
+
                                                 <div className="similar-product-bottom">
-                                                    <span className="similar-product-price">${product?.price.toFixed(2)}</span>
-                                                    <button className="similar-add-btn" data-product-id={product?.id} data-product-title={product?.title}>Add</button>
+                                                    <span className="similar-product-price">${similarItem.currentPrice?.toFixed(2)}</span>
+                                                    <button
+                                                        className="similar-add-btn"
+                                                        onClick={() => navigate(`/product/${similarItem.id}`)}
+                                                    >
+                                                        View
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             </div>
-                        </aside> */}
+                        </aside>
                     </div>
                 </div>
             </section>
-
-            {/* =========================================================================
-                6. FREQUENTLY BOUGHT TOGETHER (CROSS-SELLING BUNDLE)
-                ========================================================================= */}
-            {/* <section className="details-bundle-section">
-                <div className="container">
-                    <div className="details-bundle-card">
-                        <div className="home-section-header" style={{ marginBottom: 'var(--space-4)' }}>
-                            <div>
-                                <span className="home-section-eyebrow">RECOMMENDED BUILD BUNDLE</span>
-                                <h3 className="home-section-title" style={{ fontSize: '1.35rem' }}>Frequently Bought Together</h3>
-                            </div>
-                        </div>
-                        <div className="details-bundle-grid">
-                            
-                            <div className="details-bundle-items">
-                                {product?.bundle.items.map((item, index) => (
-                                    <div key={index} className="details-bundle-item">
-                                        <img src={item.image} alt={item.name} />
-                                        <div>
-                                            <strong>{item.name}</strong>
-                                            <div style={{ color: 'var(--color-accent)', fontWeight: '700' }}>${item.price.toFixed(2)}</div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            
-                            <div className="details-bundle-cta">
-                                <div className="details-bundle-total-label">Combined Bundle Price:</div>
-                                <div className="details-bundle-total-price">{`$${product?.bundle.totalPrice.toFixed(2)}`}</div>
-                                <div className="details-bundle-savings">{product?.bundle.savings}</div>
-                                <button className="btn btn-primary btn-block" style={{ marginTop: 'var(--space-3)' }} >
-                                    {`Add All ${product?.bundle.items.length} to Cart`}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
-
-            {/* =========================================================================
-                7. BUYING GUIDE LINK BANNER
-                ========================================================================= */}
-            {/* <section className="details-guide-banner-section">
-                <div className="container">
-                    <div className="details-guide-banner">
-                        <div>
-                            <span className="home-section-eyebrow" style={{ color: '#a5b4fc' }}>{product?.guideBanner.eyebrow}</span>
-                            <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#ffffff', margin: '4px 0' }}>{product?.guideBanner.title}</h3>
-                            <p style={{ fontSize: '0.85rem', color: '#cbd5e1', margin: '0' }}>{product?.guideBanner.text}</p>
-                        </div>
-                        <a href={product?.guideBanner.link} className="btn btn-secondary">Read GPU Guide &rarr;</a>
-                    </div>
-                </div>
-            </section> */}
         </main>
     );
 };

@@ -3,13 +3,12 @@ import HomeRecommandProduct from '../HomeRecommandProduct/HomeRecommandProduct';
 import ProductCard from '../../ProductCard/ProductCard';
 
 const HomeRecommand = () => {
-    const prodcutsData = ["lap-001", "lap-002", "lap-003", "lap-004"];
+    const prodcutsData = ['lap-001', 'lap-002', 'lap-003', 'lap-004'];
 
     return (
         <section className="home-section" aria-label="Recommended Hardware">
             <div className="container">
                 <div className="home-section-box">
-
                     <div className="home-section-header">
                         <div>
                             <h2 className="home-section-title">Recommended For You</h2>
@@ -19,13 +18,13 @@ const HomeRecommand = () => {
                     </div>
 
                     <div className="home-product-grid">
-                        {prodcutsData.map(productID => (<ProductCard key={productID} productId={productID} block='homeRecommanded'></ProductCard>))}
+                        {prodcutsData.map((productID) => (
+                            <ProductCard key={productID} productId={productID} block="homeRecommanded" />
+                        ))}
                     </div>
-
                 </div>
             </div>
         </section>
-
     );
 };
 

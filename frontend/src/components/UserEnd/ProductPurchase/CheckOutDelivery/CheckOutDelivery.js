@@ -1,94 +1,60 @@
-
 import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import './CheckOutDelivery.css';
-import { Link, useLocation } from 'react-router-dom';
 
-import { getProductDataByI, getProductDataById, getUserData} from '../../../../api/apiManager';
-
+import { getProductDataById, getUserData, addShippingAddress } from '../../../../api/apiManager';
+import useAuth from '../../Authentication/Core/useAuth';
+import { useCheckout } from '../CheckoutContext/CheckoutContext';
+import { BANGLADESH_DISTRICTS } from '../../../../data/bangladeshDistricts';
 
 const CheckOutDelivery = () => {
+    const { user } = useAuth();
+    const user_id = user?.uid;
+    const navigate = useNavigate();
 
-    const user_id = 'usr_998811223';
+    const { checkout, setCheckout } = useCheckout();
+    const checkoutItems = checkout.checkoutItems;
+    const checkoutSource = checkout.source;
 
-    const location = useLocation();
-
-    /*
-        checkoutItems comes from either:
-
-        Cart:
-        [
-            {
-                id,
-                quantity,
-                variant
-            },
-            ...
-        ]
-
-        OR Product Details:
-        [
-            {
-                id,
-                quantity,
-                variant
-            }
-        ]
-    */
-    const requestedItems = location.state?.checkoutItems || [];
-
-    const checkoutSource = location.state?.source || 'cart';
-
-
-    const [checkoutItems, setCheckoutItems] = useState([]);
-
+    const [checkout1Items, setCheckout1Items] = useState([]);
     const [addresses, setAddresses] = useState([]);
     const [selectedAddressId, setSelectedAddressId] = useState('');
-
-    const [shippingMethod, setShippingMethod] = useState('standard');
-
     const [isNewAddressOpen, setIsNewAddressOpen] = useState(false);
+    const [shippingMethod, setShippingMethod] = useState(
+        checkout.delivery?.name
+            ? Object.keys({
+                standard: { name: 'Standard Carbon-Neutral Delivery', price: 0 },
+                express: { name: 'Express Priority Air (Recommended for GPUs)', price: 14.99 },
+                sameday: { name: 'Same-Day Priority Courier (Bay Area Only)', price: 24.99 }
+            }).find(key => ({
+                standard: 'Standard Carbon-Neutral Delivery',
+                express: 'Express Priority Air (Recommended for GPUs)',
+                sameday: 'Same-Day Priority Courier (Bay Area Only)'
+            })[key] === checkout.delivery.name) || 'standard'
+            : 'standard'
+    );
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-
-    /*
-        Load products + user addresses
-    */
     useEffect(() => {
-
         const loadCheckoutData = async () => {
-
             setLoading(true);
             setError('');
 
-            if (requestedItems.length === 0) {
+            if (checkoutItems.length === 0) {
                 setError('No items selected for checkout.');
                 setLoading(false);
                 return;
             }
 
             try {
-
-                /*
-                    Fetch all product data.
-
-                    We only received:
-                    id + quantity + variant
-
-                    Product information comes from the server.
-                */
                 const productResults = await Promise.all(
-                    requestedItems.map(async (item) => {
-
-                        const productResult = await getProductDataById(
-                            item.id
-                        );
-
+                    checkoutItems.map(async (item) => {
+                        const productResult = await getProductDataById(item.id);
                         if (!productResult.success) {
                             return null;
                         }
-
                         return {
                             ...item,
                             product: productResult.product
@@ -96,1201 +62,651 @@ const CheckOutDelivery = () => {
                     })
                 );
 
-
-                const validItems = productResults.filter(
-                    item => item !== null
-                );
-
-
+                const validItems = productResults.filter(item => item !== null);
                 if (validItems.length === 0) {
                     setError('Unable to load checkout products.');
                     setLoading(false);
                     return;
                 }
 
-
-                /*
-                    Fetch user's saved addresses.
-                */
                 const userResult = await getUserData(user_id);
-
                 if (!userResult.success) {
                     setError(userResult.error);
                     setLoading(false);
                     return;
                 }
 
-
                 const userAddresses = userResult.user?.addresses || [];
-
-                setCheckoutItems(validItems);
+                setCheckout1Items(validItems);
                 setAddresses(userAddresses);
 
+                const savedAddress = checkout.address;
+                if (savedAddress) {
+                    const matchingAddress = userAddresses.find(address => (
+                        address.recipientName === savedAddress.name &&
+                        address.phone === savedAddress.phone &&
+                        address.street === savedAddress.street &&
+                        (address.apartment || '') === (savedAddress.apartment || '') &&
+                        address.city === savedAddress.city &&
+                        address.zipCode === savedAddress.postal
+                    ));
 
-                /*
-                    Automatically select the default address.
-                */
-                const defaultAddress = userAddresses.find(
-                    address => address.isDefault
-                );
-
-                if (defaultAddress) {
-                    setSelectedAddressId(defaultAddress.id);
-                } else if (userAddresses.length > 0) {
-                    setSelectedAddressId(userAddresses[0].id);
+                    if (matchingAddress) {
+                        setSelectedAddressId(matchingAddress.id);
+                    }
+                } else {
+                    const defaultAddress = userAddresses.find(address => address.isDefault);
+                    if (defaultAddress) {
+                        setSelectedAddressId(defaultAddress.id);
+                    } else if (userAddresses.length > 0) {
+                        setSelectedAddressId(userAddresses[0].id);
+                    }
                 }
-
-
             } catch (error) {
-
                 console.error(error);
                 setError('Unable to load checkout information.');
-
             } finally {
-
                 setLoading(false);
-
             }
         };
 
+        if (user_id) {
+            loadCheckoutData();
+        }
+    }, [checkoutItems, checkout.address, user_id]);
 
-        loadCheckoutData();
+    const selectedAddress = addresses.find(address => address.id === selectedAddressId);
 
-    }, [location.state]);
-
-
-    /*
-        Find selected address.
-    */
-    const selectedAddress = addresses.find(
-        address => address.id === selectedAddressId
-    );
-
-
-    /*
-        Shipping methods.
-    */
     const shippingMethods = {
         standard: {
             name: 'Standard Carbon-Neutral Delivery',
-            description:
-                'Delivered in 3–5 business days via FedEx Ground with full transit insurance.',
-            estimated:
-                'Estimated Delivery: Sep 2 – Sep 4, 2026',
+            description: 'Delivered in 3–5 business days via FedEx Ground with full transit insurance.',
+            estimated: 'Estimated Delivery: Sep 2 – Sep 4, 2026',
             price: 0
         },
-
         express: {
             name: 'Express Priority Air (Recommended for GPUs)',
-            description:
-                'Delivered in 1–2 business days with signature requirement and tamper-evident seal.',
-            estimated:
-                'Estimated Delivery: Aug 30 – Aug 31, 2026',
+            description: 'Delivered in 1–2 business days with signature requirement and tamper-evident seal.',
+            estimated: 'Estimated Delivery: Aug 30 – Aug 31, 2026',
             price: 14.99
         },
-
         sameday: {
             name: 'Same-Day Priority Courier (Bay Area Only)',
-            description:
-                'Guaranteed direct delivery within 6 hours from our local distribution hub.',
-            estimated:
-                'Estimated Delivery: Today by 7:00 PM',
+            description: 'Guaranteed direct delivery within 6 hours from our local distribution hub.',
+            estimated: 'Estimated Delivery: Today by 7:00 PM',
             price: 24.99
         }
     };
 
-
-    /*
-        Calculate price for one checkout item.
-
-        Base product price
-        +
-        selected variant modifiers
-    */
     const getItemPrice = (item) => {
-
-        const basePrice =
-            Number(item.product?.price?.current) || 0;
-
+        const basePrice = Number(item.product?.price?.current) || 0;
         const variantPrice = (item.variant || []).reduce(
-            (total, variant) =>
-                total + (Number(variant.priceModifier) || 0),
-            0
+            (total, variant) => total + (Number(variant.priceModifier) || 0), 0
         );
-
         return basePrice + variantPrice;
     };
 
-
-    /*
-        Calculate checkout subtotal.
-    */
-    const subtotal = checkoutItems.reduce(
-        (total, item) => {
-
-            const itemPrice = getItemPrice(item);
-
-            return total + (itemPrice * item.quantity);
-
-        },
-        0
-    );
-
+    const subtotal = checkout1Items.reduce((total, item) => {
+        const itemPrice = getItemPrice(item);
+        return total + (itemPrice * item.quantity);
+    }, 0);
 
     const selectedShipping = shippingMethods[shippingMethod];
-
     const shippingPrice = selectedShipping.price;
-
     const total = subtotal + shippingPrice;
 
+    const [isSavingNewAddr, setIsSavingNewAddr] = useState(false);
+    const [newAddrError, setNewAddrError] = useState('');
+    const [newAddrLabel, setNewAddrLabel] = useState('Home');
 
-    /*
-        Continue to Review Order.
+    const handleSaveNewAddress = async (e) => {
+        e.preventDefault();
+        setNewAddrError('');
+        setIsSavingNewAddr(true);
 
-        Everything needed by the next checkout page is passed
-        through router state.
-    */
-    const reviewState = {
-        checkoutItems,
-        selectedAddressId,
-        selectedAddress,
-        shippingMethod,
-        shippingPrice,
-        subtotal,
-        total,
-        source: checkoutSource
+        const form = e.currentTarget;
+        const apt = form.apartment.value.trim();
+        const street = form.street.value.trim();
+        const villageArea = form.villageArea.value.trim();
+        const thana = form.thana.value.trim();
+        const postalCode = form.postalCode.value.trim();
+        const district = form.district.value;
+
+        const payload = {
+            label: newAddrLabel || 'Home',
+            recipientName: form.recipientName.value.trim(),
+            phone: form.phone.value.trim(),
+            apartment: apt,
+            suite: apt,
+            street: street,
+            villageArea: villageArea,
+            city: villageArea,
+            thana: thana,
+            state: thana,
+            postalCode: postalCode,
+            zipCode: postalCode,
+            postal: postalCode,
+            district: district,
+            country: 'Bangladesh',
+            isDefault: Boolean(form.isDefault?.checked)
+        };
+
+        if (!user_id) {
+            const guestAddr = { ...payload, id: `addr_${Date.now()}` };
+            setAddresses(prev => [guestAddr, ...prev]);
+            setSelectedAddressId(guestAddr.id);
+            setIsNewAddressOpen(false);
+            setIsSavingNewAddr(false);
+            return;
+        }
+
+        const result = await addShippingAddress(user_id, payload);
+        setIsSavingNewAddr(false);
+
+        if (result.success) {
+            const updatedAddresses = result.user?.addresses || [];
+            setAddresses(updatedAddresses);
+            const created = result.address || updatedAddresses[updatedAddresses.length - 1];
+            if (created?.id) {
+                setSelectedAddressId(created.id);
+            }
+            setIsNewAddressOpen(false);
+        } else {
+            setNewAddrError(result.error || 'Failed to save address. Please try again.');
+        }
     };
 
+    const handleContinueToReview = () => {
+        if (!selectedAddress) {
+            setError('Please select a shipping address.');
+            return;
+        }
+
+        const addressData = {
+            name: selectedAddress.recipientName,
+            recipientName: selectedAddress.recipientName,
+            phone: selectedAddress.phone,
+            apartment: selectedAddress.apartment || selectedAddress.suite || '',
+            suite: selectedAddress.apartment || selectedAddress.suite || '',
+            street: selectedAddress.street,
+            villageArea: selectedAddress.villageArea || selectedAddress.city || '',
+            city: selectedAddress.villageArea || selectedAddress.city || '',
+            thana: selectedAddress.thana || (selectedAddress.state && selectedAddress.state !== 'Bangladesh' ? selectedAddress.state : ''),
+            state: selectedAddress.thana || (selectedAddress.state && selectedAddress.state !== 'Bangladesh' ? selectedAddress.state : ''),
+            postalCode: selectedAddress.postalCode || selectedAddress.zipCode || selectedAddress.postal || '',
+            zipCode: selectedAddress.postalCode || selectedAddress.zipCode || selectedAddress.postal || '',
+            postal: selectedAddress.postalCode || selectedAddress.zipCode || selectedAddress.postal || '',
+            district: selectedAddress.district || (selectedAddress.country !== 'Bangladesh' ? selectedAddress.country : 'Dhaka'),
+            country: 'Bangladesh'
+        };
+
+        const deliveryData = {
+            name: selectedShipping.name,
+            price: selectedShipping.price
+        };
+
+        setCheckout({
+            source: checkoutSource,
+            checkoutItems: checkoutItems,
+            address: addressData,
+            delivery: deliveryData
+        });
+
+        navigate('/product-review');
+    };
 
     if (loading) {
-        return (
-            <div className="catalog-state-box">
-                Loading checkout...
-            </div>
-        );
+        return <div className="catalog-state-box">Loading checkout...</div>;
     }
-
-
     if (error) {
-        return (
-            <div className="catalog-state-box">
-                {error}
-            </div>
-        );
+        return <div className="catalog-state-box">{error}</div>;
     }
-
-
-    if (checkoutItems.length === 0) {
-        return (
-            <div className="catalog-state-box">
-                No items selected for checkout.
-            </div>
-        );
+    if (checkout1Items.length === 0) {
+        return <div className="catalog-state-box">No items selected for checkout.</div>;
     }
-
 
     return (
         <div>
-
             <main className="checkout-main-content">
-
                 <div className="container">
-
-                    {/* =========================================================
-                        CHECKOUT PROGRESS
-                    ========================================================== */}
-
                     <div className="checkout-progress-bar">
-
-                        <div
-                            className="checkout-progress-step active"
-                            id="prog-step-1"
-                        >
-                            <div className="checkout-step-circle">
-                                01
-                            </div>
+                        <div className="checkout-progress-step active" id="prog-step-1">
+                            <div className="checkout-step-circle">01</div>
                             <span>Delivery</span>
                         </div>
-
-                        <div className="checkout-progress-line"></div>
-
-                        <div
-                            className="checkout-progress-step"
-                            id="prog-step-2"
-                        >
-                            <div className="checkout-step-circle">
-                                02
-                            </div>
+                        <div className="checkout-progress-line" />
+                        <div className="checkout-progress-step" id="prog-step-2">
+                            <div className="checkout-step-circle">02</div>
                             <span>Review Order</span>
                         </div>
-
-                        <div className="checkout-progress-line"></div>
-
-                        <div
-                            className="checkout-progress-step"
-                            id="prog-step-3"
-                        >
-                            <div className="checkout-step-circle">
-                                03
-                            </div>
+                        <div className="checkout-progress-line" />
+                        <div className="checkout-progress-step" id="prog-step-3">
+                            <div className="checkout-step-circle">03</div>
                             <span>Payment</span>
                         </div>
-
-                        <div className="checkout-progress-line"></div>
-
-                        <div
-                            className="checkout-progress-step"
-                            id="prog-step-4"
-                        >
-                            <div className="checkout-step-circle">
-                                04
-                            </div>
+                        <div className="checkout-progress-line" />
+                        <div className="checkout-progress-step" id="prog-step-4">
+                            <div className="checkout-step-circle">04</div>
                             <span>Confirmation</span>
                         </div>
-
                     </div>
 
-
-                    {/* =========================================================
-                        CHECKOUT LAYOUT
-                    ========================================================== */}
-
                     <div className="checkout-layout-grid">
-
-
-                        {/* =====================================================
-                            LEFT COLUMN
-                        ====================================================== */}
-
                         <div className="checkout-steps-col">
-
-
-                            {/* =================================================
-                                SHIPPING ADDRESS
-                            ================================================== */}
-
-                            <section
-                                className="checkout-card-section"
-                                id="section-shipping-address"
-                            >
-
+                            <section className="checkout-card-section" id="section-shipping-address">
                                 <div className="checkout-section-title-row">
-
-                                    <div className="checkout-step-indicator">
-                                        1
-                                    </div>
-
-                                    <div>
-
-                                        <h1 className="checkout-section-heading">
-                                            Shipping Address
-                                        </h1>
-
-                                        <span className="checkout-section-hint">
-                                            Where should we deliver your computer hardware?
-                                        </span>
-
-                                    </div>
-
+                                    <div className="checkout-step-indicator">1</div>
+                                    <h1 className="checkout-section-heading">Shipping Address</h1>
                                 </div>
 
-
-                                {/* SAVED ADDRESSES */}
-
                                 {addresses.length > 0 ? (
-
-                                    <div
-                                        className="checkout-saved-addresses-grid"
-                                        id="checkout-saved-addresses"
-                                    >
-
+                                    <div className="checkout-saved-addresses-grid" id="checkout-saved-addresses">
                                         {addresses.map(address => {
-
-                                            const isSelected =
-                                                selectedAddressId === address.id;
-
+                                            const isSelected = selectedAddressId === address.id;
                                             return (
-
-                                                <label
-                                                    key={address.id}
-                                                    className={`checkout-addr-card ${isSelected ? 'selected' : ''}`}
-                                                    data-id={address.id}
-                                                >
-
+                                                <label key={address.id} className={`checkout-addr-card ${isSelected ? 'selected' : ''}`} data-id={address.id}>
                                                     <div className="checkout-addr-top">
-
                                                         <input
                                                             type="radio"
                                                             name="shipping-address-choice"
                                                             value={address.id}
                                                             checked={isSelected}
-                                                            onChange={() =>
-                                                                setSelectedAddressId(address.id)
-                                                            }
+                                                            onChange={() => setSelectedAddressId(address.id)}
                                                         />
-
-                                                        <span
-                                                            className={`badge ${
-                                                                address.isDefault
-                                                                    ? 'badge-accent'
-                                                                    : 'badge-primary'
-                                                            }`}
-                                                        >
+                                                        <span className={`badge ${address.isDefault ? 'badge-accent' : 'badge-primary'}`}>
                                                             {address.label}
                                                         </span>
-
                                                     </div>
 
-
-                                                    <strong className="checkout-addr-name">
-                                                        {address.recipientName}
-                                                    </strong>
-
-
-                                                    <span className="checkout-addr-phone">
-                                                        {address.phone}
-                                                    </span>
-
-
+                                                    <strong className="checkout-addr-name">{address.recipientName}</strong>
+                                                    <span className="checkout-addr-phone">{address.phone}</span>
                                                     <p className="checkout-addr-text">
-
-                                                        {address.street}
-
-                                                        <br />
-
-                                                        {address.city}, {address.state}{' '}
-
-                                                        {address.zipCode}
-
-                                                        <br />
-
-                                                        {address.country}
-
+                                                        {(address.apartment || address.suite) && (
+                                                            <span>{address.apartment || address.suite}<br /></span>
+                                                        )}
+                                                        <strong>{address.street}</strong><br />
+                                                        {[address.villageArea || address.city, address.thana ? `Thana: ${address.thana}` : (address.state && address.state !== 'Bangladesh' ? address.state : '')].filter(Boolean).join(', ')}<br />
+                                                        {[address.district || (address.country !== 'Bangladesh' ? address.country : 'Dhaka'), address.postalCode || address.zipCode || address.postal].filter(Boolean).join(' - ')}, Bangladesh
                                                     </p>
 
-
-                                                    <div
-                                                        className="checkout-addr-actions"
-                                                        style={{
-                                                            marginTop: '6px',
-                                                            display: 'flex',
-                                                            gap: '8px'
-                                                        }}
-                                                    >
-
+                                                    <div className="checkout-addr-actions" style={{ marginTop: '6px', display: 'flex', gap: '8px' }}>
                                                         <button
                                                             type="button"
                                                             className="btn btn-xs btn-outline"
-                                                            onClick={(e) => {
-                                                                e.preventDefault();
-                                                                setSelectedAddressId(address.id);
-                                                            }}
+                                                            onClick={(e) => { e.preventDefault(); setSelectedAddressId(address.id); }}
                                                         >
-                                                            Select
+                                                            {isSelected ? '✓ Selected' : 'Select'}
                                                         </button>
-
                                                     </div>
-
                                                 </label>
-
                                             );
-
                                         })}
-
                                     </div>
-
                                 ) : (
-
                                     <div className="catalog-state-box">
                                         No saved shipping addresses found.
                                     </div>
-
                                 )}
-
-
-                                {/* ADD NEW ADDRESS */}
 
                                 <button
                                     type="button"
                                     className="btn btn-sm btn-outline"
                                     id="btn-toggle-new-addr"
-                                    style={{
-                                        marginTop: 'var(--space-4)'
-                                    }}
-                                    onClick={() =>
-                                        setIsNewAddressOpen(
-                                            prev => !prev
-                                        )
-                                    }
+                                    style={{ marginTop: 'var(--space-4)' }}
+                                    onClick={() => setIsNewAddressOpen(prev => !prev)}
                                 >
-                                    <span>
-                                        {isNewAddressOpen
-                                            ? '− Close Address Form'
-                                            : '+ Add a New Address'
-                                        }
-                                    </span>
+                                    <span>{isNewAddressOpen ? '− Close Address Form' : '+ Add a New Address'}</span>
                                 </button>
 
-
-                                {/* NEW ADDRESS FORM */}
-
                                 {isNewAddressOpen && (
-
-                                    <div
-                                        className="checkout-new-addr-form"
-                                        id="checkout-new-addr-panel"
-                                    >
-
-                                        <h3 className="checkout-subheading">
+                                    <form className="checkout-new-addr-form" id="checkout-new-addr-panel" onSubmit={handleSaveNewAddress}>
+                                        <h3 className="checkout-subheading" style={{ marginBottom: 'var(--space-3)' }}>
                                             New Shipping Destination
                                         </h3>
 
+                                        {newAddrError && (
+                                            <div style={{ color: 'var(--color-error)', background: 'var(--color-error-bg)', padding: '8px 12px', borderRadius: 'var(--radius-sm)', marginBottom: 'var(--space-3)', fontSize: '0.8125rem' }}>
+                                                {newAddrError}
+                                            </div>
+                                        )}
+
                                         <div className="checkout-form-row">
-
                                             <div className="form-group">
-
-                                                <label
-                                                    className="form-label"
-                                                    htmlFor="new-ship-name"
-                                                >
-                                                    Recipient Full Name *
-                                                </label>
-
+                                                <label className="form-label">Recipient Full Name *</label>
                                                 <input
+                                                    name="recipientName"
                                                     type="text"
-                                                    id="new-ship-name"
                                                     className="input"
                                                     placeholder="e.g. Alexander Rahman"
+                                                    required
                                                 />
-
                                             </div>
 
-
                                             <div className="form-group">
-
-                                                <label
-                                                    className="form-label"
-                                                    htmlFor="new-ship-phone"
-                                                >
-                                                    Mobile Phone Number *
-                                                </label>
-
+                                                <label className="form-label">Mobile Phone Number *</label>
                                                 <input
+                                                    name="phone"
                                                     type="tel"
-                                                    id="new-ship-phone"
                                                     className="input"
                                                     placeholder="+880 1XXX XXXXXX"
+                                                    required
                                                 />
-
                                             </div>
-
                                         </div>
 
+                                        <div className="checkout-form-row single-col">
+                                            <div className="form-group">
+                                                <label className="form-label">Apartment, Unit (Optional)</label>
+                                                <input
+                                                    name="apartment"
+                                                    type="text"
+                                                    className="input"
+                                                    placeholder="e.g. Apt 4B, Flat 3A, Level 2, Holding 15"
+                                                />
+                                            </div>
+                                        </div>
 
-                                        <div className="form-group">
+                                        <div className="checkout-form-row single-col">
+                                            <div className="form-group">
+                                                <label className="form-label">Street Address *</label>
+                                                <input
+                                                    name="street"
+                                                    type="text"
+                                                    className="input"
+                                                    placeholder="e.g. Road 12, House 45 / Main Avenue"
+                                                    required
+                                                />
+                                            </div>
+                                        </div>
 
-                                            <label
-                                                className="form-label"
-                                                htmlFor="new-ship-street"
+                                        <div className="checkout-form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">Village / Area *</label>
+                                                <input
+                                                    name="villageArea"
+                                                    type="text"
+                                                    className="input"
+                                                    placeholder="e.g. Sector 4, Uttara / Nagua"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label className="form-label">Police Station (Thana) *</label>
+                                                <input
+                                                    name="thana"
+                                                    type="text"
+                                                    className="input"
+                                                    placeholder="e.g. Uttara West / Kishoreganj Sadar"
+                                                    required
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="checkout-form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">Postal Code *</label>
+                                                <input
+                                                    name="postalCode"
+                                                    type="text"
+                                                    className="input"
+                                                    placeholder="e.g. 1230, 2300"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label className="form-label">District *</label>
+                                                <select
+                                                    name="district"
+                                                    className="select"
+                                                    defaultValue="Dhaka"
+                                                    required
+                                                >
+                                                    {BANGLADESH_DISTRICTS.map((dist) => (
+                                                        <option key={dist} value={dist}>
+                                                            {dist}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div className="checkout-form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">Address Label</label>
+                                                <select
+                                                    name="label"
+                                                    className="select"
+                                                    value={newAddrLabel}
+                                                    onChange={(e) => setNewAddrLabel(e.target.value)}
+                                                >
+                                                    <option value="Home">Home 🏠</option>
+                                                    <option value="Office">Office 🏢</option>
+                                                    <option value="Lab / Studio">Lab / Studio 🔬</option>
+                                                    <option value="Warehouse">Warehouse 📦</option>
+                                                </select>
+                                            </div>
+
+                                            <div className="form-group" style={{ justifyContent: 'center' }}>
+                                                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', marginTop: '18px', fontSize: '0.8125rem' }}>
+                                                    <input type="checkbox" name="isDefault" defaultChecked={addresses.length === 0} />
+                                                    <span>Set as default shipping address</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div className="checkout-new-addr-actions">
+                                            <button
+                                                type="button"
+                                                className="btn btn-sm btn-secondary"
+                                                onClick={() => setIsNewAddressOpen(false)}
+                                                disabled={isSavingNewAddr}
                                             >
-                                                Street Address & House Number *
-                                            </label>
-
-                                            <input
-                                                type="text"
-                                                id="new-ship-street"
-                                                className="input"
-                                                placeholder="House 12, Road 5"
-                                            />
-
+                                                Cancel
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                className="btn btn-sm btn-primary"
+                                                disabled={isSavingNewAddr}
+                                            >
+                                                {isSavingNewAddr ? 'Saving...' : 'Save & Deliver Here'}
+                                            </button>
                                         </div>
-
-
-                                        <div className="checkout-form-row three-col">
-
-                                            <div className="form-group">
-
-                                                <label
-                                                    className="form-label"
-                                                    htmlFor="new-ship-apt"
-                                                >
-                                                    Apartment / Suite
-                                                </label>
-
-                                                <input
-                                                    type="text"
-                                                    id="new-ship-apt"
-                                                    className="input"
-                                                    placeholder="Suite 4B"
-                                                />
-
-                                            </div>
-
-
-                                            <div className="form-group">
-
-                                                <label
-                                                    className="form-label"
-                                                    htmlFor="new-ship-city"
-                                                >
-                                                    City *
-                                                </label>
-
-                                                <input
-                                                    type="text"
-                                                    id="new-ship-city"
-                                                    className="input"
-                                                    placeholder="Dhaka"
-                                                />
-
-                                            </div>
-
-
-                                            <div className="form-group">
-
-                                                <label
-                                                    className="form-label"
-                                                    htmlFor="new-ship-zip"
-                                                >
-                                                    Postal Code *
-                                                </label>
-
-                                                <input
-                                                    type="text"
-                                                    id="new-ship-zip"
-                                                    className="input"
-                                                    placeholder="1209"
-                                                />
-
-                                            </div>
-
-                                        </div>
-
-
-                                        <div className="checkout-checkbox-row">
-
-                                            <label className="checkbox-group">
-
-                                                <input
-                                                    type="checkbox"
-                                                    id="save-address-check"
-                                                    defaultChecked
-                                                />
-
-                                                <span>
-                                                    Save this address to my profile address book
-                                                </span>
-
-                                            </label>
-
-                                        </div>
-
-
-                                        <p
-                                            style={{
-                                                marginTop: 'var(--space-3)',
-                                                fontSize: '0.8rem',
-                                                color: 'var(--color-text-secondary)'
-                                            }}
-                                        >
-                                            Address saving will use your account
-                                            address API. For now, select one of
-                                            your existing saved addresses to continue.
-                                        </p>
-
-                                    </div>
-
+                                    </form>
                                 )}
-
                             </section>
 
-
-                            {/* =================================================
-                                DELIVERY METHOD
-                            ================================================== */}
-
-                            <section
-                                className="checkout-card-section"
-                                id="section-delivery-method"
-                            >
-
+                            <section className="checkout-card-section" id="section-delivery-method">
                                 <div className="checkout-section-title-row">
-
-                                    <div className="checkout-step-indicator">
-                                        2
-                                    </div>
-
-                                    <div>
-
-                                        <h2 className="checkout-section-heading">
-                                            Delivery Method & Packaging
-                                        </h2>
-
-                                        <span className="checkout-section-hint">
-                                            Insured shipping with anti-static protective boxing
-                                        </span>
-
-                                    </div>
-
+                                    <div className="checkout-step-indicator">2</div>
+                                    <h2 className="checkout-section-heading">Delivery Method & Packaging</h2>
                                 </div>
 
-
                                 <div className="checkout-delivery-options">
-
-
-                                    {/* STANDARD */}
-
-                                    <label
-                                        className={`checkout-delivery-card ${
-                                            shippingMethod === 'standard'
-                                                ? 'selected'
-                                                : ''
-                                        }`}
-                                        data-shipping="0.00"
-                                    >
-
+                                    <label className={`checkout-delivery-card ${shippingMethod === 'standard' ? 'selected' : ''}`} data-shipping="0.00">
                                         <div className="checkout-delivery-left">
-
                                             <input
                                                 type="radio"
                                                 name="shipping-speed"
                                                 value="standard"
-                                                checked={
-                                                    shippingMethod === 'standard'
-                                                }
-                                                onChange={() =>
-                                                    setShippingMethod('standard')
-                                                }
+                                                checked={shippingMethod === 'standard'}
+                                                onChange={() => setShippingMethod('standard')}
                                             />
-
                                             <div>
-
-                                                <strong>
-                                                    Standard Carbon-Neutral Delivery
-                                                </strong>
-
-                                                <p>
-                                                    Delivered in 3–5 business days
-                                                    via FedEx Ground with full
-                                                    transit insurance.
-                                                </p>
-
-                                                <small className="delivery-est-date">
-                                                    Estimated Delivery: Sep 2 – Sep 4, 2026
-                                                </small>
-
+                                                <strong>Standard Carbon-Neutral Delivery</strong>
+                                                <small className="delivery-est-date">Estimated Delivery: Sep 2 – Sep 4, 2026</small>
                                             </div>
-
                                         </div>
-
-                                        <div className="checkout-delivery-price free">
-                                            FREE
-                                        </div>
-
+                                        <div className="checkout-delivery-price free">FREE</div>
                                     </label>
 
-
-                                    {/* EXPRESS */}
-
-                                    <label
-                                        className={`checkout-delivery-card ${
-                                            shippingMethod === 'express'
-                                                ? 'selected'
-                                                : ''
-                                        }`}
-                                        data-shipping="14.99"
-                                    >
-
+                                    <label className={`checkout-delivery-card ${shippingMethod === 'express' ? 'selected' : ''}`} data-shipping="14.99">
                                         <div className="checkout-delivery-left">
-
                                             <input
                                                 type="radio"
                                                 name="shipping-speed"
                                                 value="express"
-                                                checked={
-                                                    shippingMethod === 'express'
-                                                }
-                                                onChange={() =>
-                                                    setShippingMethod('express')
-                                                }
+                                                checked={shippingMethod === 'express'}
+                                                onChange={() => setShippingMethod('express')}
                                             />
-
                                             <div>
-
-                                                <strong>
-                                                    Express Priority Air
-                                                    (Recommended for GPUs)
-                                                </strong>
-
-                                                <p>
-                                                    Delivered in 1–2 business days
-                                                    with signature requirement
-                                                    and tamper-evident seal.
-                                                </p>
-
-                                                <small className="delivery-est-date">
-                                                    Estimated Delivery: Aug 30 – Aug 31, 2026
-                                                </small>
-
+                                                <strong>Express Priority Air (Recommended for GPUs)</strong>
+                                                <small className="delivery-est-date">Estimated Delivery: Aug 30 – Aug 31, 2026</small>
                                             </div>
-
                                         </div>
-
-                                        <div className="checkout-delivery-price">
-                                            $14.99
-                                        </div>
-
+                                        <div className="checkout-delivery-price">$14.99</div>
                                     </label>
 
-
-                                    {/* SAME DAY */}
-
-                                    <label
-                                        className={`checkout-delivery-card ${
-                                            shippingMethod === 'sameday'
-                                                ? 'selected'
-                                                : ''
-                                        }`}
-                                        data-shipping="24.99"
-                                    >
-
+                                    <label className={`checkout-delivery-card ${shippingMethod === 'sameday' ? 'selected' : ''}`} data-shipping="24.99">
                                         <div className="checkout-delivery-left">
-
                                             <input
                                                 type="radio"
                                                 name="shipping-speed"
                                                 value="sameday"
-                                                checked={
-                                                    shippingMethod === 'sameday'
-                                                }
-                                                onChange={() =>
-                                                    setShippingMethod('sameday')
-                                                }
+                                                checked={shippingMethod === 'sameday'}
+                                                onChange={() => setShippingMethod('sameday')}
                                             />
-
                                             <div>
-
-                                                <strong>
-                                                    Same-Day Priority Courier
-                                                    (Bay Area Only)
-                                                </strong>
-
-                                                <p>
-                                                    Guaranteed direct delivery
-                                                    within 6 hours from our
-                                                    local distribution hub.
-                                                </p>
-
-                                                <small className="delivery-est-date">
-                                                    Estimated Delivery: Today by 7:00 PM
-                                                </small>
-
+                                                <strong>Same-Day Priority Courier (Bay Area Only)</strong>
+                                                <small className="delivery-est-date">Estimated Delivery: Today by 7:00 PM</small>
                                             </div>
-
                                         </div>
-
-                                        <div className="checkout-delivery-price">
-                                            $24.99
-                                        </div>
-
+                                        <div className="checkout-delivery-price">$24.99</div>
                                     </label>
-
                                 </div>
 
-
-                                {/* =================================================
-                                    CONTINUE
-                                ================================================== */}
-
-                                <div
-                                    className="checkout-step-footer flex-between"
-                                    style={{
-                                        marginTop: 'var(--space-6)'
-                                    }}
-                                >
-
+                                <div className="checkout-step-footer flex-between" style={{ marginTop: 'var(--space-6)' }}>
                                     {checkoutSource === 'cart' ? (
-
-                                        <Link
-                                            to="/cart"
-                                            className="btn btn-outline"
-                                        >
+                                        <Link to="/cart" className="btn btn-outline">
                                             &larr; Return to Cart
                                         </Link>
-
                                     ) : (
-
-                                        <button
-                                            type="button"
-                                            className="btn btn-outline"
-                                            onClick={() => window.history.back()}
-                                        >
+                                        <button type="button" className="btn btn-outline" onClick={() => window.history.back()}>
                                             &larr; Return
                                         </button>
-
                                     )}
 
-
-                                    <Link
-                                        to="/product-review"
-                                        state={reviewState}
+                                    <button
+                                        type="button"
                                         className="btn btn-lg btn-primary"
-                                        onClick={(e) => {
-
-                                            if (!selectedAddress) {
-                                                e.preventDefault();
-                                                setError(
-                                                    'Please select a shipping address.'
-                                                );
-                                            }
-
-                                        }}
+                                        onClick={handleContinueToReview}
                                     >
-                                        <span>
-                                            Continue to Review Order &rarr;
-                                        </span>
-                                    </Link>
-
+                                        <span>Continue to Review Order &rarr;</span>
+                                    </button>
                                 </div>
-
                             </section>
-
                         </div>
 
-
-                        {/* =====================================================
-                            RIGHT COLUMN
-                        ====================================================== */}
-
-                        <aside
-                            className="checkout-summary-col"
-                            aria-label="Delivery Summary"
-                        >
-
+                        <aside className="checkout-summary-col" aria-label="Delivery Summary">
                             <div className="checkout-summary-card">
-
-                                <h3 className="checkout-summary-title">
-                                    Delivery Summary
-                                </h3>
-
-
-                                <span
-                                    className="checkout-summary-sub"
-                                    id="checkout-flow-label"
-                                >
+                                <h3 className="checkout-summary-title">Delivery Summary</h3>
+                                <span className="checkout-summary-sub" id="checkout-flow-label">
                                     {checkoutSource === 'direct'
                                         ? 'Express Buy Flow'
-                                        : `Cart Flow (${checkoutItems.length} ${
-                                            checkoutItems.length === 1
-                                                ? 'Item'
-                                                : 'Items'
-                                        })`
-                                    }
+                                        : `Cart Flow (${checkout1Items.length} ${checkout1Items.length === 1 ? 'Item' : 'Items'})`}
                                 </span>
 
-
-                                {/* =================================================
-                                    PRODUCT PREVIEW
-                                ================================================== */}
-
-                                <div
-                                    className="checkout-cart-items-preview"
-                                    id="checkout-cart-items-preview"
-                                >
-
-                                    {checkoutItems.map(item => {
-
+                                <div className="checkout-cart-items-preview" id="checkout-cart-items-preview">
+                                    {checkout1Items.map(item => {
                                         const product = item.product;
-
-                                        const itemPrice =
-                                            getItemPrice(item);
-
-                                        const itemTotal =
-                                            itemPrice * item.quantity;
-
-                                        const variantText =
-                                            (item.variant || [])
-                                                .map(
-                                                    variant => variant.name
-                                                )
-                                                .join(' • ');
-
+                                        const itemPrice = getItemPrice(item);
+                                        const itemTotal = itemPrice * item.quantity;
+                                        const variantText = (item.variant || []).map(variant => variant.name).join(' • ');
 
                                         return (
-
-                                            <div
-                                                key={item.id}
-                                                style={{
-                                                    display: 'flex',
-                                                    gap: '10px',
-                                                    marginBottom: '12px'
-                                                }}
-                                            >
-
+                                            <div key={item.id} style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
                                                 <img
                                                     src={product.mainImage}
                                                     alt={product.title}
-                                                    style={{
-                                                        width: '55px',
-                                                        height: '55px',
-                                                        objectFit: 'cover',
-                                                        borderRadius: '6px'
-                                                    }}
+                                                    style={{ width: '55px', height: '55px', objectFit: 'cover', borderRadius: '6px' }}
                                                 />
-
-
-                                                <div
-                                                    style={{
-                                                        flex: 1,
-                                                        minWidth: 0
-                                                    }}
-                                                >
-
-                                                    <strong
-                                                        style={{
-                                                            display: 'block',
-                                                            fontSize: '0.8rem'
-                                                        }}
-                                                    >
+                                                <div style={{ flex: 1, minWidth: 0 }}>
+                                                    <strong style={{ display: 'block', fontSize: '0.8rem' }}>
                                                         {product.title}
                                                     </strong>
-
-
                                                     {variantText && (
-
-                                                        <span
-                                                            style={{
-                                                                display: 'block',
-                                                                fontSize: '0.7rem',
-                                                                color: 'var(--color-text-secondary)',
-                                                                marginTop: '3px'
-                                                            }}
-                                                        >
+                                                        <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-secondary)', marginTop: '3px' }}>
                                                             {variantText}
                                                         </span>
-
                                                     )}
-
-
-                                                    <span
-                                                        style={{
-                                                            display: 'block',
-                                                            fontSize: '0.75rem',
-                                                            marginTop: '3px'
-                                                        }}
-                                                    >
+                                                    <span style={{ display: 'block', fontSize: '0.75rem', marginTop: '3px' }}>
                                                         Qty: {item.quantity}
                                                     </span>
-
                                                 </div>
 
-
-                                                <strong
-                                                    style={{
-                                                        fontSize: '0.8rem',
-                                                        whiteSpace: 'nowrap'
-                                                    }}
-                                                >
+                                                <strong style={{ fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                                                     ${itemTotal.toFixed(2)}
                                                 </strong>
-
                                             </div>
-
                                         );
-
                                     })}
-
                                 </div>
 
-
-                                <hr
-                                    className="divider"
-                                    style={{
-                                        marginBlock: 'var(--space-4)'
-                                    }}
-                                />
-
-
-                                {/* =================================================
-                                    DELIVERY SNAPSHOT
-                                ================================================== */}
+                                <hr className="divider" style={{ marginBlock: 'var(--space-4)' }} />
 
                                 <div className="checkout-delivery-snapshot-box">
-
-                                    <span className="checkout-subheading">
-                                        DELIVERING TO:
-                                    </span>
-
-
+                                    <span className="checkout-subheading">DELIVERING TO:</span>
                                     <strong id="deliv-dest-preview">
-                                        {selectedAddress?.recipientName ||
-                                            'Select an address'}
+                                        {selectedAddress?.recipientName || 'Select an address'}
                                     </strong>
 
-
                                     {selectedAddress && (
-
-                                        <p
-                                            id="deliv-addr-preview"
-                                            style={{
-                                                fontSize: '0.775rem',
-                                                color: 'var(--color-text-secondary)'
-                                            }}
-                                        >
+                                        <p id="deliv-addr-preview" style={{ fontSize: '0.775rem', color: 'var(--color-text-secondary)' }}>
                                             {selectedAddress.street},{' '}
                                             {selectedAddress.city},{' '}
                                             {selectedAddress.state}{' '}
                                             {selectedAddress.zipCode},{' '}
                                             {selectedAddress.country}
                                         </p>
-
                                     )}
 
-
-                                    <div
-                                        style={{
-                                            marginTop: '6px'
-                                        }}
-                                    >
-
-                                        <span className="checkout-subheading">
-                                            SHIPPING SPEED:
-                                        </span>
-
-                                        <p
-                                            id="deliv-speed-preview"
-                                            style={{
-                                                fontSize: '0.775rem',
-                                                color: 'var(--color-text-primary)',
-                                                fontWeight: 700
-                                            }}
-                                        >
-                                            {selectedShipping.name}
-
-                                            {' '}
-
-                                            {shippingPrice === 0
-                                                ? '(FREE)'
-                                                : `($${shippingPrice.toFixed(2)})`
-                                            }
-
+                                    <div style={{ marginTop: '6px' }}>
+                                        <span className="checkout-subheading">SHIPPING SPEED:</span>
+                                        <p id="deliv-speed-preview" style={{ fontSize: '0.775rem', color: 'var(--color-text-primary)', fontWeight: 700 }}>
+                                            {selectedShipping.name} {shippingPrice === 0 ? '(FREE)' : `($${shippingPrice.toFixed(2)})`}
                                         </p>
-
                                     </div>
-
                                 </div>
 
-
-                                {/* =================================================
-                                    PRICE SUMMARY
-                                ================================================== */}
-
-                                <div
-                                    style={{
-                                        marginTop: 'var(--space-4)'
-                                    }}
-                                >
-
+                                <div style={{ marginTop: 'var(--space-4)' }}>
                                     <div className="cart-breakdown-row">
-
-                                        <span>
-                                            Hardware Subtotal:
-                                        </span>
-
-                                        <strong>
-                                            ${subtotal.toFixed(2)}
-                                        </strong>
-
+                                        <span>Hardware Subtotal:</span>
+                                        <strong>${subtotal.toFixed(2)}</strong>
+                                    </div>
+                                    <div className="cart-breakdown-row">
+                                        <span>Promotional Discount:</span>
+                                        <span>$0.00</span>
+                                    </div>
+                                    <div className="cart-breakdown-row">
+                                        <span>Shipping:</span>
+                                        <span>{shippingPrice === 0 ? 'FREE' : `$${shippingPrice.toFixed(2)}`}</span>
                                     </div>
 
-
-                                    <div className="cart-breakdown-row">
-
-                                        <span>
-                                            Promotional Discount:
-                                        </span>
-
-                                        <span>
-                                            $0.00
-                                        </span>
-
-                                    </div>
-
-
-                                    <div className="cart-breakdown-row">
-
-                                        <span>
-                                            Shipping:
-                                        </span>
-
-                                        <span>
-                                            {shippingPrice === 0
-                                                ? 'FREE'
-                                                : `$${shippingPrice.toFixed(2)}`
-                                            }
-                                        </span>
-
-                                    </div>
-
-
-                                    <hr
-                                        className="divider"
-                                        style={{
-                                            marginBlock: 'var(--space-3)'
-                                        }}
-                                    />
-
+                                    <hr className="divider" style={{ marginBlock: 'var(--space-3)' }} />
 
                                     <div className="cart-total-row">
-
-                                        <span>
-                                            Estimated Total:
-                                        </span>
-
-                                        <strong className="cart-total-amount">
-                                            ${total.toFixed(2)}
-                                        </strong>
-
+                                        <span>Estimated Total:</span>
+                                        <strong className="cart-total-amount">${total.toFixed(2)}</strong>
                                     </div>
-
                                 </div>
 
-
-                                {/* =================================================
-                                    GUARANTEES
-                                ================================================== */}
-
-                                <div
-                                    className="checkout-summary-guarantees"
-                                    style={{
-                                        marginTop: 'var(--space-4)'
-                                    }}
-                                >
-
+                                <div className="checkout-summary-guarantees" style={{ marginTop: 'var(--space-4)' }}>
                                     <div className="chk-guarantee-item">
                                         ✓ 100% Genuine Hardware with Factory Seal
                                     </div>
-
                                     <div className="chk-guarantee-item">
                                         ✓ Full 3-Year Official Manufacturer Warranty
                                     </div>
-
                                     <div className="chk-guarantee-item">
                                         ✓ 30-Day Money-Back No-Hassle Returns
                                     </div>
-
                                 </div>
-
                             </div>
-
                         </aside>
-
                     </div>
-
                 </div>
-
             </main>
-
         </div>
     );
 };

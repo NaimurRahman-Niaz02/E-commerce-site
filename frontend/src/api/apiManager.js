@@ -1,22 +1,15 @@
 const API_BASE_URL = 'http://localhost:5000/api';
-export const BACKEND_ROOT = 'http://localhost:5000/'
+export const BACKEND_ROOT = 'http://localhost:5000/';
 
-
-// =========================================================
-// GENERIC API REQUEST
-// =========================================================
-const request = async ( endpoint, options = {} ) => {
-
+const request = async (endpoint, options = {}) => {
     try {
-
-        const response = await fetch( `${API_BASE_URL}${endpoint}`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(options.headers || {})
-                },
-                ...options
-            }
-        );
+        const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                ...(options.headers || {})
+            },
+            ...options
+        });
 
         const data = await response.json();
 
@@ -33,10 +26,8 @@ const request = async ( endpoint, options = {} ) => {
             data,
             error: null
         };
-
     } catch (error) {
         console.error('API request failed:', error);
-
         return {
             success: false,
             data: null,
@@ -45,17 +36,11 @@ const request = async ( endpoint, options = {} ) => {
     }
 };
 
-// =========================================================
-// CREATE NEW USER
-// =========================================================
-
 export const createNewUser = async (userData) => {
-
-    const result = await request( '/users', {
-            method: 'POST',
-            body: JSON.stringify(userData)
-        }
-    );
+    const result = await request('/users', {
+        method: 'POST',
+        body: JSON.stringify(userData)
+    });
 
     return {
         success: result.success,
@@ -64,16 +49,8 @@ export const createNewUser = async (userData) => {
     };
 };
 
-
-// =========================================================
-// SITE DATA
-// =========================================================
-
 export const getAuthBanners = async () => {
-
-    const result = await request(
-        '/site-data/auth-banners'
-    );
+    const result = await request('/site-data/auth-banners');
 
     if (!result.success) {
         return {
@@ -90,17 +67,8 @@ export const getAuthBanners = async () => {
     };
 };
 
-
-
-// =========================================================
-// PRODUCT
-// =========================================================
-
 export const getProductDataById = async (id) => {
-
-    const result = await request(
-        `/products/${id}`
-    );
+    const result = await request(`/products/${id}`);
 
     return {
         success: result.success,
@@ -109,13 +77,80 @@ export const getProductDataById = async (id) => {
     };
 };
 
+export const submitProductReview = async (userId, productId, stars, title, description) => {
+    const result = await request(`/products/${productId}/reviews`, {
+        method: 'POST',
+        body: JSON.stringify({
+            userId,
+            stars,
+            title,
+            description
+        })
+    });
 
+    if (result.success) {
+        return {
+            success: true,
+            product: result.data.product
+        };
+    }
+
+    return {
+        success: false,
+        error: result.error
+    };
+};
+
+export const submitProductFAQ = async (productId, question) => {
+    const result = await request(`/products/${productId}/faq`, {
+        method: 'POST',
+        body: JSON.stringify({ question })
+    });
+
+    if (result.success) {
+        return {
+            success: true,
+            product: result.data.product
+        };
+    }
+
+    return {
+        success: false,
+        error: result.error
+    };
+};
+
+export const createOrder = async (user_id, orderData) => {
+    const result = await request(`/users/${user_id}/orders`, {
+        method: 'POST',
+        body: JSON.stringify(orderData)
+    });
+
+    return {
+        success: result.success,
+        order: result.data?.order || null,
+        error: result.error
+    };
+};
+
+export const getProductSimilar = async (productId) => {
+    const result = await request(`/products/${productId}/similar`);
+
+    if (result.success) {
+        return {
+            success: true,
+            products: result.data.products
+        };
+    }
+
+    return {
+        success: false,
+        error: result.error
+    };
+};
 
 export const getHomepageProducts = async () => {
-
-    const result = await request(
-        '/homepage/products'
-    );
+    const result = await request('/products/homepage-products');
 
     return {
         success: result.success,
@@ -129,16 +164,18 @@ export const getHomepageProducts = async () => {
     };
 };
 
+export const getShoppageProducts = async () => {
+    const result = await request('/products/shoppage-products');
 
-// =========================================================
-// USER
-// =========================================================
+    return {
+        success: result.success,
+        products: result.data,
+        error: result.error
+    };
+};
 
 export const getUserData = async (userId) => {
-
-    const result = await request(
-        `/users/${userId}`
-    );
+    const result = await request(`/users/${userId}`);
 
     return {
         success: result.success,
@@ -147,16 +184,35 @@ export const getUserData = async (userId) => {
     };
 };
 
+export const updateUserProfile = async (userId, profileData) => {
+    const result = await request(`/users/${userId}/profile`, {
+        method: 'PATCH',
+        body: JSON.stringify(profileData)
+    });
 
-// =========================================================
-// WISHLIST
-// =========================================================
+    return {
+        success: result.success,
+        user: result.data?.user || null,
+        profile: result.data?.profile || null,
+        error: result.error
+    };
+};
+
+export const updateUserNotifications = async (userId, payload) => {
+    const result = await request(`/users/${userId}/notifications`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload)
+    });
+
+    return {
+        success: result.success,
+        notifications: result.data?.notifications || [],
+        error: result.error
+    };
+};
 
 export const getWishListByUser = async (userId) => {
-
-    const result = await request(
-        `/users/${userId}/wishlist`
-    );
+    const result = await request(`/users/${userId}/wishlist`);
 
     return {
         success: result.success,
@@ -165,18 +221,10 @@ export const getWishListByUser = async (userId) => {
     };
 };
 
-
-export const checkWishlistCartStatus = async (
-    userId,
-    productId
-) => {
-
-    const result = await request(
-        `/users/${userId}`
-    );
+export const checkWishlistCartStatus = async (userId, productId) => {
+    const result = await request(`/users/${userId}`);
 
     if (!result.success) {
-
         return {
             success: false,
             wishlistStatus: false,
@@ -187,14 +235,8 @@ export const checkWishlistCartStatus = async (
     }
 
     const user = result.data;
-
-    const wishlistStatus =
-        (user.wishlist || []).includes(productId);
-
-    const cartData =
-        (user.cartList || []).find(
-            item => item.id === productId
-        ) || null;
+    const wishlistStatus = (user.wishlist || []).includes(productId);
+    const cartData = (user.cartList || []).find(item => item.id === productId) || null;
 
     return {
         success: true,
@@ -205,21 +247,11 @@ export const checkWishlistCartStatus = async (
     };
 };
 
-
-export const addProductToWishlist = async (
-    userId,
-    productId
-) => {
-
-    const result = await request(
-        `/users/${userId}/wishlist`,
-        {
-            method: 'POST',
-            body: JSON.stringify({
-                productId
-            })
-        }
-    );
+export const addProductToWishlist = async (userId, productId) => {
+    const result = await request(`/users/${userId}/wishlist`, {
+        method: 'POST',
+        body: JSON.stringify({ productId })
+    });
 
     return {
         success: result.success,
@@ -228,18 +260,10 @@ export const addProductToWishlist = async (
     };
 };
 
-
-export const removeProductFromWishlist = async (
-    userId,
-    productId
-) => {
-
-    const result = await request(
-        `/users/${userId}/wishlist/${productId}`,
-        {
-            method: 'DELETE'
-        }
-    );
+export const removeProductFromWishlist = async (userId, productId) => {
+    const result = await request(`/users/${userId}/wishlist/${productId}`, {
+        method: 'DELETE'
+    });
 
     return {
         success: result.success,
@@ -248,17 +272,10 @@ export const removeProductFromWishlist = async (
     };
 };
 
-
-export const clearWishlist = async (
-    userId
-) => {
-
-    const result = await request(
-        `/users/${userId}/wishlist`,
-        {
-            method: 'DELETE'
-        }
-    );
+export const clearWishlist = async (userId) => {
+    const result = await request(`/users/${userId}/wishlist`, {
+        method: 'DELETE'
+    });
 
     return {
         success: result.success,
@@ -267,17 +284,10 @@ export const clearWishlist = async (
     };
 };
 
-
-export const moveWishlistToCart = async (
-    userId
-) => {
-
-    const result = await request(
-        `/users/${userId}/wishlist/move-to-cart`,
-        {
-            method: 'POST'
-        }
-    );
+export const moveWishlistToCart = async (userId) => {
+    const result = await request(`/users/${userId}/wishlist/move-to-cart`, {
+        method: 'POST'
+    });
 
     return {
         success: result.success,
@@ -286,18 +296,8 @@ export const moveWishlistToCart = async (
     };
 };
 
-
-// =========================================================
-// CART
-// =========================================================
-
-export const getCartByUser = async (
-    userId
-) => {
-
-    const result = await request(
-        `/users/${userId}/cart`
-    );
+export const getCartByUser = async (userId) => {
+    const result = await request(`/users/${userId}/cart`);
 
     return {
         success: result.success,
@@ -306,26 +306,15 @@ export const getCartByUser = async (
     };
 };
 
-
-export const addProductToCartlist = async (
-    userId,
-    productId,
-    quantity = 1,
-    variant = []
-) => {
-
-    const result = await request(
-        `/users/${userId}/cart`,
-        {
-            method: 'POST',
-
-            body: JSON.stringify({
-                productId,
-                quantity,
-                variant
-            })
-        }
-    );
+export const addProductToCartlist = async (userId, productId, quantity = 1, variant = []) => {
+    const result = await request(`/users/${userId}/cart`, {
+        method: 'POST',
+        body: JSON.stringify({
+            productId,
+            quantity,
+            variant
+        })
+    });
 
     return {
         success: result.success,
@@ -334,23 +323,11 @@ export const addProductToCartlist = async (
     };
 };
 
-
-export const updateCartItemQuantity = async (
-    userId,
-    productId,
-    quantity
-) => {
-
-    const result = await request(
-        `/users/${userId}/cart/${productId}`,
-        {
-            method: 'PATCH',
-
-            body: JSON.stringify({
-                quantity
-            })
-        }
-    );
+export const updateCartItemQuantity = async (userId, productId, quantity) => {
+    const result = await request(`/users/${userId}/cart/${productId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ quantity })
+    });
 
     return {
         success: result.success,
@@ -359,18 +336,10 @@ export const updateCartItemQuantity = async (
     };
 };
 
-
-export const removeProductFromCartlist = async (
-    userId,
-    productId
-) => {
-
-    const result = await request(
-        `/users/${userId}/cart/${productId}`,
-        {
-            method: 'DELETE'
-        }
-    );
+export const removeProductFromCartlist = async (userId, productId) => {
+    const result = await request(`/users/${userId}/cart/${productId}`, {
+        method: 'DELETE'
+    });
 
     return {
         success: result.success,
@@ -379,17 +348,10 @@ export const removeProductFromCartlist = async (
     };
 };
 
-
-export const clearCart = async (
-    userId
-) => {
-
-    const result = await request(
-        `/users/${userId}/cart`,
-        {
-            method: 'DELETE'
-        }
-    );
+export const clearCart = async (userId) => {
+    const result = await request(`/users/${userId}/cart`, {
+        method: 'DELETE'
+    });
 
     return {
         success: result.success,
@@ -398,18 +360,10 @@ export const clearCart = async (
     };
 };
 
-
-export const moveCartItemToWishlist = async (
-    userId,
-    productId
-) => {
-
-    const result = await request(
-        `/users/${userId}/cart/${productId}/move-to-wishlist`,
-        {
-            method: 'POST'
-        }
-    );
+export const moveCartItemToWishlist = async (userId, productId) => {
+    const result = await request(`/users/${userId}/cart/${productId}/move-to-wishlist`, {
+        method: 'POST'
+    });
 
     return {
         success: result.success,
@@ -418,18 +372,8 @@ export const moveCartItemToWishlist = async (
     };
 };
 
-
-// =========================================================
-// ADDRESSES
-// =========================================================
-
-export const getAddresses = async (
-    userId
-) => {
-
-    const result = await request(
-        `/users/${userId}/addresses`
-    );
+export const getAddresses = async (userId) => {
+    const result = await request(`/users/${userId}/addresses`);
 
     return {
         success: result.success,
@@ -438,19 +382,11 @@ export const getAddresses = async (
     };
 };
 
-
-export const addShippingAddress = async (
-    userId,
-    address
-) => {
-
-    const result = await request(
-        `/users/${userId}/addresses`,
-        {
-            method: 'POST',
-            body: JSON.stringify(address)
-        }
-    );
+export const addShippingAddress = async (userId, address) => {
+    const result = await request(`/users/${userId}/addresses`, {
+        method: 'POST',
+        body: JSON.stringify(address)
+    });
 
     return {
         success: result.success,
@@ -460,20 +396,11 @@ export const addShippingAddress = async (
     };
 };
 
-
-export const updateShippingAddress = async (
-    userId,
-    addressId,
-    updatedAddress
-) => {
-
-    const result = await request(
-        `/users/${userId}/addresses/${addressId}`,
-        {
-            method: 'PATCH',
-            body: JSON.stringify(updatedAddress)
-        }
-    );
+export const updateShippingAddress = async (userId, addressId, updatedAddress) => {
+    const result = await request(`/users/${userId}/addresses/${addressId}`, {
+        method: 'PATCH',
+        body: JSON.stringify(updatedAddress)
+    });
 
     return {
         success: result.success,
@@ -483,18 +410,10 @@ export const updateShippingAddress = async (
     };
 };
 
-
-export const setDefaultShippingAddress = async (
-    userId,
-    addressId
-) => {
-
-    const result = await request(
-        `/users/${userId}/addresses/${addressId}/default`,
-        {
-            method: 'PATCH'
-        }
-    );
+export const setDefaultShippingAddress = async (userId, addressId) => {
+    const result = await request(`/users/${userId}/addresses/${addressId}/default`, {
+        method: 'PATCH'
+    });
 
     return {
         success: result.success,
@@ -503,18 +422,10 @@ export const setDefaultShippingAddress = async (
     };
 };
 
-
-export const deleteShippingAddress = async (
-    userId,
-    addressId
-) => {
-
-    const result = await request(
-        `/users/${userId}/addresses/${addressId}`,
-        {
-            method: 'DELETE'
-        }
-    );
+export const deleteShippingAddress = async (userId, addressId) => {
+    const result = await request(`/users/${userId}/addresses/${addressId}`, {
+        method: 'DELETE'
+    });
 
     return {
         success: result.success,
@@ -523,62 +434,34 @@ export const deleteShippingAddress = async (
     };
 };
 
-
-// =========================================================
-// PAYMENT METHODS
-// =========================================================
-
-export const getPaymentMethods = async (
-    userId
-) => {
-
-    const result = await request(
-        `/users/${userId}/payment-methods`
-    );
+export const getPaymentMethods = async (userId) => {
+    const result = await request(`/users/${userId}/payment-methods`);
 
     return {
         success: result.success,
-        paymentMethods:
-            result.data?.paymentMethods || [],
+        paymentMethods: result.data?.paymentMethods || [],
         error: result.error
     };
 };
 
-
-export const addPaymentMethod = async (
-    userId,
-    paymentMethod
-) => {
-
-    const result = await request(
-        `/users/${userId}/payment-methods`,
-        {
-            method: 'POST',
-            body: JSON.stringify(paymentMethod)
-        }
-    );
+export const addPaymentMethod = async (userId, paymentMethod) => {
+    const result = await request(`/users/${userId}/payment-methods`, {
+        method: 'POST',
+        body: JSON.stringify(paymentMethod)
+    });
 
     return {
         success: result.success,
         user: result.data?.user || null,
-        paymentMethod:
-            result.data?.paymentMethod || null,
+        paymentMethod: result.data?.paymentMethod || null,
         error: result.error
     };
 };
 
-
-export const setDefaultPaymentMethod = async (
-    userId,
-    paymentMethodId
-) => {
-
-    const result = await request(
-        `/users/${userId}/payment-methods/${paymentMethodId}/default`,
-        {
-            method: 'PATCH'
-        }
-    );
+export const setDefaultPaymentMethod = async (userId, paymentMethodId) => {
+    const result = await request(`/users/${userId}/payment-methods/${paymentMethodId}/default`, {
+        method: 'PATCH'
+    });
 
     return {
         success: result.success,
@@ -587,18 +470,10 @@ export const setDefaultPaymentMethod = async (
     };
 };
 
-
-export const deletePaymentMethod = async (
-    userId,
-    paymentMethodId
-) => {
-
-    const result = await request(
-        `/users/${userId}/payment-methods/${paymentMethodId}`,
-        {
-            method: 'DELETE'
-        }
-    );
+export const deletePaymentMethod = async (userId, paymentMethodId) => {
+    const result = await request(`/users/${userId}/payment-methods/${paymentMethodId}`, {
+        method: 'DELETE'
+    });
 
     return {
         success: result.success,
@@ -607,3 +482,27 @@ export const deletePaymentMethod = async (
     };
 };
 
+export const submitUserSupport = async (supportData) => {
+    const result = await request('/user-support', {
+        method: 'POST',
+        body: JSON.stringify(supportData)
+    });
+
+    return {
+        success: result.success,
+        ticket: result.data?.ticket || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const getUserSupportTickets = async (userId) => {
+    const endpoint = userId ? `/user-support?userId=${encodeURIComponent(userId)}` : '/user-support';
+    const result = await request(endpoint);
+
+    return {
+        success: result.success,
+        userSupport: result.data?.userSupport || [],
+        error: result.error
+    };
+};

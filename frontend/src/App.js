@@ -18,75 +18,64 @@ import Account from './components/UserEnd/Account/Account';
 import TempPage from './components/UserEnd/TempPage/TempPage';
 import ProductDetails from './components/UserEnd/ProductDetails/ProductDetails';
 
-// import SignUp from './components/UserEnd/Authentication/SignUp/SignUp';
-// import SignIn from './components/UserEnd/Authentication/SignIn/SignIn';
-// import ForgetPassword from './components/UserEnd/Authentication/ForgetPassword/ForgetPassword';
-// import ResetPassword from './components/UserEnd/Authentication/ResetPassword/ResetPassword';
 import AuthProvider from './components/UserEnd/Authentication/Core/AuthProvider';
+import AuthLayout from './components/UserEnd/Authentication/Pages/AuthLayout/AuthLayout';
+import ProtectedRoute from './components/UserEnd/Authentication/Core/ProtectedRoute';
 
+import { CheckoutProvider } from './components/UserEnd/ProductPurchase/CheckoutContext/CheckoutContext';
 import CheckOutDelivery from './components/UserEnd/ProductPurchase/CheckOutDelivery/CheckOutDelivery';
 import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/CheckOutReview';
 import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
 import OrderConfirmation from './components/UserEnd/ProductPurchase/OrderConfirmation/OrderConfirmation';
-import ProtectedRoute from './components/UserEnd/Authentication/Core/ProtectedRoute';
-// import VerifyEmail from './components/UserEnd/Authentication/VerifyEmail/VerifyEmail';
-
-import AuthLayout from './components/UserEnd/Authentication/Pages/AuthLayout/AuthLayout';
 
 export const AuthContext = createContext();
-
 
 function App() {
     const UserLayOut = () => {
         return (
             <>
-                <AnnouncementBar />
+                {/* <AnnouncementBar /> */}
                 <Navbar />
                 <Outlet />
-                <Footer />
+                {/* <Footer /> */}
             </>
         );
-    }
+    };
 
     return (
         <div>
             <AuthProvider>
-                <BrowserRouter>
-                    <Routes>
-                        
-                        <Route path='/authentication/*' element={<AuthLayout />} />
-                        {/* <Route path='/signin' element={<SignIn />} />
-                        <Route path='/create-new-account' element={<SignUp />} />
-                        <Route path='/forgot-password' element={<ForgetPassword />} />
-                        <Route path='/reset-password' element={<ResetPassword />} />
-                        <Route path='/verify-email' element={<VerifyEmail />} /> */}
-
-                        <Route element={<UserLayOut />} >
-                            <Route path='/' element={<Home />} />
-                            <Route path='/home' element={<Home />} />
-                            <Route path='/shop' element={<Shop />} />
-                            <Route path='/special' element={<Special />} />
-                            <Route path='/buildpc' element={<BuildPC />} />
-                            <Route path='/blogs' element={<Blogs />} />
-                            <Route path='/events' element={<Events />} />
-                            <Route path='/about' element={<About />} />
-                            <Route element={<ProtectedRoute />} >
-                                <Route path='/temppage' element={<TempPage />} />
-                                <Route path='/wishlist' element={<WishList />} />
-                                <Route path='/cart' element={<Cart />} />
-                                <Route path='/account/*' element={<Account />} />
-                                <Route path='/product-details/:productId/:productName' element={<ProductDetails />} />
-                                <Route path='/product-delivary' element={<CheckOutDelivery />} />
-                                <Route path='/product-Review' element={<CheckOutReview />} />
-                                <Route path='/product-payment' element={<CheckOutPayment />} />
-                                <Route path='/order-confirmation' element={<OrderConfirmation />} />
+                <CheckoutProvider>
+                    <BrowserRouter>
+                        <Routes>
+                            <Route path="/authentication/*" element={<AuthLayout />} />
+                            <Route element={<UserLayOut />}>
+                                <Route path="/" element={<Home />} />
+                                <Route path="/home" element={<Home />} />
+                                <Route path="/shop" element={<Shop />} />
+                                {/* <Route path="/special" element={<Special />} /> */}
+                                {/* <Route path="/buildpc" element={<BuildPC />} /> */}
+                                {/* <Route path="/blogs" element={<Blogs />} /> */}
+                                {/* <Route path="/events" element={<Events />} /> */}
+                                {/* <Route path="/about" element={<About />} /> */}
+                                <Route path="/product-details/:productId" element={<ProductDetails />} />
+                                <Route path="/product-details/:productId/:productName" element={<ProductDetails />} />
+                                <Route path="/temppage" element={<TempPage />} />
+                                <Route element={<ProtectedRoute />}>
+                                    <Route path="/wishlist" element={<WishList />} />
+                                    <Route path="/cart" element={<Cart />} />
+                                    <Route path="/account/*" element={<Account />} />
+                                    <Route path="/product-delivery" element={<CheckOutDelivery />} />
+                                    <Route path="/product-review" element={<CheckOutReview />} />
+                                    <Route path="/product-payment" element={<CheckOutPayment />} />
+                                    <Route path="/order-confirmation" element={<OrderConfirmation />} />
+                                </Route>
                             </Route>
-                        </Route>
-                    </Routes>
-                </BrowserRouter>
+                        </Routes>
+                    </BrowserRouter>
+                </CheckoutProvider>
             </AuthProvider>
-
-        </div >
+        </div>
     );
 }
 

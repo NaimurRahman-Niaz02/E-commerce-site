@@ -2,12 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './ResetPassword.css';
 import { Link } from 'react-router-dom';
 import { ArrowLeftIcon, EyeOffIcon, EyeOnIcon, LockIcon } from '../../../../../assets/icons/icons';
-
-import {
-    verifyPasswordResetCode,
-    confirmPasswordReset
-} from 'firebase/auth';
-
+import { verifyPasswordResetCode, confirmPasswordReset } from 'firebase/auth';
 import { auth } from '../../../../../Firebase/firebase.config';
 
 const ResetPassword = () => {
@@ -25,7 +20,6 @@ const ResetPassword = () => {
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
-
         const mode = params.get('mode');
         const code = params.get('oobCode');
 
@@ -43,35 +37,32 @@ const ResetPassword = () => {
             })
             .catch((error) => {
                 console.error('Reset code verification failed:', error);
-                setError(
-                    'This password reset link is invalid or has expired.'
-                );
+                setError('This password reset link is invalid or has expired.');
             })
             .finally(() => {
                 setCheckingCode(false);
             });
     }, []);
 
-    // Live password requirements
     const passwordRequirements = [
         {
-            key: "length",
-            text: "At least 8 characters in length",
+            key: 'length',
+            text: 'At least 8 characters in length',
             valid: password.length >= 8
         },
         {
-            key: "uppercase",
-            text: "At least one uppercase letter (A–Z)",
+            key: 'uppercase',
+            text: 'At least one uppercase letter (A–Z)',
             valid: /[A-Z]/.test(password)
         },
         {
-            key: "number",
-            text: "At least one number (0–9)",
+            key: 'number',
+            text: 'At least one number (0–9)',
             valid: /[0-9]/.test(password)
         },
         {
-            key: "special",
-            text: "At least one special symbol",
+            key: 'special',
+            text: 'At least one special symbol',
             valid: /[^\w\s]/.test(password)
         }
     ];
@@ -80,7 +71,6 @@ const ResetPassword = () => {
 
     const handleResetPassword = async (e) => {
         e.preventDefault();
-
         setError('');
 
         if (password !== confirmPassword) {
@@ -89,51 +79,29 @@ const ResetPassword = () => {
         }
 
         if (!isPasswordValid) {
-            setError(
-                'Please satisfy all password requirements before continuing.'
-            );
+            setError('Please satisfy all password requirements before continuing.');
             return;
         }
 
         try {
             setLoading(true);
-
-            await confirmPasswordReset(
-                auth,
-                oobCode,
-                password
-            );
-
+            await confirmPasswordReset(auth, oobCode, password);
             setSuccess(true);
-
         } catch (error) {
             console.error('Password reset failed:', error);
-
             switch (error.code) {
                 case 'auth/expired-action-code':
-                    setError(
-                        'This password reset link has expired. Please request a new one.'
-                    );
+                    setError('This password reset link has expired. Please request a new one.');
                     break;
-
                 case 'auth/invalid-action-code':
-                    setError(
-                        'This password reset link is invalid or has already been used.'
-                    );
+                    setError('This password reset link is invalid or has already been used.');
                     break;
-
                 case 'auth/weak-password':
-                    setError(
-                        'The password is too weak.'
-                    );
+                    setError('The password is too weak.');
                     break;
-
                 default:
-                    setError(
-                        'Unable to reset your password. Please try again.'
-                    );
+                    setError('Unable to reset your password. Please try again.');
             }
-
         } finally {
             setLoading(false);
         }
@@ -157,14 +125,12 @@ const ResetPassword = () => {
 
     return (
         <div className="auth-form-scroll-container">
-            {/* Top Action Bar */}
             <div className="reset-top-bar">
                 <Link to="/" className="reset-back-link">
                     <ArrowLeftIcon />
                     <span>Back to Store</span>
                 </Link>
 
-                {/* Demo Autofill Shortcut */}
                 <button
                     type="button"
                     className="reset-demo-btn"
@@ -176,11 +142,9 @@ const ResetPassword = () => {
                 </button>
             </div>
 
-            {/* Form Card Body */}
             <div className="reset-card-body">
                 {!success ? (
                     <>
-                        {/* Card Header with Lock Icon and Title in Same Line */}
                         <div className="reset-header">
                             <div className="reset-title-row">
                                 <div className="reset-icon-badge">
@@ -195,9 +159,8 @@ const ResetPassword = () => {
                             </p>
                         </div>
 
-                        {/* Message / Error Area (Fixed slot prevents layout shifts) */}
                         <div className="reset-message-slot" aria-live="polite">
-                            {error ? (
+                            {error && (
                                 <div className="reset-error-banner" role="alert">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <circle cx="12" cy="12" r="10" />
@@ -206,12 +169,10 @@ const ResetPassword = () => {
                                     </svg>
                                     <span>{error}</span>
                                 </div>
-                            ) : null}
+                            )}
                         </div>
 
-                        {/* Reset Form */}
                         <form id="reset-form" className="reset-form" onSubmit={handleResetPassword}>
-                            {/* New Password Field */}
                             <div className="form-group reset-form-group">
                                 <label className="form-label" htmlFor="new-password">
                                     New Password <span className="required">*</span>
@@ -238,15 +199,14 @@ const ResetPassword = () => {
                                         type="button"
                                         className="reset-password-toggle"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        title={showPassword ? "Hide password" : "Show password"}
-                                        aria-label={showPassword ? "Hide password" : "Show password"}
+                                        title={showPassword ? 'Hide password' : 'Show password'}
+                                        aria-label={showPassword ? 'Hide password' : 'Show password'}
                                     >
                                         {showPassword ? <EyeOnIcon size={18} /> : <EyeOffIcon size={18} />}
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Confirm Password Field */}
                             <div className="form-group reset-form-group">
                                 <label className="form-label" htmlFor="confirm-password">
                                     Confirm New Password <span className="required">*</span>
@@ -273,25 +233,24 @@ const ResetPassword = () => {
                                         type="button"
                                         className="reset-password-toggle"
                                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                        title={showConfirmPassword ? "Hide password" : "Show password"}
-                                        aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                                        title={showConfirmPassword ? 'Hide password' : 'Show password'}
+                                        aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                                     >
                                         {showConfirmPassword ? <EyeOnIcon size={18} /> : <EyeOffIcon size={18} />}
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Password Requirements Guide */}
                             <div className="reset-requirements-box">
                                 <div className="reset-requirements-heading">Password must contain:</div>
                                 <ul className="reset-requirements-list">
                                     {passwordRequirements.map((req) => (
                                         <li
                                             key={req.key}
-                                            className={`reset-requirement-item ${req.valid ? "valid" : ""}`}
+                                            className={`reset-requirement-item ${req.valid ? 'valid' : ''}`}
                                         >
                                             <span className="reset-requirement-check" aria-hidden="true">
-                                                {req.valid ? "✓" : "○"}
+                                                {req.valid ? '✓' : '○'}
                                             </span>
                                             <span className="reset-requirement-text">{req.text}</span>
                                         </li>
@@ -299,7 +258,6 @@ const ResetPassword = () => {
                                 </ul>
                             </div>
 
-                            {/* Submit Action Button */}
                             <button
                                 type="submit"
                                 id="submit-reset-btn"
@@ -308,8 +266,7 @@ const ResetPassword = () => {
                             >
                                 {loading ? (
                                     <span className="reset-btn-loading">
-                                        <span className="reset-spinner" />
-                                        Updating Password...
+                                        <span className="reset-spinner" /> Updating Password...
                                     </span>
                                 ) : (
                                     <span className="reset-btn-content">
@@ -322,7 +279,6 @@ const ResetPassword = () => {
                                 )}
                             </button>
 
-                            {/* Card Footer Link */}
                             <div className="reset-footer-signin">
                                 Remember your password?{' '}
                                 <Link to="/authentication/signin" className="reset-signin-link">
@@ -332,7 +288,6 @@ const ResetPassword = () => {
                         </form>
                     </>
                 ) : (
-                    /* Success Confirmation State */
                     <div className="reset-success-card">
                         <div className="reset-success-icon">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

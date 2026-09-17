@@ -4,26 +4,23 @@ import './SignIn.css';
 
 import { EyeOffIcon, EyeOnIcon, AlertCircleIcon, ArrowLeftIcon, InfoIcon, LockIcon, MailIcon } from '../../../../../assets/icons/icons';
 import { login } from '../../Core/AuthService';
-// import useAuth from '../../Core/useAuth';
 
 const SignIn = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    // const { login } = useAuth();
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
-    const [error, setError] = useState("");
+    const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    
-    const from = location.state?.from;
-    const redirectTo = from ? (`${from.pathname}${from.search || ""}${from.hash || ""}`) : ("/home");
 
+    const from = location.state?.from;
+    const redirectTo = from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/home';
 
     const handleLogin = async (method) => {
-        setError("");
+        setError('');
         setLoading(method);
         const result = await login({ method, email, password });
 
@@ -40,29 +37,31 @@ const SignIn = () => {
         setEmail('demo.account@lumen.com');
         setPassword('Demo.Password');
         setError('');
-    }
+    };
 
     return (
         <div className="auth-form-scroll-container">
-            {/* Top Action Bar */}
             <div className="signin-top-bar">
                 <Link to="/" className="signin-back-link">
                     <ArrowLeftIcon />
                     <span>Back to Store</span>
                 </Link>
-                <button type="button" className="signin-demo-btn" title="Autofill test customer credentials" onClick={handleDemoCredential} >
+                <button
+                    type="button"
+                    className="signin-demo-btn"
+                    title="Autofill test customer credentials"
+                    onClick={handleDemoCredential}
+                >
                     <span className="signin-demo-pulse" />
                     <span>Quick Demo Login</span>
                 </button>
             </div>
 
-            {/* Form Card Content */}
             <div className="signin-card-body">
                 <div className="signin-header">
                     <h1 className="signin-title">Welcome Back</h1>
                 </div>
 
-                {/* Message / Error Area (Fixed slot prevents Welcome Back & Form from shifting) */}
                 <div className="signin-message-slot" aria-live="polite">
                     {error ? (
                         <div className="signin-error-banner" role="alert">
@@ -75,14 +74,13 @@ const SignIn = () => {
                     ) : null}
                 </div>
 
-                {/* Main Sign-In Form */}
                 <form id="login-form" className="signin-form" onSubmit={(e) => { e.preventDefault(); handleLogin('email'); }}>
                     <div className="form-group signin-form-group">
                         <label className="form-label" htmlFor="login-email">
                             Email Address <span className="required">*</span>
                         </label>
                         <div className="signin-input-wrapper">
-                            <span className="signin-input-icon"> <MailIcon /> </span>
+                            <span className="signin-input-icon"><MailIcon /></span>
                             <input
                                 type="email"
                                 id="login-email"
@@ -108,7 +106,7 @@ const SignIn = () => {
                         </div>
 
                         <div className="signin-input-wrapper">
-                            <span className="signin-input-icon"> <LockIcon /> </span>
+                            <span className="signin-input-icon"><LockIcon /></span>
                             <input
                                 type={showPassword ? 'text' : 'password'}
                                 id="login-password"
@@ -132,7 +130,6 @@ const SignIn = () => {
                         </div>
                     </div>
 
-
                     <button
                         type="submit"
                         id="submit-login-btn"
@@ -144,9 +141,7 @@ const SignIn = () => {
                                 <span className="signin-spinner" /> Signing in...
                             </span>
                         ) : (
-                            <span className="signin-btn-content">
-                                Sign In
-                            </span>
+                            <span className="signin-btn-content">Sign In</span>
                         )}
                     </button>
                 </form>
@@ -182,7 +177,6 @@ const SignIn = () => {
                         Create an account
                     </Link>
                 </div>
-
             </div>
         </div>
     );

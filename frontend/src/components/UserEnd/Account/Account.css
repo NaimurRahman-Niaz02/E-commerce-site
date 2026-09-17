@@ -8,7 +8,11 @@
 
 .account-main-section {
   padding-block: var(--space-6) var(--space-12);
-  background: var(--color-surface);
+  background: #ffffff;
+}
+
+.account-content-col {
+  background: #ffffff;
 }
 
 .account-layout {
@@ -26,7 +30,7 @@
   padding: var(--space-5);
   box-shadow: var(--shadow-xs);
   position: sticky;
-  top: calc(var(--header-height) + 16px);
+  top: 24px;
 }
 
 .account-user-card {
@@ -98,17 +102,33 @@
   transition: all var(--transition-fast);
 }
 
-.account-nav-item:hover {
+.account-nav-item:hover:not(.active) {
   background: var(--color-surface-subtle);
   color: var(--color-text-primary);
 }
 
 .account-nav-item.active {
-  background: var(--color-surface-subtle);
-  color: var(--color-accent);
+  background: #eff6ff;
+  color: var(--color-primary);
   font-weight: 700;
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-primary);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.account-nav-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-nav-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
 }
 
 .account-logout-btn {
@@ -127,18 +147,19 @@
   align-items: center;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-6);
-  margin-bottom: var(--space-6);
+  border-radius: var(--radius-xl);
+  padding: 14px 20px;
+  margin-bottom: var(--space-4);
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .account-welcome-title {
-  font-size: 1.45rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--color-text-primary);
   margin: 0;
+  line-height: 1.25;
 }
 
 .account-welcome-desc {
@@ -150,9 +171,9 @@
 .account-member-badge {
   background: #ffffff;
   border: 1px solid var(--color-border);
-  padding: 6px 14px;
+  padding: 4px 12px;
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.725rem;
   font-weight: 700;
   color: var(--color-primary);
   box-shadow: var(--shadow-xs);

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import './ProductCard.css';
-
 import { WishlistHeartIcon } from '../../../assets/icons/icons';
 import { generateSlug } from '../../Common/Functions';
 import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../api/apiManager';
+import useAuth from '../Authentication/Core/useAuth';
+import './ProductCard.css';
 
-const ProductCard = ({ productId, productData = null, block = '', handleProductCard = () => { } }) => {
-
-    const user_id = 'usr_998811223';
+const ProductCard = ({ productId, productData = null, block = '', handleProductCard = () => {} }) => {
+    const { user } = useAuth();
+    const user_id = user?.uid;
 
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -21,7 +21,6 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
     const [cartLoading, setCartLoading] = useState(false);
 
     useEffect(() => {
-
         const loadProduct = async () => {
             if (productData) {
                 setProduct(productData);
@@ -46,17 +45,12 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
     }, [productId, productData]);
 
     useEffect(() => {
-
         const loadWishCartStatus = async () => {
-
             if (!user_id) {
                 return;
             }
 
-            const statusResult = await checkWishlistCartStatus(
-                user_id,
-                productId
-            );
+            const statusResult = await checkWishlistCartStatus(user_id, productId);
             if (!statusResult.success) {
                 setError(statusResult.error);
                 return;
@@ -69,9 +63,7 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
         loadWishCartStatus();
     }, [productId, user_id]);
 
-
     const handleWishlistClick = async () => {
-
         if (wishlistLoading) {
             return;
         }
@@ -81,19 +73,12 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
 
         let result;
         if (wishlistStatus) {
-            result = await removeProductFromWishlist(
-                user_id,
-                productId
-            );
+            result = await removeProductFromWishlist(user_id, productId);
         } else {
-            result = await addProductToWishlist(
-                user_id,
-                productId
-            );
+            result = await addProductToWishlist(user_id, productId);
         }
 
         if (result.success) {
-
             if (wishlistStatus) {
                 setWishlistStatus(false);
                 if (block === 'wishList') {
@@ -102,7 +87,6 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
             } else {
                 setWishlistStatus(true);
             }
-
         } else {
             setError(result.error);
         }
@@ -110,9 +94,7 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
         setWishlistLoading(false);
     };
 
-
     const handleCartListClick = async () => {
-
         // Don't do anything if already in cart
         if (cartlistStatus || cartLoading) {
             return;
@@ -121,11 +103,7 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
         setCartLoading(true);
         setError('');
 
-        const result = await addProductToCartlist(
-            user_id,
-            productId
-        );
-
+        const result = await addProductToCartlist(user_id, productId);
         if (result.success) {
             setCartlistStatus(true);
         } else {
@@ -135,11 +113,8 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
         setCartLoading(false);
     };
 
-
     if (loading) {
-        return (
-            <div className="catalog-skeleton-card"></div>
-        );
+        return <div className="catalog-skeleton-card" />;
     }
 
     if (error) {
@@ -158,14 +133,11 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
 
     return (
         <div className="product-card home-product-card">
-
-            {/* {product.badge && product.badge.text && ( */}
             <div className="product-badge-group">
                 <span className={`badge badge-${product.badgeType}`}>
                     {product.badgeText}
                 </span>
             </div>
-            {/* )} */}
 
             <button
                 className={`wishlist-btn ${wishlistStatus ? 'active' : ''}`}
@@ -177,20 +149,22 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
                 <WishlistHeartIcon size={18} isFilled={wishlistStatus} />
             </button>
 
-            <Link to={`/product-details/${product.id}/${slug}`} className="product-image-container" >
+            <Link to={`/product-details/${product.id}/${slug}`} className="product-image-container">
                 <img src={product.mainImage} alt={product.name} className="product-image" loading="lazy" />
             </Link>
 
             <div className="product-info">
-                <div className="product-brand"> {product.brandPill} </div>
-                <h3 >
-                    <Link to={`/product-details/${product.id}/${slug}`} className="product-title" >
+                <div className="product-brand">{product.brandPill}</div>
+                <h3>
+                    <Link to={`/product-details/${product.id}/${slug}`} className="product-title">
                         {product.title}
                     </Link>
                 </h3>
 
-                <div class="catalog-specs-line">
-                    {product.cardSpecs.map(spec => (<span>{spec}</span>))}
+                <div className="catalog-specs-line">
+                    {product.cardSpecs?.map((spec, idx) => (
+                        <span key={idx}>{spec}</span>
+                    ))}
                 </div>
 
                 {product.badgeType === 'bestseller' ? (
@@ -199,13 +173,13 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
                             <div className="home-stock-fill" style={{ width: `${product.salesPercentage}%` }} />
                         </div>
                         <div className="home-stock-text">
-                            <span> Sold: {product.soldThisMonth} </span>
-                            <span className="home-stock-avail"> Only {product.remaining} units left! </span>
+                            <span>Sold: {product.soldThisMonth}</span>
+                            <span className="home-stock-avail">Only {product.remaining} units left!</span>
                         </div>
                     </div>
                 ) : (
                     <div className="product-rating">
-                        <span className="star-rating"> ★★★★★ </span>
+                        <span className="star-rating">★★★★★</span>
                         <span className="rating-text">
                             {`${product.reviewScore || 0} (${product.reviewCount || 0} reviews)`}
                         </span>
@@ -214,8 +188,8 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
 
                 <div className="product-price-row">
                     <div>
-                        <span className="price-current"> {product.currentPrice} </span>
-                        <span className="price-original"> {product.oldPrice} </span>
+                        <span className="price-current">{product.currentPrice}</span>
+                        <span className="price-original">{product.oldPrice}</span>
                     </div>
                     <button
                         className="btn btn-sm btn-primary"
@@ -228,7 +202,6 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
                         {cartlistStatus ? 'Added to Cart' : 'Add to Cart'}
                     </button>
                 </div>
-
             </div>
         </div>
     );
