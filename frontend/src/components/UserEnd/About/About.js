@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './About.css';
 
 const About = () => {
@@ -9,7 +10,7 @@ const About = () => {
                 <div className="container">
                     <nav className="catalog-breadcrumb" aria-label="Breadcrumb">
                         <ol>
-                            <li><a href="../index.html">Home</a></li>
+                            <li><Link to="/">Home</Link></li>
                             <li className="catalog-sep">/</li>
                             <li aria-current="page">About & Trust Guarantees</li>
                         </ol>
@@ -364,12 +365,12 @@ const About = () => {
                             Explore our curated selection of genuine hardware or use our Custom PC Builder to configure a perfectly matched setup backed by full manufacturer warranties.
                         </p>
                         <div className="about-final-cta-actions">
-                            <a href="products.html" className="btn btn-lg btn-primary">
+                            <Link to="/shop" className="btn btn-lg btn-primary">
                                 <span>Browse Catalog &rarr;</span>
-                            </a>
-                            <a href="build-pc.html" className="btn btn-lg btn-secondary">
-                                <span>Launch PC Builder</span>
-                            </a>
+                            </Link>
+                            <Link to="/shop" className="btn btn-lg btn-secondary">
+                                <span>Explore Hardware</span>
+                            </Link>
                         </div>
                     </div>
                 </div>

@@ -4,6 +4,7 @@ import './SignUp.css';
 
 import { AlertCircleIcon, ArrowLeftIcon, EyeOffIcon, EyeOnIcon, LockIcon, MailIcon, UserIcon } from '../../../../../assets/icons/icons';
 import { sendRegisterLink } from '../../Core/AuthService';
+import { checkAccountExists } from '../../../../../api/apiManager';
 
 const SignUp = () => {
     const navigate = useNavigate();
@@ -91,6 +92,17 @@ const SignUp = () => {
         }
 
         try {
+
+            const resultExist = await checkAccountExists(email)
+            if (!resultExist.success) {
+                setError(resultExist.error || 'Unable to check account.');
+                return;
+            }
+            if (resultExist.exists) {
+                setError('An account already exists with this email.');
+                return;
+            }
+
             localStorage.setItem('pendingSignupInfo', JSON.stringify({ firstName, lastName, email, password }));
 
             const result = await sendRegisterLink(email);

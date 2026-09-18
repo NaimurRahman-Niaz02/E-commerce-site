@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { WishlistHeartIcon } from '../../../assets/icons/icons';
+import { Link, useNavigate } from 'react-router-dom';
+import { WishlistHeartIcon, CompareIcon } from '../../../assets/icons/icons';
 import { generateSlug } from '../../Common/Functions';
 import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../api/apiManager';
 import useAuth from '../Authentication/Core/useAuth';
+import { useCompare } from '../../../context/CompareContext';
 import './ProductCard.css';
 
 const ProductCard = ({ productId, productData = null, block = '', handleProductCard = () => {} }) => {
+    const navigate = useNavigate();
     const { user } = useAuth();
     const user_id = user?.uid;
+    const { addToCompare, isInCompare } = useCompare();
 
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -113,6 +116,18 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
         setCartLoading(false);
     };
 
+    const inCompare = product ? isInCompare(product.id) : false;
+
+    const handleCompareClick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!product) return;
+        const res = addToCompare(product);
+        if (res.success) {
+            navigate('/compare');
+        }
+    };
+
     if (loading) {
         return <div className="catalog-skeleton-card" />;
     }
@@ -139,15 +154,30 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
                 </span>
             </div>
 
-            <button
-                className={`wishlist-btn ${wishlistStatus ? 'active' : ''}`}
-                data-action="wishlist"
-                onClick={handleWishlistClick}
-                data-product-id={product.id}
-                disabled={wishlistLoading}
-            >
-                <WishlistHeartIcon size={18} isFilled={wishlistStatus} />
-            </button>
+            <div className="product-card-actions">
+                <button
+                    className={`wishlist-btn ${wishlistStatus ? 'active' : ''}`}
+                    data-action="wishlist"
+                    onClick={handleWishlistClick}
+                    data-product-id={product.id}
+                    disabled={wishlistLoading}
+                    title={wishlistStatus ? 'Remove from wishlist' : 'Add to wishlist'}
+                    aria-label="Wishlist"
+                >
+                    <WishlistHeartIcon size={18} isFilled={wishlistStatus} />
+                </button>
+
+                <button
+                    className={`compare-btn ${inCompare ? 'active' : ''}`}
+                    data-action="compare"
+                    onClick={handleCompareClick}
+                    data-product-id={product.id}
+                    title={inCompare ? 'In Comparison — View Compare' : 'Add to Compare'}
+                    aria-label="Compare Product"
+                >
+                    <CompareIcon size={17} />
+                </button>
+            </div>
 
             <Link to={`/product-details/${product.id}/${slug}`} className="product-image-container">
                 <img src={product.mainImage} alt={product.name} className="product-image" loading="lazy" />

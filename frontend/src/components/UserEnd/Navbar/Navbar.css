@@ -267,6 +267,21 @@
   border: 2px solid var(--color-surface);
 }
 
+.nav-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  padding: 0 4px;
+  margin-left: 6px;
+}
+
 /* User Profile Avatar */
 .avatar-wrapper {
   padding: 2px;

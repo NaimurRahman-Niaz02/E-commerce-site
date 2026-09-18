@@ -5,7 +5,7 @@
 .home-mega-menu {
   position: absolute;
   top: 100%;
-  left: -100px;
+  left: -20px;
   width: 780px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -65,6 +65,16 @@
 .home-mega-list a:hover {
   color: var(--color-accent);
   font-weight: 600;
+}
+
+.home-mega-list a.home-mega-view-all {
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.home-mega-list a.home-mega-view-all:hover {
+  text-decoration: underline;
 }
 
 .home-mega-promo-card {

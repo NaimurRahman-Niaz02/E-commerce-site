@@ -4,6 +4,7 @@ import './SignIn.css';
 
 import { EyeOffIcon, EyeOnIcon, AlertCircleIcon, ArrowLeftIcon, InfoIcon, LockIcon, MailIcon } from '../../../../../assets/icons/icons';
 import { login } from '../../Core/AuthService';
+import { checkAccountExists } from '../../../../../api/apiManager';
 
 const SignIn = () => {
     const navigate = useNavigate();
@@ -22,6 +23,19 @@ const SignIn = () => {
     const handleLogin = async (method) => {
         setError('');
         setLoading(method);
+
+        const resultExist = await checkAccountExists(email)
+        if (!resultExist.success) {
+            setError(resultExist.error || 'Unable to check account.');
+            setLoading(false);
+            return;
+        }
+        if (!resultExist.exists) {
+            setError('No account exists with this email.');
+            setLoading(false);
+            return;
+        }
+
         const result = await login({ method, email, password });
 
         setLoading(false);

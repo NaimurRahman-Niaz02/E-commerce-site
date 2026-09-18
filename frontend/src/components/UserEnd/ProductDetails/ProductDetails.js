@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
-import { CartIcon, SettingsIcon, WishlistHeartIcon } from '../../../assets/icons/icons';
+import { CartIcon, SettingsIcon, WishlistHeartIcon, CompareIcon } from '../../../assets/icons/icons';
 import {
     addProductToCartlist,
     addProductToWishlist,
@@ -13,6 +13,7 @@ import {
 } from '../../../api/apiManager';
 import useAuth from '../Authentication/Core/useAuth';
 import { useCheckout } from '../ProductPurchase/CheckoutContext/CheckoutContext';
+import { useCompare } from '../../../context/CompareContext';
 import './ProductDetails.css';
 
 const ProductDetails = () => {
@@ -23,6 +24,7 @@ const ProductDetails = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { setCheckout } = useCheckout();
+    const { addToCompare, isInCompare } = useCompare();
 
     const [product, setProduct] = useState(null);
     const [selectedImage, setSelectedImage] = useState('');
@@ -314,6 +316,22 @@ const ProductDetails = () => {
                                     );
                                 })}
                             </div>
+
+                            {/* Hardware Confidence Points */}
+                            <div className="details-confidence-strip">
+                                <div className="details-conf-item">
+                                    <span>🛡️</span> 100% Genuine Hardware
+                                </div>
+                                <div className="details-conf-item">
+                                    <span>📜</span> {product?.warranty || 'Official Brand Warranty'}
+                                </div>
+                                <div className="details-conf-item">
+                                    <span>🚚</span> Free Insured Express Delivery
+                                </div>
+                                <div className="details-conf-item">
+                                    <span>🔄</span> {product?.guarantee || '30-Day Hassle-Free Returns'}
+                                </div>
+                            </div>
                         </div>
 
                         {/* Right Column: Info & Actions */}
@@ -407,8 +425,29 @@ const ProductDetails = () => {
                                     onClick={handleWishlistClick}
                                     data-product-id={product?.id}
                                     disabled={wishlistLoading}
+                                    title={wishlistStatus ? 'Remove from wishlist' : 'Save to wishlist'}
+                                    aria-label="Wishlist"
                                 >
                                     <WishlistHeartIcon size={18} />
+                                </button>
+
+                                <button
+                                    className={`btn btn-lg btn-secondary details-compare-btn ${product && isInCompare(product.id) ? 'active' : ''}`}
+                                    id="details-compare-toggle-btn"
+                                    data-action="compare"
+                                    onClick={() => {
+                                        if (!product) return;
+                                        const res = addToCompare(product);
+                                        if (res.success) {
+                                            navigate('/compare');
+                                        }
+                                    }}
+                                    data-product-id={product?.id}
+                                    title={product && isInCompare(product.id) ? 'In Comparison — View Compare' : 'Add to Compare'}
+                                    aria-label="Compare"
+                                >
+                                    <CompareIcon size={18} />
+                                    <span>{product && isInCompare(product.id) ? 'In Compare' : 'Compare'}</span>
                                 </button>
                             </div>
 

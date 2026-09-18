@@ -1,8 +1,9 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, UnSignedUserIcon, WishlistHeartIcon } from '../../../assets/icons/icons';
-// import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
+import React, { useState, useRef, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, SearchIcon, UnSignedUserIcon, WishlistHeartIcon } from '../../../assets/icons/icons';
+import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
 import useAuth from '../Authentication/Core/useAuth';
+import { useCompare } from '../../../context/CompareContext';
 import './Navbar.css';
 
 const getUserInitials = (user) => {
@@ -19,7 +20,38 @@ const getUserInitials = (user) => {
 
 const Navbar = () => {
     const location = useLocation();
+    const navigate = useNavigate();
     const { user } = useAuth();
+    const { compareCount } = useCompare();
+
+    // Global Navbar Search
+    const [navSearch, setNavSearch] = useState('');
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const searchRef = useRef(null);
+
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        if (navSearch.trim()) {
+            navigate(`/shop?search=${encodeURIComponent(navSearch.trim())}`);
+            setIsSearchOpen(false);
+        }
+    };
+
+    const handleSuggestionClick = (path) => {
+        navigate(path);
+        setIsSearchOpen(false);
+        setNavSearch('');
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (searchRef.current && !searchRef.current.contains(e.target)) {
+                setIsSearchOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     return (
         <header className="header">
@@ -44,28 +76,105 @@ const Navbar = () => {
                     </div>
 
                     <nav className="nav-links">
-                        <Link to="/home" className="nav-link active">Home</Link>
+                        <Link to="/home" className={`nav-link ${location.pathname === '/home' || location.pathname === '/' ? 'active' : ''}`}>Home</Link>
                         <div className="nav-item-dropdown">
-                            <Link to="/shop" className="nav-link">
+                            <Link to="/shop" className={`nav-link ${location.pathname.startsWith('/shop') ? 'active' : ''}`}>
                                 <span>Shop</span> <ChevronDownIcon className="chevron-icon" />
                             </Link>
-                            {/* <NavbarMegaMenu /> */}
+                            <NavbarMegaMenu />
                         </div>
+                        <Link to="/compare" className={`nav-link ${location.pathname === '/compare' ? 'active' : ''}`}>
+                            <span>Compare</span>
+                            {compareCount > 0 && (
+                                <span className="nav-badge-count">{compareCount}</span>
+                            )}
+                        </Link>
                         {/* <Link to="/special" className="nav-link">Specials</Link>
                         <Link to="/buildpc" className="nav-link">Build Your PC</Link>
                         <Link to="/blogs" className="nav-link">Blogs</Link>
-                        <Link to="/events" className="nav-link">Events</Link>
-                        <Link to="/about" className="nav-link">About</Link> */}
+                        <Link to="/events" className="nav-link">Events</Link> */}
+                        <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About</Link>
                     </nav>
 
                     <div className="header-right-group">
-                        {/* <div className="header-search">
-                            <div className="search-input-group">
+                        <div className="header-search" ref={searchRef}>
+                            <form className="search-input-group" onSubmit={handleSearchSubmit}>
                                 <span className="search-icon"><SearchIcon /></span>
-                                <input type="search" className="input search-input" placeholder="Search Ryzen 9, NVMe..." id="global-search-input" />
-                            </div>
-                            <div className="search-suggestions-panel" id="search-suggestions-dropdown" role="listbox" />
-                        </div> */}
+                                <input
+                                    type="search"
+                                    className="input search-input"
+                                    placeholder="Search Ryzen 9, RTX 5080, NVMe..."
+                                    id="global-search-input"
+                                    value={navSearch}
+                                    onChange={(e) => {
+                                        setNavSearch(e.target.value);
+                                        setIsSearchOpen(true);
+                                    }}
+                                    onFocus={() => setIsSearchOpen(true)}
+                                    autoComplete="off"
+                                />
+                            </form>
+
+                            {isSearchOpen && (
+                                <div className="search-suggestions-panel active" id="search-suggestions-dropdown" role="listbox">
+                                    <div className="suggestion-section-title">Popular Searches</div>
+                                    <div className="suggestion-list">
+                                        {['RTX 5080', 'Ryzen 9 9950X', 'Samsung 990', 'DDR5 7200', '4K OLED'].map((term) => (
+                                            <button
+                                                key={term}
+                                                type="button"
+                                                className="suggestion-item"
+                                                onClick={() => handleSuggestionClick(`/shop?search=${encodeURIComponent(term)}`)}
+                                                style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                                            >
+                                                <span>🔍</span>
+                                                <span>{term}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <div className="suggestion-section-title">Categories</div>
+                                    <div className="suggestion-list">
+                                        <button
+                                            type="button"
+                                            className="suggestion-item"
+                                            onClick={() => handleSuggestionClick('/shop?category=PC+Components&subcategory=Graphics+Cards')}
+                                            style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                                        >
+                                            <span>🎮</span>
+                                            <span>Graphics Cards</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="suggestion-item"
+                                            onClick={() => handleSuggestionClick('/shop?category=PC+Components&subcategory=Processors')}
+                                            style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                                        >
+                                            <span>⚡</span>
+                                            <span>Processors</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="suggestion-item"
+                                            onClick={() => handleSuggestionClick('/shop?category=Laptops+%26+Notebooks&subcategory=Gaming+Laptops')}
+                                            style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                                        >
+                                            <span>💻</span>
+                                            <span>Gaming Laptops</span>
+                                        </button>
+                                    </div>
+                                    {navSearch.trim() && (
+                                        <button
+                                            type="button"
+                                            className="suggestion-item"
+                                            onClick={() => handleSuggestionClick(`/shop?search=${encodeURIComponent(navSearch.trim())}`)}
+                                            style={{ background: 'var(--color-surface-subtle)', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer', fontWeight: 700, color: 'var(--color-accent)', marginTop: '4px' }}
+                                        >
+                                            <span>Search for "{navSearch}" &rarr;</span>
+                                        </button>
+                                    )}
+                                </div>
+                            )}
+                        </div>
 
                         <div className="header-actions">
                             <Link to="/wishlist" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Saved Hardware">

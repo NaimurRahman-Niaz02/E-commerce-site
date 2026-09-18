@@ -18,8 +18,8 @@ import HomeProductsList from './HomeProductsList/HomeProductsList';
 const Home = () => {
     return (
         <main>
-            {/* <HomeHero /> */}
-            {/* <HomeCategory /> */}
+            <HomeHero />
+            <HomeCategory />
             {/* <HomeFlashDeal /> */}
             {/* <HomeNew /> */}
             {/* <HomeTopRated /> */}
@@ -28,7 +28,7 @@ const Home = () => {
             {/* <HomeBuildPC /> */}
             {/* <HomeEvents /> */}
             {/* <HomeBlogs /> */}
-            {/* <HomeAbout /> */}
+            <HomeAbout />
             {/* <HomeNewsletter /> */}
         </main>
     );

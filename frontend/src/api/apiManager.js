@@ -1,6 +1,12 @@
 const API_BASE_URL = 'http://localhost:5000/api';
 export const BACKEND_ROOT = 'http://localhost:5000/';
 
+
+
+// =============================================================
+//  API Request Blueprint 
+// =============================================================
+
 const request = async (endpoint, options = {}) => {
     try {
         const response = await fetch(`${API_BASE_URL}${endpoint}`, {
@@ -36,36 +42,13 @@ const request = async (endpoint, options = {}) => {
     }
 };
 
-export const createNewUser = async (userData) => {
-    const result = await request('/users', {
-        method: 'POST',
-        body: JSON.stringify(userData)
-    });
 
-    return {
-        success: result.success,
-        user: result.data?.user || null,
-        error: result.error
-    };
-};
 
-export const getAuthBanners = async () => {
-    const result = await request('/site-data/auth-banners');
 
-    if (!result.success) {
-        return {
-            success: false,
-            authBanners: [],
-            error: result.error
-        };
-    }
+// =============================================================
+//  Products
+// =============================================================
 
-    return {
-        success: true,
-        authBanners: result.data.authBanners || [],
-        error: null
-    };
-};
 
 export const getProductDataById = async (id) => {
     const result = await request(`/products/${id}`);
@@ -76,6 +59,51 @@ export const getProductDataById = async (id) => {
         error: result.error
     };
 };
+
+
+export const getHomepageProducts = async () => {
+    const result = await request('/products/homepage-products');
+
+    return {
+        success: result.success,
+        products: result.data?.products || {
+            group1: [],
+            group2: []
+        },
+        bestSellers: result.data?.bestSellers || [],
+        topRated: result.data?.topRated || [],
+        error: result.error
+    };
+};
+
+
+export const getShoppageProducts = async () => {
+    const result = await request('/products/shoppage-products');
+
+    return {
+        success: result.success,
+        products: result.data,
+        error: result.error
+    };
+};
+
+
+export const getProductSimilar = async (productId) => {
+    const result = await request(`/products/${productId}/similar`);
+
+    if (result.success) {
+        return {
+            success: true,
+            products: result.data.products
+        };
+    }
+
+    return {
+        success: false,
+        error: result.error
+    };
+};
+
 
 export const submitProductReview = async (userId, productId, stars, title, description) => {
     const result = await request(`/products/${productId}/reviews`, {
@@ -101,6 +129,7 @@ export const submitProductReview = async (userId, productId, stars, title, descr
     };
 };
 
+
 export const submitProductFAQ = async (productId, question) => {
     const result = await request(`/products/${productId}/faq`, {
         method: 'POST',
@@ -120,66 +149,34 @@ export const submitProductFAQ = async (productId, question) => {
     };
 };
 
-export const createOrder = async (user_id, orderData) => {
-    const result = await request(`/users/${user_id}/orders`, {
+
+
+
+
+// =============================================================
+//  User
+// =============================================================
+
+
+export const checkAccountExists = async (email) => {
+    const result = await request( `/users/account-exists?email=${encodeURIComponent(email)}` );
+
+    return {
+        success: result.success,
+        exists: result.data?.exists || false,
+        error: result.error
+    };
+};
+
+export const createNewUser = async (userData) => {
+    const result = await request('/users', {
         method: 'POST',
-        body: JSON.stringify(orderData)
+        body: JSON.stringify(userData)
     });
 
     return {
         success: result.success,
-        order: result.data?.order || null,
-        error: result.error
-    };
-};
-
-export const getProductSimilar = async (productId) => {
-    const result = await request(`/products/${productId}/similar`);
-
-    if (result.success) {
-        return {
-            success: true,
-            products: result.data.products
-        };
-    }
-
-    return {
-        success: false,
-        error: result.error
-    };
-};
-
-export const getHomepageProducts = async () => {
-    const result = await request('/products/homepage-products');
-
-    return {
-        success: result.success,
-        products: result.data?.products || {
-            group1: [],
-            group2: []
-        },
-        bestSellers: result.data?.bestSellers || [],
-        topRated: result.data?.topRated || [],
-        error: result.error
-    };
-};
-
-export const getShoppageProducts = async () => {
-    const result = await request('/products/shoppage-products');
-
-    return {
-        success: result.success,
-        products: result.data,
-        error: result.error
-    };
-};
-
-export const getUserData = async (userId) => {
-    const result = await request(`/users/${userId}`);
-
-    return {
-        success: result.success,
-        user: result.data,
+        user: result.data?.user || null,
         error: result.error
     };
 };
@@ -198,28 +195,16 @@ export const updateUserProfile = async (userId, profileData) => {
     };
 };
 
-export const updateUserNotifications = async (userId, payload) => {
-    const result = await request(`/users/${userId}/notifications`, {
-        method: 'PATCH',
-        body: JSON.stringify(payload)
-    });
+export const getUserData = async (userId) => {
+    const result = await request(`/users/${userId}`);
 
     return {
         success: result.success,
-        notifications: result.data?.notifications || [],
+        user: result.data,
         error: result.error
     };
 };
 
-export const getWishListByUser = async (userId) => {
-    const result = await request(`/users/${userId}/wishlist`);
-
-    return {
-        success: result.success,
-        wishList: result.data?.wishlist || [],
-        error: result.error
-    };
-};
 
 export const checkWishlistCartStatus = async (userId, productId) => {
     const result = await request(`/users/${userId}`);
@@ -244,6 +229,16 @@ export const checkWishlistCartStatus = async (userId, productId) => {
         cartStatus: cartData !== null,
         cartData,
         error: null
+    };
+};
+
+export const getWishListByUser = async (userId) => {
+    const result = await request(`/users/${userId}/wishlist`);
+
+    return {
+        success: result.success,
+        wishList: result.data?.wishlist || [],
+        error: result.error
     };
 };
 
@@ -272,6 +267,18 @@ export const removeProductFromWishlist = async (userId, productId) => {
     };
 };
 
+export const moveWishlistToCart = async (userId) => {
+    const result = await request(`/users/${userId}/wishlist/move-to-cart`, {
+        method: 'POST'
+    });
+
+    return {
+        success: result.success,
+        user: result.data?.user || null,
+        error: result.error
+    };
+};
+
 export const clearWishlist = async (userId) => {
     const result = await request(`/users/${userId}/wishlist`, {
         method: 'DELETE'
@@ -284,17 +291,7 @@ export const clearWishlist = async (userId) => {
     };
 };
 
-export const moveWishlistToCart = async (userId) => {
-    const result = await request(`/users/${userId}/wishlist/move-to-cart`, {
-        method: 'POST'
-    });
 
-    return {
-        success: result.success,
-        user: result.data?.user || null,
-        error: result.error
-    };
-};
 
 export const getCartByUser = async (userId) => {
     const result = await request(`/users/${userId}/cart`);
@@ -348,6 +345,18 @@ export const removeProductFromCartlist = async (userId, productId) => {
     };
 };
 
+export const moveCartItemToWishlist = async (userId, productId) => {
+    const result = await request(`/users/${userId}/cart/${productId}/move-to-wishlist`, {
+        method: 'POST'
+    });
+
+    return {
+        success: result.success,
+        user: result.data?.user || null,
+        error: result.error
+    };
+};
+
 export const clearCart = async (userId) => {
     const result = await request(`/users/${userId}/cart`, {
         method: 'DELETE'
@@ -360,17 +369,7 @@ export const clearCart = async (userId) => {
     };
 };
 
-export const moveCartItemToWishlist = async (userId, productId) => {
-    const result = await request(`/users/${userId}/cart/${productId}/move-to-wishlist`, {
-        method: 'POST'
-    });
 
-    return {
-        success: result.success,
-        user: result.data?.user || null,
-        error: result.error
-    };
-};
 
 export const getAddresses = async (userId) => {
     const result = await request(`/users/${userId}/addresses`);
@@ -434,6 +433,8 @@ export const deleteShippingAddress = async (userId, addressId) => {
     };
 };
 
+
+
 export const getPaymentMethods = async (userId) => {
     const result = await request(`/users/${userId}/payment-methods`);
 
@@ -479,6 +480,122 @@ export const deletePaymentMethod = async (userId, paymentMethodId) => {
         success: result.success,
         user: result.data?.user || null,
         error: result.error
+    };
+};
+
+
+
+
+export const updateUserNotifications = async (userId, payload) => {
+    const result = await request(`/users/${userId}/notifications`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload)
+    });
+
+    return {
+        success: result.success,
+        notifications: result.data?.notifications || [],
+        error: result.error
+    };
+};
+
+
+
+
+export const createOrder = async (user_id, orderData) => {
+    const result = await request(`/users/${user_id}/orders`, {
+        method: 'POST',
+        body: JSON.stringify(orderData)
+    });
+
+    return {
+        success: result.success,
+        order: result.data?.order || null,
+        error: result.error
+    };
+};
+
+
+
+
+
+
+// =============================================================
+//  User
+// =============================================================
+
+
+export const getAuthBanners = async () => {
+    const result = await request('/site-data/auth-banners');
+
+    if (!result.success) {
+        return {
+            success: false,
+            authBanners: [],
+            error: result.error
+        };
+    }
+
+    return {
+        success: true,
+        authBanners: result.data.authBanners || [],
+        error: null
+    };
+};
+
+export const getHeroSlides = async () => {
+    const result = await request('/site-data/hero-slides');
+
+    if (result.success && result.data?.heroSlides && result.data.heroSlides.length > 0) {
+        return {
+            success: true,
+            heroSlides: result.data.heroSlides,
+            error: null
+        };
+    }
+
+    // Fallback: try general /site-data
+    const fallbackResult = await request('/site-data');
+    if (fallbackResult.success && fallbackResult.data?.heroSlides) {
+        return {
+            success: true,
+            heroSlides: fallbackResult.data.heroSlides,
+            error: null
+        };
+    }
+
+    return {
+        success: false,
+        heroSlides: [],
+        error: result.error || fallbackResult.error || 'Failed to load hero slides'
+    };
+};
+
+export const getAboutSectionData = async () => {
+    const result = await request('/site-data/about');
+
+    if (result.success && result.data?.aboutSection) {
+        return {
+            success: true,
+            aboutSection: result.data.aboutSection,
+            error: null
+        };
+    }
+
+    // Fallback: try general /site-data
+    const fallbackResult = await request('/site-data');
+    if (fallbackResult.success && fallbackResult.data?.aboutSection) {
+        return {
+            success: true,
+            aboutSection: fallbackResult.data.aboutSection,
+            error: null
+        };
+    }
+
+    return {
+        success: false,
+        aboutSection: null,
+        error: result.error || fallbackResult.error || 'Failed to load about section data'
     };
 };
 

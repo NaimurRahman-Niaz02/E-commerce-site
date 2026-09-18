@@ -1,0 +1,387 @@
+/* ==========================================================================
+   HOMEPAGE INLINE HARDWARE COMPARISON CARD (Balanced & Substantial)
+   ========================================================================== */
+
+.home-inline-compare-card {
+  margin: clamp(26px, 3.2vw, 38px) 0;
+  min-height: 285px;
+  background: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #191c3d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: var(--radius-2xl, 18px);
+  overflow: hidden;
+  box-shadow: 0 16px 44px -10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: stretch;
+  position: relative;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.home-inline-compare-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 20px 48px -10px rgba(79, 70, 229, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* --------------------------------------------------------------------------
+   Left Column Content
+   -------------------------------------------------------------------------- */
+.home-inline-compare-content {
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.home-inline-compare-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.home-inline-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #6366f1;
+  box-shadow: 0 0 8px #6366f1;
+}
+
+.home-inline-compare-title {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.home-inline-compare-title span {
+  background: linear-gradient(90deg, #a5b4fc 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-inline-compare-desc {
+  font-size: 0.835rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 520px;
+}
+
+/* Feature Pillars (3 clean tags) */
+.home-inline-compare-pillars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0;
+}
+
+.home-inline-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.735rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.home-inline-pillar-icon {
+  font-size: 0.8rem;
+}
+
+/* Actions Row */
+.home-inline-compare-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.home-inline-compare-btn-primary {
+  padding: 9px 20px;
+  font-weight: 700;
+  font-size: 0.835rem;
+  border-radius: var(--radius-lg, 10px);
+  text-decoration: none;
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.home-inline-compare-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.55);
+}
+
+.home-inline-compare-btn-secondary {
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.825rem;
+  border-radius: var(--radius-lg, 10px);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.home-inline-compare-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Right Column Visual Showcase
+   -------------------------------------------------------------------------- */
+.home-inline-compare-visual {
+  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.14) 0%, rgba(15, 23, 42, 0.7) 100%), #080c16;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(20px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.home-inline-showcase-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  position: relative;
+}
+
+/* Showcase Cards */
+.home-inline-showcase-card {
+  flex: 1;
+  max-width: 170px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl, 14px);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+  position: relative;
+}
+
+.home-inline-showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.home-inline-showcase-img {
+  width: 100%;
+  height: 80px;
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-inline-showcase-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  transition: transform var(--transition-normal);
+}
+
+.home-inline-showcase-card:hover .home-inline-showcase-img img {
+  transform: scale(1.06);
+}
+
+.home-inline-showcase-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-inline-showcase-brand {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #818cf8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.home-inline-showcase-name {
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-inline-showcase-price {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-top: 1px;
+}
+
+/* Empty Slot in Showcase */
+.home-inline-showcase-card.empty {
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.4);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.home-inline-showcase-card.empty:hover {
+  border-color: #38bdf8;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.home-inline-slot-plus {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.home-inline-slot-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.home-inline-slot-sub {
+  font-size: 0.64rem;
+  color: #64748b;
+}
+
+/* Floating VS Badge */
+.home-inline-showcase-vs {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  z-index: 4;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+  border: 2px solid #0f172a;
+}
+
+/* Bottom Difference Tag */
+.home-inline-showcase-diff {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.home-inline-diff-glow {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  .home-inline-compare-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .home-inline-compare-visual {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-inline-showcase-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home-inline-showcase-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .home-inline-showcase-vs {
+    position: static;
+    transform: none;
+    margin: -6px auto;
+  }
+
+  .home-inline-compare-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-inline-compare-btn-primary,
+  .home-inline-compare-btn-secondary {
+    justify-content: center;
+  }
+}

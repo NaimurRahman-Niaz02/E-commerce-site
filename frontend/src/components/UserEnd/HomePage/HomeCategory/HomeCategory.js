@@ -1,77 +1,92 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './HomeCategory.css';
 
 const HomeCategory = () => {
     const hardwareCategories = [
         {
             id: 'cat-gpu',
-            link: 'pages/products.html?category=graphics-cards',
+            link: '/shop?category=PC+Components&subcategory=Graphics+Cards',
             icon: '🎮',
             name: 'Graphics Cards',
             count: 'NVIDIA & AMD GPUs'
         },
         {
             id: 'cat-cpu',
-            link: 'pages/products.html?category=processors',
+            link: '/shop?category=PC+Components&subcategory=Processors',
             icon: '⚡',
             name: 'Processors',
             count: 'Intel Core & AMD Ryzen'
         },
         {
             id: 'cat-mobo',
-            link: 'pages/products.html?category=motherboards',
+            link: '/shop?category=PC+Components&subcategory=Motherboards',
             icon: '🔌',
             name: 'Motherboards',
             count: 'Z890, X870 & B650'
         },
         {
             id: 'cat-ram',
-            link: 'pages/products.html?category=memory',
+            link: '/shop?category=PC+Components&subcategory=Memory',
             icon: '🧠',
             name: 'Memory (RAM)',
             count: 'DDR5 Up to 8000MT/s'
         },
         {
             id: 'cat-storage',
-            link: 'pages/products.html?category=storage',
+            link: '/shop?category=PC+Components&subcategory=Storage',
             icon: '💾',
             name: 'NVMe Storage',
             count: 'PCIe Gen5 & Gen4'
         },
         {
-            id: 'cat-cooling',
-            link: 'pages/products.html?category=cooling',
-            icon: '❄️',
-            name: 'Cooling & Fans',
-            count: '360mm AIOs & Paste'
+            id: 'cat-laptops',
+            link: '/shop?category=Laptops+%26+Notebooks&subcategory=Gaming+Laptops',
+            icon: '💻',
+            name: 'Gaming Laptops',
+            count: 'RTX 50 & 40 Series'
         },
         {
-            id: 'cat-cases',
-            link: 'pages/products.html?category=cases',
+            id: 'cat-desktops',
+            link: '/shop?category=Desktop+Computers&subcategory=Gaming+PCs',
             icon: '🖥️',
-            name: 'PC Cases',
-            count: 'Panoramic Glass & ITX'
+            name: 'Gaming Desktops',
+            count: 'Custom Pre-builts'
         },
         {
-            id: 'cat-psu',
-            link: 'pages/products.html?category=power-supplies',
-            icon: '🔋',
-            name: 'Power Supplies',
-            count: 'ATX 3.1 & Platinum'
-        },
-        {
-            id: 'cat-display',
-            link: 'pages/products.html?category=displays',
+            id: 'cat-monitors',
+            link: '/shop?category=Monitors&subcategory=Gaming+Monitors',
             icon: '📺',
             name: 'Gaming Monitors',
             count: 'OLED 240Hz & 4K IPS'
         },
         {
-            id: 'cat-peripherals',
-            link: 'pages/products.html?category=keyboards',
+            id: 'cat-keyboards',
+            link: '/shop?category=Accessories&subcategory=Keyboards',
             icon: '⌨️',
-            name: 'Keyboards & Mice',
-            count: 'Custom Mechanical Gear'
+            name: 'Keyboards',
+            count: 'Mechanical & Rapid Trigger'
+        },
+        {
+            id: 'cat-mice',
+            link: '/shop?category=Accessories&subcategory=Mice',
+            icon: '🖱️',
+            name: 'Gaming Mice',
+            count: 'Ultra-light & Wireless'
+        },
+        {
+            id: 'cat-networking',
+            link: '/shop?category=Networking&subcategory=Routers',
+            icon: '📶',
+            name: 'Networking',
+            count: 'Wi-Fi 7 & 10G Switches'
+        },
+        {
+            id: 'cat-extstorage',
+            link: '/shop?category=Storage+%26+Backup&subcategory=External+SSDs',
+            icon: '💽',
+            name: 'External Storage',
+            count: 'Portable SSDs & Hubs'
         }
     ];
 
@@ -80,13 +95,18 @@ const HomeCategory = () => {
             <div className="container">
                 <div className="home-category-track">
                     {hardwareCategories.map((data) => (
-                        <div key={data.id} className="home-cat-tile">
+                        <Link
+                            to={data.link}
+                            key={data.id}
+                            className="home-cat-tile"
+                            title={`Browse ${data.name} in Shop`}
+                        >
                             <div className="home-cat-icon">{data.icon}</div>
                             <div className="home-cat-info">
                                 <span className="home-cat-name">{data.name}</span>
-                                <a href={data.link} className="home-cat-show-all">Show all</a>
+                                <span className="home-cat-show-all">Show all &rarr;</span>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>

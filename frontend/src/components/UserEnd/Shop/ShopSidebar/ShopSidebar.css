@@ -179,6 +179,62 @@
   margin-top: var(--space-4);
 }
 
+.star-rating {
+  color: #f59e0b;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* Subcategories nested in Category filter */
+.catalog-subcategory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 20px;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  border-left: 2px solid var(--color-border-subtle);
+}
+
+.catalog-subcategory-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.775rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.catalog-subcategory-item:hover {
+  color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.catalog-subcategory-item.active {
+  color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  font-weight: 700;
+}
+
+.catalog-close-mobile-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+
+.catalog-close-mobile-btn:hover {
+  color: var(--color-text-primary);
+}
+
 /* Responsive Drawer Breakpoints */
 @media (max-width: 1024px) {
   .catalog-filter-sidebar {
@@ -196,5 +252,11 @@
     border-radius: 0;
     max-height: 100vh;
     padding: var(--space-6);
+  }
+
+  .catalog-close-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

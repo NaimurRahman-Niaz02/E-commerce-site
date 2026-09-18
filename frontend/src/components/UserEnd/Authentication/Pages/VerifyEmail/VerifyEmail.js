@@ -8,9 +8,9 @@ import useAuth from '../../Core/useAuth';
 import { createNewUser } from '../../../../../api/apiManager';
 
 const VerifyEmail = () => {
-    const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
     const { user } = useAuth();
+
+    const [searchParams] = useSearchParams();
 
     const hasProcessedRef = useRef(false);
 
@@ -199,9 +199,7 @@ const VerifyEmail = () => {
                 {viewState === 'email_sent' && (
                     <div className="verify-pending-view">
                         <div className="verify-title-row">
-                            <div className="verify-icon-badge">
-                                <MailIcon size={24} />
-                            </div>
+                            <div className="verify-icon-badge"> <MailIcon size={24} /> </div>
                             <h1 className="verify-title">Check Your Email</h1>
                         </div>
 
@@ -223,15 +221,10 @@ const VerifyEmail = () => {
                                 onClick={handleResend}
                                 disabled={resending}
                             >
-                                {resending ? (
-                                    <>
-                                        <span className="verify-spinner" /> Sending...
-                                    </>
-                                ) : (
-                                    <>
-                                        <RefreshIcon /> Resend Secure Link
-                                    </>
-                                )}
+                                {resending ? 
+                                    <> <span className="verify-spinner" /> Sending... </> :
+                                    <> <RefreshIcon /> Resend Secure Link </>
+                                }
                             </button>
                         </div>
 

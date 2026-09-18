@@ -7,6 +7,7 @@ import Navbar from './components/UserEnd/Navbar/Navbar';
 import Home from './components/UserEnd/HomePage/Home';
 import Footer from './components/UserEnd/Footer/Footer';
 import Shop from './components/UserEnd/Shop/Shop';
+import Compare from './components/UserEnd/Compare/Compare';
 import Special from './components/UserEnd/Special/Special';
 import BuildPC from './components/UserEnd/BuildPC/BuildPC';
 import Blogs from './components/UserEnd/Blogs/Blogs';
@@ -23,6 +24,7 @@ import AuthLayout from './components/UserEnd/Authentication/Pages/AuthLayout/Aut
 import ProtectedRoute from './components/UserEnd/Authentication/Core/ProtectedRoute';
 
 import { CheckoutProvider } from './components/UserEnd/ProductPurchase/CheckoutContext/CheckoutContext';
+import { CompareProvider } from './context/CompareContext';
 import CheckOutDelivery from './components/UserEnd/ProductPurchase/CheckOutDelivery/CheckOutDelivery';
 import CheckOutReview from './components/UserEnd/ProductPurchase/CheckOutReview/CheckOutReview';
 import CheckOutPayment from './components/UserEnd/ProductPurchase/CheckOutPayment/CheckOutPayment';
@@ -37,7 +39,7 @@ function App() {
                 {/* <AnnouncementBar /> */}
                 <Navbar />
                 <Outlet />
-                {/* <Footer /> */}
+                <Footer />
             </>
         );
     };
@@ -46,18 +48,20 @@ function App() {
         <div>
             <AuthProvider>
                 <CheckoutProvider>
-                    <BrowserRouter>
-                        <Routes>
-                            <Route path="/authentication/*" element={<AuthLayout />} />
-                            <Route element={<UserLayOut />}>
-                                <Route path="/" element={<Home />} />
-                                <Route path="/home" element={<Home />} />
-                                <Route path="/shop" element={<Shop />} />
+                    <CompareProvider>
+                        <BrowserRouter>
+                            <Routes>
+                                <Route path="/authentication/*" element={<AuthLayout />} />
+                                <Route element={<UserLayOut />}>
+                                    <Route path="/" element={<Home />} />
+                                    <Route path="/home" element={<Home />} />
+                                    <Route path="/shop" element={<Shop />} />
+                                    <Route path="/compare" element={<Compare />} />
                                 {/* <Route path="/special" element={<Special />} /> */}
                                 {/* <Route path="/buildpc" element={<BuildPC />} /> */}
                                 {/* <Route path="/blogs" element={<Blogs />} /> */}
                                 {/* <Route path="/events" element={<Events />} /> */}
-                                {/* <Route path="/about" element={<About />} /> */}
+                                    <Route path="/about" element={<About />} />
                                 <Route path="/product-details/:productId" element={<ProductDetails />} />
                                 <Route path="/product-details/:productId/:productName" element={<ProductDetails />} />
                                 <Route path="/temppage" element={<TempPage />} />
@@ -73,8 +77,9 @@ function App() {
                             </Route>
                         </Routes>
                     </BrowserRouter>
-                </CheckoutProvider>
-            </AuthProvider>
+                </CompareProvider>
+            </CheckoutProvider>
+        </AuthProvider>
         </div>
     );
 }

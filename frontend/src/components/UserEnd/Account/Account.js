@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import './Account.css';
 import { Link, Navigate, Route, Routes, useNavigate, useLocation } from 'react-router-dom';
+import './Account.css';
+
 import AccountDashboard from './AccountDashboard/AccountDashboard';
 import MyOrders from './MyOrders/MyOrders';
 import ShippingAddress from './ShippingAddress/ShippingAddress';
@@ -10,10 +11,11 @@ import Notifications from './Notifications/Notifications';
 import PaymentMethod from './PaymentMethod/PaymentMethod';
 import PasswordSecurity from './PasswordSecurity/PasswordSecurity';
 import HelpSupport from './HelpSupport/HelpSupport';
+import OrderDetails from './OrderDetails/OrderDetails';
+
 import { logout } from '../Authentication/Core/AuthService';
 import { getUserData } from '../../../api/apiManager';
 import useAuth from '../Authentication/Core/useAuth';
-import OrderDetails from './OrderDetails/OrderDetails';
 
 const Account = () => {
     const { user } = useAuth();

@@ -4,6 +4,7 @@ import ProductCard from '../../ProductCard/ProductCard';
 import { getHomepageProducts } from '../../../../api/apiManager';
 import { Link } from 'react-router-dom';
 import { generateSlug } from '../../../Common/Functions';
+import HomeInlineCompare from './HomeInlineCompare';
 
 const HomeProductsList = () => {
     const [products, setProducts] = useState({
@@ -145,14 +146,19 @@ const HomeProductsList = () => {
                                     <span className="home-inline-step-arrow">&rarr;</span>
                                     <div className="home-inline-step">
                                         <span className="home-inline-step-num">5</span>
-                                        <span>Case &amp; PSU</span>
+                                        <span>Case</span>
+                                    </div>
+                                    <span className="home-inline-step-arrow">&rarr;</span>
+                                    <div className="home-inline-step">
+                                        <span className="home-inline-step-num">5</span>
+                                        <span>PSU</span>
                                     </div>
                                 </div>
                                 <div className="home-inline-buildpc-actions">
                                     <a href="pages/products.html?category=processors" className="btn btn-primary home-inline-buildpc-btn">
                                         Start Custom PC Builder &rarr;
                                     </a>
-                                    <span className="home-inline-buildpc-note">✓ 100% Guaranteed Compatibility &bull; 3-Year Warranty</span>
+                                    {/* <span className="home-inline-buildpc-note">✓ 100% Guaranteed Compatibility &bull; 3-Year Warranty</span> */}
                                 </div>
                             </div>
                             <div className="home-inline-buildpc-visual">
@@ -165,11 +171,14 @@ const HomeProductsList = () => {
                                     <div className="home-inline-check">✓</div>
                                     <div>
                                         <strong style={{ fontSize: '0.8rem', display: 'block' }}>100% Compatibility Checked</strong>
-                                        <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Zero Bottlenecks &bull; 3-Year Warranty</span>
+                                        {/* <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Zero Bottlenecks &bull; 3-Year Warranty</span> */}
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        {/* Inline Hardware Comparison Section */}
+                        {/* <HomeInlineCompare /> */}
 
                         <div className="home-right-grid">
                             {products.group2.map((item, index) => (

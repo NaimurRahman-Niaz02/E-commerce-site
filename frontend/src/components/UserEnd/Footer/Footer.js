@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 const Footer = () => {
@@ -8,7 +9,7 @@ const Footer = () => {
                 <div className="home-footer-top">
                     {/* Brand Summary Column */}
                     <div className="home-footer-brand-col">
-                        <a href="index.html" className="brand-logo home-brand-logo">
+                        <Link to="/" className="brand-logo home-brand-logo">
                             <div className="brand-icon home-brand-icon">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
@@ -18,7 +19,7 @@ const Footer = () => {
                                 <span className="home-brand-name">LUMEN</span>
                                 <span className="home-brand-tag">HARDWARE</span>
                             </div>
-                        </a>
+                        </Link>
                         <p className="home-footer-about">
                             Authorized retailer of high-performance PC hardware, custom mechanical keyboards, high-refresh studio
                             displays, and precision desktop ergonomics.
@@ -59,9 +60,9 @@ const Footer = () => {
                         <h4 className="home-footer-heading">Customer Support</h4>
                         <ul className="home-footer-links">
                             <li><a href="pages/account.html">Customer Account</a></li>
-                            <li><a href="pages/orders.html">Track Order Status</a></li>
-                            <li><a href="pages/addresses.html">Shipping & Delivery Policy</a></li>
-                            <li><a href="pages/about.html">Warranty Registration</a></li>
+                            <li><a href="#orders">Track Order Status</a></li>
+                            <li><a href="#shipping">Shipping & Delivery Policy</a></li>
+                            <li><Link to="/about">Warranty Registration</Link></li>
                             <li><a href="#trust-section">Easy 30-Day Returns</a></li>
                             <li><a href="pages/build-pc.html">PC Compatibility Tool</a></li>
                         </ul>
@@ -70,8 +71,8 @@ const Footer = () => {
                     <div className="home-footer-col">
                         <h4 className="home-footer-heading">Company & Legal</h4>
                         <ul className="home-footer-links">
-                            <li><a href="pages/about.html">About LUMEN Hardware</a></li>
-                            <li><a href="pages/blog.html">Hardware Benchmark Lab</a></li>
+                            <li><Link to="/about">About LUMEN Hardware</Link></li>
+                            <li><Link to="/about">Hardware Benchmark Lab</Link></li>
                             <li><a href="#partners">Official Brand Partners</a></li>
                             <li><a href="#privacy">Privacy Policy</a></li>
                             <li><a href="#terms">Terms of Service</a></li>

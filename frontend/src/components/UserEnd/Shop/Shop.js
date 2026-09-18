@@ -1,469 +1,402 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import './Shop.css';
 import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNavigation';
 import ShopSearchBox from './ShopSearchBox/ShopSearchBox';
-import ShopQuickCategory from './ShopQuickCategory/ShopQuickCategory';
 import ShopSidebar from './ShopSidebar/ShopSidebar';
 import ShopCatalogToolbar from './ShopCatalogToolbar/ShopCatalogToolbar';
-import ShopProduct from './ShopProduct/ShopProduct';
-import ShopRecommand from './ShopRecommand/ShopRecommand';
-import { getShoppageProducts } from '../../../api/apiManager';
 import ProductCard from '../ProductCard/ProductCard';
+import { getShoppageProducts } from '../../../api/apiManager';
 
 const Shop = () => {
-    const activeFilters = [
-        {
-            id: 'chip-brand-asus',
-            type: 'brand',
-            value: 'ASUS ROG',
-            label: 'ASUS ROG'
-        },
-        {
-            id: 'chip-brand-nvidia',
-            type: 'brand',
-            value: 'NVIDIA',
-            label: 'NVIDIA'
-        },
-        {
-            id: 'chip-stock-in',
-            type: 'stock',
-            value: 'In Stock',
-            label: 'In Stock'
-        },
-        {
-            id: 'chip-price-max',
-            type: 'price',
-            value: 'Under $1,200',
-            label: 'Under $1,200'
-        }
-    ];
-
-    const catalogProducts = [
-        {
-            id: 'prod-1',
-            badge: { text: 'FLASH SALE', type: 'flash' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&auto=format&fit=crop&q=80',
-                alt: 'NVIDIA GeForce RTX 5080 16GB GDDR7 Graphics Card'
-            },
-            brand: 'NVIDIA • ASUS ROG',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'ASUS ROG Strix GeForce RTX 5080 16GB GDDR7',
-            link: 'product-details.html?id=prod-1',
-            specs: ['16GB GDDR7', '10,752 CUDA', 'PCIe 5.0', '2.65 GHz Boost'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (128 reviews)'
-            },
-            price: {
-                current: '$999.00',
-                original: '$1,199.00'
-            }
-        },
-        {
-            id: 'prod-2',
-            badge: { text: 'NEW RELEASE', type: 'new' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=800&auto=format&fit=crop&q=80',
-                alt: 'AMD Ryzen 9 9950X 16-Core Processor'
-            },
-            brand: 'AMD',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'AMD Ryzen™ 9 9950X 16-Core 32-Thread AM5 Processor',
-            link: 'product-details.html?id=prod-2',
-            specs: ['16C / 32T', '5.7 GHz Boost', '80MB Cache', 'Socket AM5'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (94 reviews)'
-            },
-            price: {
-                current: '$599.00',
-                original: '$649.00'
-            }
-        },
-        {
-            id: 'prod-3',
-            badge: { text: 'SAVE $50', type: 'savings' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80',
-                alt: 'Samsung 990 EVO Plus 4TB PCIe Gen5 NVMe'
-            },
-            brand: 'Samsung V-NAND',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Samsung 990 EVO Plus 4TB PCIe Gen5 x4 NVMe M.2 SSD',
-            link: 'product-details.html?id=prod-3',
-            specs: ['14,500 MB/s', '4TB Capacity', 'PCIe 5.0', '2400 TBW'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.8 (210 reviews)'
-            },
-            price: {
-                current: '$289.00',
-                original: '$349.00'
-            }
-        },
-        {
-            id: 'prod-4',
-            badge: { text: 'SPECIAL PRICE', type: 'special-price' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&auto=format&fit=crop&q=80',
-                alt: 'Clarity Pro 32-inch 4K QD-OLED Studio Monitor'
-            },
-            brand: 'ViewMaster Tech',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Clarity Pro 32" 4K UHD 240Hz 0.03ms QD-OLED Studio Gaming Monitor',
-            link: 'product-details.html?id=prod-4',
-            specs: ['3840 x 2160', '240Hz OLED', '0.03ms GtG', '90W USB-C'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (86 reviews)'
-            },
-            price: {
-                current: '$849.00',
-                original: '$999.00'
-            }
-        },
-        {
-            id: 'prod-33',
-            badge: { text: '-20% OFF', type: 'discount' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80',
-                alt: 'Apex Pro CNC Aluminum Mechanical Keyboard'
-            },
-            brand: 'Keychronix',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Apex Pro Solid CNC Aluminum Gasket Wireless Keyboard',
-            link: 'product-details.html?id=prod-1',
-            specs: ['Gasket Mount', 'Hot-Swap MX', '2.4GHz / BT 5.3', 'RGB Backlit'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (128 reviews)'
-            },
-            price: {
-                current: '$183.20',
-                original: '$229.00'
-            }
-        },
-        {
-            id: 'prod-8',
-            badge: { text: 'TRENDING NOW', type: 'trending' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80',
-                alt: 'Aerox Ultralight Wireless Gaming Mouse'
-            },
-            brand: 'AeroTech',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Aerox 59g Ultra-Lightweight 26K DPI Optical Switch Mouse',
-            link: 'product-details.html?id=prod-8',
-            specs: ['59g Weight', '26K PixArt Sensor', '90M Click Optical', '80h Battery'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.7 (164 reviews)'
-            },
-            price: {
-                current: '$79.00',
-                original: '$99.00'
-            }
-        },
-        {
-            id: 'prod-9',
-            badge: { text: 'FREE SHIPPING', type: 'shipping' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1562976540-1502c2145186?w=800&auto=format&fit=crop&q=80',
-                alt: 'Corsair Dominator Titanium 64GB DDR5 RAM Kit'
-            },
-            brand: 'Corsair Memory',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Corsair Dominator Titanium 64GB (2x32GB) DDR5 7200MHz CL34',
-            link: 'product-details.html?id=prod-9',
-            specs: ['64GB (2x32GB)', '7200 MT/s', 'CL34 Latency', 'XMP & EXPO'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (78 reviews)'
-            },
-            price: {
-                current: '$249.00',
-                original: '$289.00'
-            }
-        },
-        {
-            id: 'prod-10',
-            badge: { text: 'TOP RATED', type: 'toprated' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80',
-                alt: 'ASUS ROG Thor 1000W ATX 3.1 Power Supply'
-            },
-            brand: 'ASUS ROG',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'ASUS ROG Thor 1000W Platinum II ATX 3.1 Modular Power Supply',
-            link: 'product-details.html?id=prod-10',
-            specs: ['1000 Watts', '80+ Platinum', 'PCIe Gen5 12V-2x6', 'OLED Power Meter'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.8 (64 reviews)'
-            },
-            price: {
-                current: '$329.00',
-                original: '$369.00'
-            }
-        },
-        {
-            id: 'prod-11',
-            badge: { text: 'DEAL OF THE DAY', type: 'deal' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800&auto=format&fit=crop&q=80',
-                alt: 'NZXT Kraken Elite 360 RGB AIO Liquid CPU Cooler'
-            },
-            brand: 'NZXT',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'NZXT Kraken Elite 360 RGB 360mm AIO Liquid Cooler with LCD Display',
-            link: 'product-details.html?id=prod-11',
-            specs: ['360mm Radiator', '2.36" LCD Screen', 'AM5 / LGA1851', 'PWM F120 Core'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (112 reviews)'
-            },
-            price: {
-                current: '$279.00',
-                original: '$309.00'
-            }
-        },
-        {
-            id: 'prod-32',
-            badge: { text: 'LOW STOCK', type: 'stock' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80',
-                alt: 'Nova ANC Spatial Audio Headset'
-            },
-            brand: 'Acoustix',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Nova ANC Spatial Audio 2.4GHz Lossless Gaming Headset',
-            link: 'product-details.html?id=prod-2',
-            specs: ['40mm Beryllium', 'Hybrid ANC', '2.4GHz + BT 5.3', '45h Battery'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.8 (94 reviews)'
-            },
-            price: {
-                current: '$279.00',
-                original: '$329.00'
-            }
-        },
-        {
-            id: 'prod-36',
-            badge: { text: 'BEST SELLER', type: 'bestseller' },
-            image: {
-                src: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&auto=format&fit=crop&q=80',
-                alt: 'ErgoFlow MagSpeed Wireless Mouse'
-            },
-            brand: 'LogiTech',
-            stock: {
-                statusClass: 'low-stock',
-                text: 'Only 4 left'
-            },
-            title: 'ErgoFlow 8,000 DPI MagSpeed Darkfield Ergonomic Mouse',
-            link: 'product-details.html?id=prod-3',
-            specs: ['8,000 DPI Glass', 'MagSpeed Wheel', 'Multi-Device Flow', 'USB-C Quick'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (210 reviews)'
-            },
-            price: {
-                current: '$99.00',
-                original: '$119.00'
-            }
-        },
-        {
-            id: 'prod-7',
-            badge: null,
-            image: {
-                src: 'https://images.unsplash.com/photo-1595225476474-87563907a212?w=800&auto=format&fit=crop&q=80',
-                alt: 'Custom Aviator USB-C Fast Charge Cable'
-            },
-            brand: 'LUMEN Craft',
-            stock: {
-                statusClass: 'in-stock',
-                text: 'In Stock'
-            },
-            title: 'Custom Double-Sleeved GX16 Aviator USB-C Braided Fast Charge Cable',
-            link: 'product-details.html?id=prod-7',
-            specs: ['GX16 Metal Quick', 'PET Double Sleeve', '6-Inch Coiled', 'Gold USB-C'],
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (310 reviews)'
-            },
-            price: {
-                current: '$34.00',
-                original: '$42.00'
-            }
-        }
-    ];
-
-    const recommendedComponents = [
-        {
-            id: 'prod-8',
-            image: {
-                src: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80',
-                alt: 'Aerox Gaming Mouse'
-            },
-            brand: 'AeroTech',
-            title: 'Aerox 59g Ultralight 26K DPI Wireless Mouse',
-            link: 'product-details.html?id=prod-8',
-            rating: {
-                stars: '★★★★★',
-                text: '4.7 (164)'
-            },
-            price: {
-                current: '$79.00'
-            }
-        },
-        {
-            id: 'prod-6',
-            image: {
-                src: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&auto=format&fit=crop&q=80',
-                alt: 'Merino Wool Desk Mat'
-            },
-            brand: 'NordicCraft',
-            title: 'Merino Wool Acoustic XXL Desk Pad (900x400)',
-            link: 'product-details.html?id=prod-6',
-            rating: {
-                stars: '★★★★★',
-                text: '4.8 (220)'
-            },
-            price: {
-                current: '$45.00'
-            }
-        },
-        {
-            id: 'prod-1',
-            image: {
-                src: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80',
-                alt: 'Apex Pro Keyboard'
-            },
-            brand: 'Keychronix',
-            title: 'Apex Pro Aluminum Wireless Keyboard',
-            link: 'product-details.html?id=prod-1',
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (128)'
-            },
-            price: {
-                current: '$183.20'
-            }
-        },
-        {
-            id: 'prod-4',
-            image: {
-                src: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&auto=format&fit=crop&q=80',
-                alt: 'Clarity 27 4K Studio Display'
-            },
-            brand: 'ViewMaster',
-            title: 'Clarity 27" 4K UHD 90W USB-C Display',
-            link: 'product-details.html?id=prod-4',
-            rating: {
-                stars: '★★★★★',
-                text: '4.9 (86)'
-            },
-            price: {
-                current: '$549.00'
-            }
-        }
-    ];
-
-    const storeGuarantees = [
-        {
-            id: 'guarantee-1',
-            icon: '🛡️',
-            title: '100% Genuine Hardware',
-            description: 'Authorized retailer direct from manufacturers'
-        },
-        {
-            id: 'guarantee-2',
-            icon: '📜',
-            title: 'Manufacturer Warranty',
-            description: 'Full brand warranty on every part'
-        },
-        {
-            id: 'guarantee-3',
-            icon: '🚚',
-            title: 'Fast Insured Shipping',
-            description: 'Anti-static boxed with signature required'
-        },
-        {
-            id: 'guarantee-4',
-            icon: '🔄',
-            title: '30-Day Easy Returns',
-            description: 'No hassle refund & exchange policy'
-        }
-    ];
-
+    const [searchParams] = useSearchParams();
     const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    // Search State (initialized from URL if present)
+    const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || searchParams.get('q') || '');
+
+    // Filter States (initialized from URL if present)
+    const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get('category') || 'all');
+    const [selectedSubcategory, setSelectedSubcategory] = useState(() => searchParams.get('subcategory') || '');
+    const [selectedBrands, setSelectedBrands] = useState([]);
+    const [priceRange, setPriceRange] = useState([0, 5000]);
+    const [selectedAvailability, setSelectedAvailability] = useState([]);
+    const [selectedRating, setSelectedRating] = useState(0);
+    const [selectedDiscount, setSelectedDiscount] = useState(0);
+
+    // Toolbar States
+    const [sortBy, setSortBy] = useState('recommended');
+    const [viewMode, setViewMode] = useState('grid');
+    const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+    // Synchronize filters when URL search params change (e.g. navigation from navbar or mega menu)
     useEffect(() => {
-        const loadHomepageProducts = async () => {
+        const query = searchParams.get('search') ?? searchParams.get('q');
+        const cat = searchParams.get('category');
+        const subcat = searchParams.get('subcategory');
+
+        if (query !== null) {
+            setSearchQuery(query);
+        }
+        if (cat !== null) {
+            setSelectedCategory(cat);
+            setSelectedSubcategory(subcat || '');
+        } else if (subcat !== null) {
+            setSelectedSubcategory(subcat);
+        }
+    }, [searchParams]);
+
+    useEffect(() => {
+        const loadProducts = async () => {
+            setLoading(true);
+            setError('');
+
             const result = await getShoppageProducts();
 
             if (!result.success) {
-                console.log(result.error);
+                console.error(result.error);
+                setError(result.error || 'Failed to load products');
+                setLoading(false);
                 return;
             }
 
-            setProducts(result.products);
+            setProducts(result.products || []);
+            setLoading(false);
         };
 
-        loadHomepageProducts();
+        loadProducts();
     }, []);
+
+    // Handlers
+    const handleSelectCategory = (category, subcategory = '') => {
+        setSelectedCategory(category);
+        setSelectedSubcategory(subcategory);
+    };
+
+    const handleToggleBrand = (brand) => {
+        setSelectedBrands(prev =>
+            prev.includes(brand) ? prev.filter(b => b !== brand) : [...prev, brand]
+        );
+    };
+
+    const handleToggleAvailability = (status) => {
+        setSelectedAvailability(prev =>
+            prev.includes(status) ? prev.filter(s => s !== status) : [...prev, status]
+        );
+    };
+
+    const handleClearAll = () => {
+        setSearchQuery('');
+        setSelectedCategory('all');
+        setSelectedSubcategory('');
+        setSelectedBrands([]);
+        setPriceRange([0, 5000]);
+        setSelectedAvailability([]);
+        setSelectedRating(0);
+        setSelectedDiscount(0);
+    };
+
+    // Filter & Sort Calculation
+    const filteredProducts = useMemo(() => {
+        let list = [...products];
+
+        // 0. Search Query Filter
+        if (searchQuery.trim()) {
+            const q = searchQuery.toLowerCase().trim();
+            list = list.filter(p => {
+                const title = (p.title || p.name || '').toLowerCase();
+                const brand = (p.brand || p.brandPill || '').toLowerCase();
+                const category = (p.category || '').toLowerCase();
+                const subCategory = (p.subCategory || '').toLowerCase();
+                const specs = (p.cardSpecs || []).join(' ').toLowerCase();
+                return (
+                    title.includes(q) ||
+                    brand.includes(q) ||
+                    category.includes(q) ||
+                    subCategory.includes(q) ||
+                    specs.includes(q)
+                );
+            });
+        }
+
+        // 1. Category Filter
+        if (selectedCategory && selectedCategory !== 'all') {
+            const catLower = selectedCategory.toLowerCase().trim();
+            list = list.filter(p => (p.category || '').toLowerCase().trim() === catLower);
+        }
+
+        // 2. Subcategory Filter
+        if (selectedSubcategory) {
+            const subcatLower = selectedSubcategory.toLowerCase().trim();
+            list = list.filter(p => (p.subCategory || '').toLowerCase().trim() === subcatLower);
+        }
+
+        // 3. Brands Filter
+        if (selectedBrands.length > 0) {
+            list = list.filter(p => {
+                const brandStr = (p.brand || p.brandPill || '').toLowerCase();
+                return selectedBrands.some(b => brandStr.includes(b.toLowerCase()));
+            });
+        }
+
+        // 4. Price Filter
+        const [minPrice, maxPrice] = priceRange;
+        list = list.filter(p => {
+            const price = Number(p.currentPrice) || 0;
+            return price >= minPrice && price <= maxPrice;
+        });
+
+        // 5. Availability Filter
+        if (selectedAvailability.length > 0) {
+            list = list.filter(p => {
+                const stockStr = (p.stock || '').toLowerCase();
+                const remaining = Number(p.remaining) || 0;
+                return selectedAvailability.some(av => {
+                    if (av === 'in-stock') return remaining > 10 || stockStr.includes('in stock');
+                    if (av === 'low-stock') return remaining > 0 && remaining <= 10;
+                    if (av === 'preorder') return stockStr.includes('special') || stockStr.includes('pre-order') || remaining === 0;
+                    return true;
+                });
+            });
+        }
+
+        // 6. Rating Filter
+        if (selectedRating > 0) {
+            list = list.filter(p => (Number(p.reviewScore) || 0) >= selectedRating);
+        }
+
+        // 7. Discount / Deals Filter
+        if (selectedDiscount > 0) {
+            list = list.filter(p => {
+                const discNum = parseInt(String(p.discount || '').replace(/[^0-9]/g, ''), 10) || 0;
+                return discNum >= selectedDiscount;
+            });
+        }
+
+        // 8. Sorting
+        if (sortBy === 'price-low') {
+            list.sort((a, b) => (Number(a.currentPrice) || 0) - (Number(b.currentPrice) || 0));
+        } else if (sortBy === 'price-high') {
+            list.sort((a, b) => (Number(b.currentPrice) || 0) - (Number(a.currentPrice) || 0));
+        } else if (sortBy === 'rating') {
+            list.sort((a, b) => (Number(b.reviewScore) || 0) - (Number(a.reviewScore) || 0));
+        } else if (sortBy === 'bestselling') {
+            list.sort((a, b) => (Number(b.soldThisMonth) || 0) - (Number(a.soldThisMonth) || 0));
+        } else if (sortBy === 'discount') {
+            list.sort((a, b) => {
+                const da = parseInt(String(a.discount || '').replace(/[^0-9]/g, ''), 10) || 0;
+                const db = parseInt(String(b.discount || '').replace(/[^0-9]/g, ''), 10) || 0;
+                return db - da;
+            });
+        }
+
+        return list;
+    }, [products, searchQuery, selectedCategory, selectedSubcategory, selectedBrands, priceRange, selectedAvailability, selectedRating, selectedDiscount, sortBy]);
+
+    // Active Chips Data
+    const activeChips = useMemo(() => {
+        const chips = [];
+
+        if (searchQuery.trim()) {
+            chips.push({
+                id: 'search-chip',
+                label: `Search: "${searchQuery}"`,
+                onRemove: () => setSearchQuery('')
+            });
+        }
+
+        if (selectedCategory && selectedCategory !== 'all') {
+            chips.push({
+                id: 'cat-chip',
+                label: selectedSubcategory ? `${selectedCategory} > ${selectedSubcategory}` : selectedCategory,
+                onRemove: () => {
+                    setSelectedCategory('all');
+                    setSelectedSubcategory('');
+                }
+            });
+        }
+
+        selectedBrands.forEach(b => {
+            chips.push({
+                id: `brand-${b}`,
+                label: b,
+                onRemove: () => handleToggleBrand(b)
+            });
+        });
+
+        if (priceRange[0] > 0 || priceRange[1] < 5000) {
+            chips.push({
+                id: 'price-chip',
+                label: `$${priceRange[0]} - $${priceRange[1].toLocaleString()}`,
+                onRemove: () => setPriceRange([0, 5000])
+            });
+        }
+
+        selectedAvailability.forEach(av => {
+            const label = av === 'in-stock' ? 'In Stock' : av === 'low-stock' ? 'Low Stock' : 'Pre-Order';
+            chips.push({
+                id: `av-${av}`,
+                label,
+                onRemove: () => handleToggleAvailability(av)
+            });
+        });
+
+        if (selectedRating > 0) {
+            chips.push({
+                id: 'rating-chip',
+                label: `★ ${selectedRating}+`,
+                onRemove: () => setSelectedRating(0)
+            });
+        }
+
+        if (selectedDiscount > 0) {
+            chips.push({
+                id: 'discount-chip',
+                label: `${selectedDiscount}%+ Off`,
+                onRemove: () => setSelectedDiscount(0)
+            });
+        }
+
+        return chips;
+    }, [searchQuery, selectedCategory, selectedSubcategory, selectedBrands, priceRange, selectedAvailability, selectedRating, selectedDiscount]);
 
     return (
         <main>
-            {/* <ShopSearchBox /> */}
-            {/* <ShopQuickCategory /> */}
+            <BreadcrumbNavigation path={['Home', 'Shop']} />
 
             <section className="catalog-main-section">
                 <div className="container">
+                    {/* Full-width Search Bar spanning entire horizontal layout above sidebar and catalog */}
+                    <ShopSearchBox
+                        searchQuery={searchQuery}
+                        onSearchChange={setSearchQuery}
+                        onClearSearch={() => setSearchQuery('')}
+                    />
+
                     <div className="catalog-layout">
-                        <ShopSidebar />
+                        {/* Interactive Filter Sidebar */}
+                        <ShopSidebar
+                            products={products}
+                            selectedCategory={selectedCategory}
+                            selectedSubcategory={selectedSubcategory}
+                            onSelectCategory={handleSelectCategory}
+                            selectedBrands={selectedBrands}
+                            onToggleBrand={handleToggleBrand}
+                            priceRange={priceRange}
+                            onChangePriceRange={setPriceRange}
+                            selectedAvailability={selectedAvailability}
+                            onToggleAvailability={handleToggleAvailability}
+                            selectedRating={selectedRating}
+                            onSelectRating={setSelectedRating}
+                            selectedDiscount={selectedDiscount}
+                            onSelectDiscount={setSelectedDiscount}
+                            onClearAll={handleClearAll}
+                            isOpenMobile={isMobileFilterOpen}
+                            onCloseMobile={() => setIsMobileFilterOpen(false)}
+                        />
 
                         <div className="catalog-content-col">
-                            {/* <ShopCatalogToolbar /> */}
+                            {/* Toolbar with live counts, sorting, and view toggle */}
+                            <ShopCatalogToolbar
+                                showingCount={filteredProducts.length}
+                                totalCount={products.length}
+                                sortBy={sortBy}
+                                onSortChange={setSortBy}
+                                onOpenMobileFilter={() => setIsMobileFilterOpen(true)}
+                                activeFilterCount={activeChips.length}
+                                viewMode={viewMode}
+                                onViewModeChange={setViewMode}
+                            />
 
-                            <div className="catalog-product-grid" id="catalog-products-container">
-                                {products.map((item) => (
-                                    <ProductCard key={item.id} productId={item.it} productData={item} block="shop" />
-                                ))}
-                            </div>
+                            {/* Active Filter Chips Row */}
+                            {activeChips.length > 0 && (
+                                <div className="catalog-active-filters-row">
+                                    <div className="catalog-active-chips">
+                                        <span className="catalog-chips-label">Active Filters:</span>
+                                        {activeChips.map(chip => (
+                                            <button
+                                                key={chip.id}
+                                                className="catalog-filter-chip"
+                                                onClick={chip.onRemove}
+                                                type="button"
+                                            >
+                                                <span>{chip.label}</span>
+                                                <small>✕</small>
+                                            </button>
+                                        ))}
+                                        <button
+                                            className="catalog-clear-all-chip"
+                                            onClick={handleClearAll}
+                                            type="button"
+                                        >
+                                            Clear All
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Loading State */}
+                            {loading && (
+                                <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--color-text-muted)' }}>
+                                    Loading hardware catalog...
+                                </div>
+                            )}
+
+                            {/* Error State */}
+                            {error && (
+                                <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--color-error)' }}>
+                                    {error}
+                                </div>
+                            )}
+
+                            {/* Products Grid / List */}
+                            {!loading && !error && filteredProducts.length > 0 && (
+                                <div
+                                    className={`catalog-product-grid ${viewMode === 'list' ? 'list-view' : ''}`}
+                                    id="catalog-products-container"
+                                >
+                                    {filteredProducts.map((item) => (
+                                        <ProductCard
+                                            key={item.id}
+                                            productId={item.id}
+                                            productData={item}
+                                            block="shop"
+                                        />
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Empty State */}
+                            {!loading && !error && filteredProducts.length === 0 && (
+                                <div
+                                    className="catalog-empty-state"
+                                    style={{
+                                        padding: '60px 20px',
+                                        textAlign: 'center',
+                                        background: 'var(--color-surface)',
+                                        borderRadius: 'var(--radius-xl)',
+                                        border: '1px solid var(--color-border)',
+                                        marginTop: '16px'
+                                    }}
+                                >
+                                    <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>🔍</div>
+                                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '6px', color: 'var(--color-text-primary)' }}>
+                                        {searchQuery ? `No products found for "${searchQuery}"` : 'No matching products found'}
+                                    </h3>
+                                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', marginBottom: '20px' }}>
+                                        {searchQuery ? 'Check for typos or try searching with different keywords.' : 'Try broadening your search or resetting active filters.'}
+                                    </p>
+                                    <button
+                                        className="btn btn-secondary"
+                                        onClick={handleClearAll}
+                                        type="button"
+                                    >
+                                        Reset All Filters
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

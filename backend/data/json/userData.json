@@ -1709,5 +1709,36 @@
                 "isRead": true
             }
         ]
+    },
+    {
+        "id": "EO0nkRWsGleERnbDc0tWZWh4afo1",
+        "accountStatus": "active",
+        "profile": {
+            "firstName": "Demo",
+            "lastName": "User",
+            "email": "demo.account@lumen.com",
+            "phone": "",
+            "avatarInitials": "DU",
+            "avatarUrl": "",
+            "joinedDate": ""
+        },
+        "security": {
+            "twoFactorEnabled": false,
+            "lastPasswordChange": "",
+            "activeSessions": []
+        },
+        "preferences": {
+            "currency": "USD",
+            "marketingEmails": false,
+            "orderUpdatesSms": false,
+            "theme": "light"
+        },
+        "addresses": [],
+        "paymentMethods": [],
+        "wishlist": [],
+        "cartList": [],
+        "recentOrdersSummary": [],
+        "reviewsSummary": [],
+        "notifications": []
     }
 ]

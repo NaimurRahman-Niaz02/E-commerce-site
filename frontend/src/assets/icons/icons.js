@@ -129,3 +129,13 @@ export const RefreshIcon = ({ size = 18, strokeWidth = 2, className = '' }) => (
         <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
     </svg>
 );
+
+export const CompareIcon = ({ size = 18, strokeWidth = 2, className = '' }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M16 3l4 4-4 4" />
+        <path d="M20 7H4" />
+        <path d="M8 21l-4-4 4-4" />
+        <path d="M4 17h16" />
+    </svg>
+);
+

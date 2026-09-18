@@ -14,7 +14,7 @@ const AuthProvider = ({ children }) => {
     }
 
     const [user, setUser] = useState(initialUser);
-    const [uid, setUid] = useState(initialUser?.uid || null);
+    const [userId, setUserId] = useState(initialUser?.uid || null);
     const [loading, setLoading] = useState(!storedAuth);
 
     useEffect(() => {
@@ -26,12 +26,13 @@ const AuthProvider = ({ children }) => {
                     phoneNumber: currentUser.phoneNumber || null,
                     photoURL: currentUser.photoURL || null,
                 };
+                
                 setUser(userData);
-                setUid(currentUser.uid);
+                setUserId(currentUser.uid);
                 sessionStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
             } else {
                 setUser(null);
-                setUid(null);
+                setUserId(null);
                 sessionStorage.setItem(STORAGE_KEY, 'loggedOut');
             }
             setLoading(false);
@@ -42,7 +43,7 @@ const AuthProvider = ({ children }) => {
 
     const authInfo = {
         user,
-        uid,
+        userId,
         loading
     };
 
