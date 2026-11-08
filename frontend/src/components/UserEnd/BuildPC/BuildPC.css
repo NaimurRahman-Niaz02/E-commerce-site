@@ -7,15 +7,15 @@
 }
 
 .build-intro-box {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: var(--space-4) 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-6);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .build-intro-badge {
@@ -142,7 +142,7 @@
 
 .build-workbench-layout {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 360px;
   gap: var(--space-6);
   align-items: start;
 }
@@ -278,10 +278,11 @@
   background: var(--color-surface-subtle);
 }
 
-/* Sticky Build Summary Sidebar */
+/* Sticky Build Summary Sidebar - Pinned & Never Lost Under Scrolling */
 .build-summary-sidebar {
   position: sticky;
   top: 90px;
+  width: 100%;
 }
 
 .build-summary-card {
@@ -290,6 +291,10 @@
   border-radius: var(--radius-2xl);
   padding: var(--space-5);
   box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 110px);
+  box-sizing: border-box;
 }
 
 .build-summary-top {
@@ -297,6 +302,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: var(--space-3);
+  flex-shrink: 0;
 }
 
 .build-summary-title {
@@ -309,6 +315,33 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 80px;
+  padding-right: 6px;
+  margin-bottom: var(--space-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.build-summary-items::-webkit-scrollbar {
+  width: 5px;
+}
+
+.build-summary-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.build-summary-items::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.build-summary-footer-pinned {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
 .build-line-item {
@@ -399,13 +432,16 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: var(--space-3);
   margin-bottom: var(--space-4);
+  padding-block: var(--space-1);
 }
 
 .build-total-row span {
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
 }
 
 .build-total-price {
@@ -413,12 +449,15 @@
   font-weight: 900;
   color: var(--color-text-primary);
   font-family: var(--font-family-mono);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-.build-action-stack {
+.build-action-stack,
+.build-summary-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 12px;
 }
 
 .build-warranty-guarantee {
@@ -846,4 +885,38 @@
 .build-compat-item.warning {
   color: #d97706;
 }
+
+/* Product Details Style FAQ */
+.details-qa-section {
+  padding-block: var(--space-8);
+  background: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.details-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.details-qa-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.details-qa-q {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+
+.details-qa-a {
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
 

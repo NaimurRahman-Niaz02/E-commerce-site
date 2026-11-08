@@ -57,8 +57,8 @@ function App() {
                                     <Route path="/home" element={<Home />} />
                                     <Route path="/shop" element={<Shop />} />
                                     <Route path="/compare" element={<Compare />} />
+                                    <Route path="/buildpc" element={<BuildPC />} />
                                 {/* <Route path="/special" element={<Special />} /> */}
-                                {/* <Route path="/buildpc" element={<BuildPC />} /> */}
                                 {/* <Route path="/blogs" element={<Blogs />} /> */}
                                 {/* <Route path="/events" element={<Events />} /> */}
                                     <Route path="/about" element={<About />} />

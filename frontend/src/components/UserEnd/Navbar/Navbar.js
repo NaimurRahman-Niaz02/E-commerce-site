@@ -89,8 +89,8 @@ const Navbar = () => {
                                 <span className="nav-badge-count">{compareCount}</span>
                             )}
                         </Link>
+                        <Link to="/buildpc" className={`nav-link ${location.pathname === '/buildpc' ? 'active' : ''}`}>Build Your PC</Link>
                         {/* <Link to="/special" className="nav-link">Specials</Link>
-                        <Link to="/buildpc" className="nav-link">Build Your PC</Link>
                         <Link to="/blogs" className="nav-link">Blogs</Link>
                         <Link to="/events" className="nav-link">Events</Link> */}
                         <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About</Link>

@@ -25,7 +25,7 @@ const Home = () => {
             {/* <HomeTopRated /> */}
             <HomeProductsList />
             {/* <HomeRecommand /> */}
-            {/* <HomeBuildPC /> */}
+            <HomeBuildPC />
             {/* <HomeEvents /> */}
             {/* <HomeBlogs /> */}
             <HomeAbout />

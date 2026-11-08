@@ -64,7 +64,7 @@ const Footer = () => {
                             <li><a href="#shipping">Shipping & Delivery Policy</a></li>
                             <li><Link to="/about">Warranty Registration</Link></li>
                             <li><a href="#trust-section">Easy 30-Day Returns</a></li>
-                            <li><a href="pages/build-pc.html">PC Compatibility Tool</a></li>
+                            <li><Link to="/buildpc">PC Compatibility Tool & Builder</Link></li>
                         </ul>
                     </div>
 
