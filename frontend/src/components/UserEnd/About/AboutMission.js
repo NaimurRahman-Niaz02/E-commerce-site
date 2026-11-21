@@ -49,4 +49,3 @@ const AboutMission = ({ data }) => {
 };
 
 export default AboutMission;
-

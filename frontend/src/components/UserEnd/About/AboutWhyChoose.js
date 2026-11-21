@@ -39,4 +39,3 @@ const AboutWhyChoose = ({ data }) => {
 };
 
 export default AboutWhyChoose;
-

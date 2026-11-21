@@ -79,4 +79,3 @@ const AboutValues = ({ values }) => {
 };
 
 export default AboutValues;
-

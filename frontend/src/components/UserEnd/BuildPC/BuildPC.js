@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNavigation';
 import BuildPCStage from './BuildPCStage/BuildPCStage';
 import { STAGES, FAQS } from './pcBuilderData';
-import useAuth from '../Authentication/Core/useAuth';
+import useAuth from '../../../authentication/useAuth';
 import { addProductToCartlist } from '../../../api/apiManager';
 import './BuildPC.css';
 

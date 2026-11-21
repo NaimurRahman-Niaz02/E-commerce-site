@@ -192,6 +192,10 @@ const HelpSupport = ({ user }) => {
                 </div>
             </form>
 
+            {isLoadingTickets && (
+                <p style={{ color: 'var(--color-text-secondary)', padding: '1rem 0' }}>Loading your previous support requests...</p>
+            )}
+
             {tickets.length > 0 && (
                 <div className="support-tickets-history">
                     <h3 className="support-history-title">My Support Requests ({tickets.length})</h3>

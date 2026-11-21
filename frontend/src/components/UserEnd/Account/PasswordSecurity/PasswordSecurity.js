@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './PasswordSecurity.css';
-import { changeAccountPassword } from '../../Authentication/Core/AuthService';
+import { changeAccountPassword } from '../../../../authentication/AuthService';
 
 const PasswordSecurity = ({ user }) => {
     const [currentPassword, setCurrentPassword] = useState('');

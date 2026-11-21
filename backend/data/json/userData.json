@@ -1,5 +1,112 @@
 [
     {
+        "id": "L5kFDg8QGbUC1JhgYfCNhbkF8GG3",
+        "role": "admin",
+        "accountStatus": "active",
+        "profile": {
+            "firstName": "System",
+            "lastName": "Admin",
+            "email": "admin@lumen.com",
+            "phone": "1-800-555-LUMEN",
+            "avatarInitials": "SA",
+            "avatarUrl": "",
+            "joinedDate": "2026-11-20"
+        },
+        "security": {
+            "twoFactorEnabled": false,
+            "lastPasswordChange": "2026-11-20",
+            "activeSessions": []
+        },
+        "preferences": {
+            "currency": "USD",
+            "marketingEmails": false,
+            "orderUpdatesSms": false,
+            "theme": "light"
+        },
+        "addresses": [
+            {
+                "id": "addr-admin-01",
+                "type": "HQ",
+                "recipientName": "LUMEN Admin Team",
+                "street": "742 Evergreen Terrace, Suite 400",
+                "city": "San Francisco",
+                "state": "CA",
+                "zip": "94107",
+                "country": "United States",
+                "phone": "1-800-555-LUMEN",
+                "isDefault": true
+            }
+        ],
+        "paymentMethods": [],
+        "wishlist": [],
+        "cartList": [],
+        "recentOrdersSummary": [],
+        "ordersSummary": [
+            {
+                "orderId": "ORD-20261120-7117",
+                "items": [
+                    {
+                        "productId": "lap-001",
+                        "quantity": 1,
+                        "variants": [
+                            {
+                                "type": "Memory",
+                                "name": "48GB Unified",
+                                "priceModifier": 0
+                            },
+                            {
+                                "type": "Color",
+                                "name": "Space Black",
+                                "priceModifier": 0
+                            }
+                        ],
+                        "unitPrice": 3499,
+                        "totalPrice": 3499
+                    }
+                ],
+                "address": {
+                    "name": "LUMEN Admin Team",
+                    "recipientName": "LUMEN Admin Team",
+                    "phone": "1-800-555-LUMEN",
+                    "apartment": "",
+                    "suite": "",
+                    "street": "742 Evergreen Terrace, Suite 400",
+                    "villageArea": "San Francisco",
+                    "city": "San Francisco",
+                    "thana": "CA",
+                    "state": "CA",
+                    "postalCode": "",
+                    "zipCode": "",
+                    "postal": "",
+                    "district": "United States",
+                    "country": "Bangladesh"
+                },
+                "delivery": {
+                    "name": "Standard Carbon-Neutral Delivery",
+                    "price": 0
+                },
+                "cost": {
+                    "subtotal": 3499.0,
+                    "discount": 0.0,
+                    "tax": 279.92,
+                    "grandTotal": 3778.92
+                },
+                "payment": {
+                    "method": "card",
+                    "status": "paid",
+                    "transaction": "TXN-25391905",
+                    "card": {
+                        "last4": "3344"
+                    }
+                },
+                "orderStatus": "processing",
+                "orderDate": "2026-11-20T18:13:16.275385Z"
+            }
+        ],
+        "reviewsSummary": [],
+        "notifications": []
+    },
+    {
         "id": "usr_998811223",
         "accountStatus": "active",
         "membership": {
@@ -1637,7 +1744,8 @@
                 },
                 "delivery": {
                     "name": "Standard Carbon-Neutral Delivery",
-                    "price": 0
+                    "price": 0,
+                    "trackingNumber": "1Z9999999999999999"
                 },
                 "cost": {
                     "subtotal": 4199.0,
@@ -1653,8 +1761,9 @@
                         "last4": "5566"
                     }
                 },
-                "orderStatus": "processing",
-                "orderDate": "2026-09-16T21:29:18.222837Z"
+                "orderStatus": "shipped",
+                "orderDate": "2026-09-16T21:29:18.222837Z",
+                "updatedAt": "2026-11-20T19:26:10.519269+00:00"
             }
         ],
         "reviewsSummary": [

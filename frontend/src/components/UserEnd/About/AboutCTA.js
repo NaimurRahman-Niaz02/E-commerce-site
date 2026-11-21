@@ -8,7 +8,7 @@ const AboutCTA = ({ data }) => {
                 <div className="about-cta-card">
                     {/* Background ambient lighting */}
                     <div className="about-cta-glow" aria-hidden="true" />
-                    
+
                     <div className="about-cta-grid">
                         <div className="about-cta-content">
                             <div className="about-eyebrow about-eyebrow-dark">
@@ -53,4 +53,3 @@ const AboutCTA = ({ data }) => {
 };
 
 export default AboutCTA;
-

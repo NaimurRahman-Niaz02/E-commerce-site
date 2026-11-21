@@ -1,0 +1,58 @@
+[
+    {
+        "id": "cpn-001",
+        "code": "WELCOME10",
+        "discountType": "percentage",
+        "discountValue": 10,
+        "description": "10% off storewide for newly registered hardware builders",
+        "minSpend": 50.0,
+        "maxUses": 500,
+        "usedCount": 89,
+        "startDate": "2026-01-01",
+        "expiryDate": "2026-12-31",
+        "active": true,
+        "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+        "id": "cpn-002",
+        "code": "FREESHIP",
+        "discountType": "fixed",
+        "discountValue": 14.99,
+        "description": "Free standard expedited shipping on qualifying orders",
+        "minSpend": 40.0,
+        "maxUses": 1000,
+        "usedCount": 310,
+        "startDate": "2026-01-01",
+        "expiryDate": "2026-12-31",
+        "active": true,
+        "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+        "id": "cpn-003",
+        "code": "RTX50",
+        "discountType": "fixed",
+        "discountValue": 100.0,
+        "description": "Launch promotional rebate on NVIDIA RTX 50-Series Blackwell GPUs",
+        "minSpend": 1000.0,
+        "maxUses": 200,
+        "usedCount": 42,
+        "startDate": "2026-09-01",
+        "expiryDate": "2026-12-31",
+        "active": true,
+        "createdAt": "2026-09-01T00:00:00Z"
+    },
+    {
+        "id": "cpn-004",
+        "code": "FLASH25",
+        "discountType": "percentage",
+        "discountValue": 25,
+        "description": "Seasonal 25% flash clearance on boutique mechanical keyboards",
+        "minSpend": 120.0,
+        "maxUses": 100,
+        "usedCount": 100,
+        "startDate": "2026-10-01",
+        "expiryDate": "2026-10-31",
+        "active": false,
+        "createdAt": "2026-10-01T00:00:00Z"
+    }
+]

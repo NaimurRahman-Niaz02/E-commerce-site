@@ -67,4 +67,3 @@ const AboutStory = ({ data }) => {
 };
 
 export default AboutStory;
-

@@ -2,6 +2,7 @@ import os
 import json
 import uuid
 import random
+import threading
 from pathlib import Path
 from datetime import datetime
 
@@ -14,7 +15,7 @@ from flask_cors import CORS
 # =========================================================
 
 app = Flask(__name__)
-CORS( app, origins=["http://localhost:3000"])
+CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True, allow_headers=["Content-Type", "Authorization"])
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -25,6 +26,10 @@ IMAGE_DIR = DATA_DIR / "images"
 SITE_DATA_FILE = JSON_DIR / "siteData.json"
 PRODUCT_DATA_FILE = JSON_DIR / "productData.json"
 USER_DATA_FILE = JSON_DIR / "userData.json"
+COUPONS_DATA_FILE = JSON_DIR / "coupons.json"
+SETTINGS_DATA_FILE = JSON_DIR / "settings.json"
+
+_file_lock = threading.RLock()
 
 
 # =========================================================
@@ -32,46 +37,48 @@ USER_DATA_FILE = JSON_DIR / "userData.json"
 # =========================================================
 
 def load_json(file_path):
-    try:
-        with open(file_path, "r", encoding="utf-8") as file:
-            return json.load(file)
+    with _file_lock:
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                return json.load(file)
 
-    except FileNotFoundError:
-        print(f"FILE NOT FOUND: {file_path}")
-        return None
+        except FileNotFoundError:
+            print(f"FILE NOT FOUND: {file_path}")
+            return None
 
-    except json.JSONDecodeError as error:
-        print(f"INVALID JSON: {file_path}")
-        print(error)
-        return None
+        except json.JSONDecodeError as error:
+            print(f"INVALID JSON: {file_path}")
+            print(error)
+            return None
 
-    except Exception as error:
-        print(f"ERROR READING JSON: {file_path}")
-        print(error)
-        return None
+        except Exception as error:
+            print(f"ERROR READING JSON: {file_path}")
+            print(error)
+            return None
 
 
 def save_json(file_path, data):
-    try:
-        temp_file = file_path.with_suffix(".tmp")
+    with _file_lock:
+        try:
+            temp_file = file_path.with_suffix(".tmp")
 
-        with open(temp_file, "w", encoding="utf-8") as file:
-            json.dump(
-                data,
-                file,
-                indent=4,
-                ensure_ascii=False
-            )
+            with open(temp_file, "w", encoding="utf-8") as file:
+                json.dump(
+                    data,
+                    file,
+                    indent=4,
+                    ensure_ascii=False
+                )
 
-        temp_file.replace(file_path)
+            temp_file.replace(file_path)
 
-        return True
+            return True
 
-    except Exception as error:
-        print(f"ERROR SAVING JSON: {file_path}")
-        print(error)
+        except Exception as error:
+            print(f"ERROR SAVING JSON: {file_path}")
+            print(error)
 
-        return False
+            return False
 
 
 # =========================================================
@@ -2419,6 +2426,14 @@ def get_user_support_tickets():
         "success": True,
         "userSupport": tickets
     })
+
+
+# =========================================================
+# ADMIN BLUEPRINT REGISTRATION
+# =========================================================
+
+from admin_api import admin_bp
+app.register_blueprint(admin_bp, url_prefix="/api")
 
 
 # =========================================================

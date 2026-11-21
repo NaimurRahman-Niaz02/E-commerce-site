@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { WishlistHeartIcon, CompareIcon } from '../../../assets/icons/icons';
 import { generateSlug } from '../../Common/Functions';
 import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../api/apiManager';
-import useAuth from '../Authentication/Core/useAuth';
+import useAuth from '../../../authentication/useAuth';
 import { useCompare } from '../../../context/CompareContext';
 import './ProductCard.css';
 

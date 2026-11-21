@@ -4,7 +4,6 @@ import ProductCard from '../../ProductCard/ProductCard';
 import { getHomepageProducts } from '../../../../api/apiManager';
 import { Link } from 'react-router-dom';
 import { generateSlug } from '../../../Common/Functions';
-import HomeInlineCompare from './HomeInlineCompare';
 
 const HomeProductsList = () => {
     const [products, setProducts] = useState({
@@ -14,15 +13,12 @@ const HomeProductsList = () => {
     const [bestSellers, setBestSellers] = useState([]);
     const [topRated, setTopRated] = useState([]);
 
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
-
     useEffect(() => {
         const loadHomepageProducts = async () => {
             const result = await getHomepageProducts();
 
             if (!result.success) {
-                console.log(result.error);
+                console.error(result.error);
                 return;
             }
 
@@ -176,9 +172,6 @@ const HomeProductsList = () => {
                                 </div>
                             </div>
                         </div>
-
-                        {/* Inline Hardware Comparison Section */}
-                        {/* <HomeInlineCompare /> */}
 
                         <div className="home-right-grid">
                             {products.group2.map((item, index) => (

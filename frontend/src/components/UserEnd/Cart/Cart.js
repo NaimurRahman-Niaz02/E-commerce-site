@@ -8,8 +8,8 @@ import {
     removeProductFromCartlist,
     updateCartItemQuantity
 } from '../../../api/apiManager';
-import { useCheckout } from '../ProductPurchase/CheckoutContext/CheckoutContext';
-import useAuth from '../Authentication/Core/useAuth';
+import { useCheckout } from '../../../context/CheckoutContext';
+import useAuth from '../../../authentication/useAuth';
 import './Cart.css';
 
 const Cart = () => {
@@ -190,7 +190,7 @@ const Cart = () => {
                             </p>
                             <div className="flex gap-3 justify-center" style={{ marginTop: 'var(--space-4)' }}>
                                 <Link to="/shop" className="btn btn-primary">Browse Hardware Catalog</Link>
-                                <Link to="/special" className="btn btn-secondary">Explore Flash Deals</Link>
+                                <Link to="/shop?sort=discount" className="btn btn-secondary">Explore Hardware Deals</Link>
                             </div>
                         </div>
                     </div>

@@ -11,8 +11,8 @@ import {
     submitProductFAQ,
     submitProductReview
 } from '../../../api/apiManager';
-import useAuth from '../Authentication/Core/useAuth';
-import { useCheckout } from '../ProductPurchase/CheckoutContext/CheckoutContext';
+import useAuth from '../../../authentication/useAuth';
+import { useCheckout } from '../../../context/CheckoutContext';
 import { useCompare } from '../../../context/CompareContext';
 import './ProductDetails.css';
 

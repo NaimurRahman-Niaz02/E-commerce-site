@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, SearchIcon, UnSignedUserIcon, WishlistHeartIcon } from '../../../assets/icons/icons';
 import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
-import useAuth from '../Authentication/Core/useAuth';
+import useAuth from '../../../authentication/useAuth';
 import { useCompare } from '../../../context/CompareContext';
 import './Navbar.css';
 
@@ -21,7 +21,7 @@ const getUserInitials = (user) => {
 const Navbar = () => {
     const location = useLocation();
     const navigate = useNavigate();
-    const { user } = useAuth();
+    const { user, isAdmin, role } = useAuth();
     const { compareCount } = useCompare();
 
     // Global Navbar Search
@@ -90,9 +90,6 @@ const Navbar = () => {
                             )}
                         </Link>
                         <Link to="/buildpc" className={`nav-link ${location.pathname === '/buildpc' ? 'active' : ''}`}>Build Your PC</Link>
-                        {/* <Link to="/special" className="nav-link">Specials</Link>
-                        <Link to="/blogs" className="nav-link">Blogs</Link>
-                        <Link to="/events" className="nav-link">Events</Link> */}
                         <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About</Link>
                     </nav>
 
@@ -205,6 +202,31 @@ const Navbar = () => {
                             ) : (
                                 <Link to="/authentication" state={{ from: location }} className="icon-btn icon-btn-ghost" title="Sign In">
                                     <UnSignedUserIcon />
+                                </Link>
+                            )}
+
+                            {(isAdmin || role === 'admin') && (
+                                <Link
+                                    to="/admin"
+                                    className="admin-nav-pill"
+                                    title="Open LUMEN Operations Admin Panel"
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '5px',
+                                        backgroundColor: '#4f46e5',
+                                        color: '#ffffff',
+                                        padding: '5px 12px',
+                                        borderRadius: '16px',
+                                        fontSize: '0.75rem',
+                                        fontWeight: '700',
+                                        textDecoration: 'none',
+                                        letterSpacing: '0.04em',
+                                        boxShadow: '0 2px 4px rgba(79, 70, 229, 0.25)',
+                                        marginLeft: '4px'
+                                    }}
+                                >
+                                    ⚡ Admin
                                 </Link>
                             )}
                         </div>

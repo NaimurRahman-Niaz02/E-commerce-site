@@ -13,9 +13,9 @@ import PasswordSecurity from './PasswordSecurity/PasswordSecurity';
 import HelpSupport from './HelpSupport/HelpSupport';
 import OrderDetails from './OrderDetails/OrderDetails';
 
-import { logout } from '../Authentication/Core/AuthService';
+import { logout } from '../../../authentication/AuthService';
 import { getUserData } from '../../../api/apiManager';
-import useAuth from '../Authentication/Core/useAuth';
+import useAuth from '../../../authentication/useAuth';
 
 const Account = () => {
     const { user } = useAuth();
@@ -51,16 +51,17 @@ const Account = () => {
     }, [userId]);
 
     const handleSignOut = async (e) => {
-        e.preventDefault();
+        if (e) e.preventDefault();
         const result = logout();
         if (!result.success) {
-            console.log(result.error);
+            console.error(result.error);
         }
         setUserData(null);
         navigate('/');
     };
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <div className="container" style={{ padding: '3rem 0', textAlign: 'center' }}>Loading account details...</div>;
+    if (error) return <div className="container" style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--color-error)' }}>{error}</div>;
 
     const avatarInitials = userData?.profile?.avatarInitials ||
         `${userData?.profile?.firstName?.[0] || ''}${userData?.profile?.lastName?.[0] || ''}`.toUpperCase() || 'LU';
@@ -206,7 +207,7 @@ const Account = () => {
                     <p className="account-modal-body">Are you sure you want to log out? Your cart and saved wishlist will remain securely synced when you return.</p>
                     <div className="account-modal-footer">
                         <button className="btn btn-secondary" id="logout-cancel-btn">Cancel</button>
-                        <a href="login.html" className="btn btn-primary">Log Out</a>
+                        <button type="button" onClick={handleSignOut} className="btn btn-primary">Log Out</button>
                     </div>
                 </div>
             </div>

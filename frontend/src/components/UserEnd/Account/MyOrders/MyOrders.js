@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { getProductDataById } from '../../../../api/apiManager';
 
 const MyOrders = ({ user }) => {
-    const orders = user?.ordersSummary || [];
+    const orders = useMemo(() => user?.ordersSummary || [], [user?.ordersSummary]);
 
     const [products, setProducts] = useState({});
     const [searchQuery, setSearchQuery] = useState('');
@@ -266,7 +266,7 @@ const MyOrders = ({ user }) => {
                                     <div className="order-card-actions">
                                         {status === 'shipped' && (
                                             <Link
-                                                to="/order-details"
+                                                to="/account/my-orders/order-details"
                                                 state={{ order }}
                                                 className="btn btn-sm btn-primary"
                                             >

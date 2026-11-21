@@ -1,0 +1,36 @@
+{
+    "store": {
+        "name": "LUMEN Hardware",
+        "legalName": "LUMEN Hardware Technologies Inc.",
+        "tagline": "Precision PC Hardware, Custom Rigs & Studio Peripherals",
+        "email": "support@lumenhardware.com",
+        "phone": "1-800-555-LUMEN",
+        "supportHours": "Mon-Sat 8AM - 8PM EST",
+        "address": "742 Evergreen Terrace, Suite 400",
+        "city": "San Francisco",
+        "state": "CA",
+        "zip": "94107",
+        "country": "United States"
+    },
+    "commerce": {
+        "currency": "USD",
+        "currencySymbol": "$",
+        "taxRate": 8.0,
+        "pricesIncludeTax": false,
+        "allowGuestCheckout": false
+    },
+    "shipping": {
+        "standardRate": 0.0,
+        "expressRate": 14.99,
+        "priorityRate": 24.99,
+        "freeShippingThreshold": 75.0,
+        "defaultOriginState": "CA"
+    },
+    "inventory": {
+        "lowStockThreshold": 5,
+        "hideOutOfStock": false,
+        "notifyAdminOnLowStock": true,
+        "adminAlertEmail": "admin@lumenhardware.com"
+    },
+    "updatedAt": "2026-11-20T19:26:10.527296+00:00"
+}

@@ -56,4 +56,3 @@ const AboutHero = ({ data }) => {
 };
 
 export default AboutHero;
-

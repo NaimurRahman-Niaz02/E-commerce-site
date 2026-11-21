@@ -138,4 +138,3 @@ export const CompareIcon = ({ size = 18, strokeWidth = 2, className = '' }) => (
         <path d="M4 17h16" />
     </svg>
 );
-

@@ -170,4 +170,3 @@ export const ABOUT_CONTENT = {
         image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=1200&auto=format&fit=crop&q=80"
     }
 };
-

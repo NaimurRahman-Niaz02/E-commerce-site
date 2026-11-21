@@ -54,4 +54,3 @@ const AboutWhatWeDo = ({ items }) => {
 };
 
 export default AboutWhatWeDo;
-

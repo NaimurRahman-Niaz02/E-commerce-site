@@ -1,7 +1,24 @@
+import { auth } from '../Firebase/firebase.config';
+
 const API_BASE_URL = 'http://localhost:5000/api';
 export const BACKEND_ROOT = 'http://localhost:5000/';
 
+// =============================================================
+//  Token Helper
+// =============================================================
 
+export const getAuthToken = async () => {
+    try {
+        if (auth && auth.currentUser) {
+            return await auth.currentUser.getIdToken();
+        }
+    } catch (e) {
+        console.warn('Could not retrieve Firebase ID token:', e);
+    }
+    // Fallback for development / mock admin mode
+    const devToken = sessionStorage.getItem('admin_token') || localStorage.getItem('admin_token');
+    return devToken || null;
+};
 
 // =============================================================
 //  API Request Blueprint 
@@ -9,11 +26,15 @@ export const BACKEND_ROOT = 'http://localhost:5000/';
 
 const request = async (endpoint, options = {}) => {
     try {
+        const token = await getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+            ...(options.headers || {})
+        };
+
         const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                ...(options.headers || {})
-            },
+            headers,
             ...options
         });
 
@@ -23,14 +44,16 @@ const request = async (endpoint, options = {}) => {
             return {
                 success: false,
                 data: null,
-                error: data.message || 'Request failed'
+                error: data.error || data.message || `Request failed with status ${response.status}`,
+                status: response.status
             };
         }
 
         return {
             success: true,
             data,
-            error: null
+            error: null,
+            status: response.status
         };
     } catch (error) {
         console.error('API request failed:', error);
@@ -159,7 +182,7 @@ export const submitProductFAQ = async (productId, question) => {
 
 
 export const checkAccountExists = async (email) => {
-    const result = await request( `/users/account-exists?email=${encodeURIComponent(email)}` );
+    const result = await request(`/users/account-exists?email=${encodeURIComponent(email)}`);
 
     return {
         success: result.success,
@@ -623,3 +646,430 @@ export const getUserSupportTickets = async (userId) => {
         error: result.error
     };
 };
+
+
+// =============================================================
+//  AUTHENTICATION & IDENTITY
+// =============================================================
+
+export const getAuthMe = async () => {
+    const result = await request('/auth/me');
+    return {
+        success: result.success,
+        authenticated: result.data?.authenticated || false,
+        user: result.data?.user || null,
+        error: result.error,
+        status: result.status
+    };
+};
+
+// =============================================================
+//  ADMIN: DASHBOARD
+// =============================================================
+
+export const getAdminDashboard = async () => {
+    const result = await request('/admin/dashboard');
+    return {
+        success: result.success,
+        metrics: result.data?.metrics || {},
+        salesTrend: result.data?.salesTrend || [],
+        categoryDistribution: result.data?.categoryDistribution || [],
+        recentOrders: result.data?.recentOrders || [],
+        lowStockAlerts: result.data?.lowStockAlerts || [],
+        error: result.error,
+        status: result.status
+    };
+};
+
+// =============================================================
+//  ADMIN: PRODUCTS
+// =============================================================
+
+export const getAdminProducts = async (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.page) query.set('page', params.page);
+    if (params.limit) query.set('limit', params.limit);
+    if (params.search) query.set('search', params.search);
+    if (params.category) query.set('category', params.category);
+    if (params.status) query.set('status', params.status);
+    if (params.sort) query.set('sort', params.sort);
+
+    const qs = query.toString();
+    const endpoint = `/admin/products${qs ? `?${qs}` : ''}`;
+    const result = await request(endpoint);
+    return {
+        success: result.success,
+        products: result.data?.products || [],
+        total: result.data?.total || 0,
+        page: result.data?.page || 1,
+        totalPages: result.data?.totalPages || 1,
+        categories: result.data?.categories || [],
+        error: result.error
+    };
+};
+
+export const getAdminProductById = async (id) => {
+    const result = await request(`/admin/products/${encodeURIComponent(id)}`);
+    return {
+        success: result.success,
+        product: result.data?.product || null,
+        error: result.error
+    };
+};
+
+export const createAdminProduct = async (productData) => {
+    const result = await request('/admin/products', {
+        method: 'POST',
+        body: JSON.stringify(productData)
+    });
+    return {
+        success: result.success,
+        product: result.data?.product || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const updateAdminProduct = async (id, productData) => {
+    const result = await request(`/admin/products/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(productData)
+    });
+    return {
+        success: result.success,
+        product: result.data?.product || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const deleteAdminProduct = async (id) => {
+    const result = await request(`/admin/products/${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: CATEGORIES
+// =============================================================
+
+export const getAdminCategories = async () => {
+    const result = await request('/admin/categories');
+    return {
+        success: result.success,
+        categories: result.data?.categories || [],
+        error: result.error
+    };
+};
+
+export const createAdminCategory = async (categoryData) => {
+    const result = await request('/admin/categories', {
+        method: 'POST',
+        body: JSON.stringify(categoryData)
+    });
+    return {
+        success: result.success,
+        category: result.data?.category || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const updateAdminCategory = async (name, categoryData) => {
+    const result = await request(`/admin/categories/${encodeURIComponent(name)}`, {
+        method: 'PUT',
+        body: JSON.stringify(categoryData)
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const deleteAdminCategory = async (name) => {
+    const result = await request(`/admin/categories/${encodeURIComponent(name)}`, {
+        method: 'DELETE'
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: INVENTORY
+// =============================================================
+
+export const getAdminInventory = async (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.search) query.set('search', params.search);
+    if (params.filter) query.set('filter', params.filter);
+
+    const qs = query.toString();
+    const endpoint = `/admin/inventory${qs ? `?${qs}` : ''}`;
+    const result = await request(endpoint);
+    return {
+        success: result.success,
+        inventory: result.data?.inventory || [],
+        summary: result.data?.summary || {},
+        error: result.error
+    };
+};
+
+export const updateAdminStock = async (id, stockData) => {
+    const result = await request(`/admin/inventory/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(stockData)
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        stock: result.data?.stock || null,
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: ORDERS
+// =============================================================
+
+export const getAdminOrders = async (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.page) query.set('page', params.page);
+    if (params.limit) query.set('limit', params.limit);
+    if (params.search) query.set('search', params.search);
+    if (params.status) query.set('status', params.status);
+
+    const qs = query.toString();
+    const endpoint = `/admin/orders${qs ? `?${qs}` : ''}`;
+    const result = await request(endpoint);
+    return {
+        success: result.success,
+        orders: result.data?.orders || [],
+        total: result.data?.total || 0,
+        page: result.data?.page || 1,
+        totalPages: result.data?.totalPages || 1,
+        error: result.error
+    };
+};
+
+export const getAdminOrderById = async (orderId) => {
+    const result = await request(`/admin/orders/${encodeURIComponent(orderId)}`);
+    return {
+        success: result.success,
+        order: result.data?.order || null,
+        error: result.error
+    };
+};
+
+export const updateAdminOrderStatus = async (orderId, updateData) => {
+    const result = await request(`/admin/orders/${encodeURIComponent(orderId)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(updateData)
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        order: result.data?.order || null,
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: CUSTOMERS
+// =============================================================
+
+export const getAdminCustomers = async (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.search) query.set('search', params.search);
+
+    const qs = query.toString();
+    const endpoint = `/admin/customers${qs ? `?${qs}` : ''}`;
+    const result = await request(endpoint);
+    return {
+        success: result.success,
+        customers: result.data?.customers || [],
+        total: result.data?.total || 0,
+        error: result.error
+    };
+};
+
+export const getAdminCustomerById = async (userId) => {
+    const result = await request(`/admin/customers/${encodeURIComponent(userId)}`);
+    return {
+        success: result.success,
+        customer: result.data?.customer || null,
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: COUPONS
+// =============================================================
+
+export const getAdminCoupons = async () => {
+    const result = await request('/admin/coupons');
+    return {
+        success: result.success,
+        coupons: result.data?.coupons || [],
+        error: result.error
+    };
+};
+
+export const createAdminCoupon = async (couponData) => {
+    const result = await request('/admin/coupons', {
+        method: 'POST',
+        body: JSON.stringify(couponData)
+    });
+    return {
+        success: result.success,
+        coupon: result.data?.coupon || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const updateAdminCoupon = async (idOrCode, couponData) => {
+    const result = await request(`/admin/coupons/${encodeURIComponent(idOrCode)}`, {
+        method: 'PUT',
+        body: JSON.stringify(couponData)
+    });
+    return {
+        success: result.success,
+        coupon: result.data?.coupon || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const deleteAdminCoupon = async (idOrCode) => {
+    const result = await request(`/admin/coupons/${encodeURIComponent(idOrCode)}`, {
+        method: 'DELETE'
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: REVIEWS
+// =============================================================
+
+export const getAdminReviews = async (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.status) query.set('status', params.status);
+
+    const qs = query.toString();
+    const endpoint = `/admin/reviews${qs ? `?${qs}` : ''}`;
+    const result = await request(endpoint);
+    return {
+        success: result.success,
+        reviews: result.data?.reviews || [],
+        total: result.data?.total || 0,
+        error: result.error
+    };
+};
+
+export const updateAdminReviewStatus = async (reviewId, updateData) => {
+    const result = await request(`/admin/reviews/${encodeURIComponent(reviewId)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(updateData)
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+export const updateAdminReview = updateAdminReviewStatus;
+
+// =============================================================
+//  ADMIN: SUPPORT
+// =============================================================
+
+export const getAdminSupportTickets = async () => {
+    const result = await request('/admin/support');
+    return {
+        success: result.success,
+        tickets: result.data?.tickets || [],
+        total: result.data?.total || 0,
+        error: result.error
+    };
+};
+
+export const updateAdminSupportTicket = async (ticketId, ticketData) => {
+    const result = await request(`/admin/support/${encodeURIComponent(ticketId)}`, {
+        method: 'PATCH',
+        body: JSON.stringify(ticketData)
+    });
+    return {
+        success: result.success,
+        ticket: result.data?.ticket || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: SITE CONTENT
+// =============================================================
+
+export const getAdminSiteContent = async () => {
+    const result = await request('/admin/site-content');
+    return {
+        success: result.success,
+        heroSlides: result.data?.heroSlides || [],
+        authBanners: result.data?.authBanners || [],
+        aboutSection: result.data?.aboutSection || {},
+        error: result.error
+    };
+};
+
+export const updateAdminSiteContent = async (section, data) => {
+    const result = await request('/admin/site-content', {
+        method: 'PUT',
+        body: JSON.stringify({ section, data })
+    });
+    return {
+        success: result.success,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
+// =============================================================
+//  ADMIN: STORE SETTINGS
+// =============================================================
+
+export const getAdminSettings = async () => {
+    const result = await request('/admin/settings');
+    return {
+        success: result.success,
+        settings: result.data?.settings || {},
+        error: result.error
+    };
+};
+
+export const updateAdminSettings = async (settingsData) => {
+    const result = await request('/admin/settings', {
+        method: 'PATCH',
+        body: JSON.stringify(settingsData)
+    });
+    return {
+        success: result.success,
+        settings: result.data?.settings || {},
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+
