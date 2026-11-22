@@ -120,21 +120,21 @@ const CheckoutDelivery = () => {
     const shippingMethods = {
         standard: {
             name: 'Standard Carbon-Neutral Delivery',
-            description: 'Delivered in 3–5 business days via FedEx Ground with full transit insurance.',
-            estimated: 'Estimated Delivery: Sep 2 – Sep 4, 2026',
+            description: 'Delivered in 3–5 business days via courier with full transit insurance.',
+            estimated: 'Estimated Delivery: 2–3 business days',
             price: 0
         },
         express: {
             name: 'Express Priority Air (Recommended for GPUs)',
             description: 'Delivered in 1–2 business days with signature requirement and tamper-evident seal.',
-            estimated: 'Estimated Delivery: Aug 30 – Aug 31, 2026',
-            price: 14.99
+            estimated: 'Estimated Delivery: Next business day',
+            price: 150
         },
         sameday: {
-            name: 'Same-Day Priority Courier (Bay Area Only)',
+            name: 'Same-Day Priority Courier (Dhaka Metro Only)',
             description: 'Guaranteed direct delivery within 6 hours from our local distribution hub.',
             estimated: 'Estimated Delivery: Today by 7:00 PM',
-            price: 24.99
+            price: 300
         }
     };
 
@@ -555,10 +555,10 @@ const CheckoutDelivery = () => {
                                                 <small className="delivery-est-date">Estimated Delivery: Aug 30 – Aug 31, 2026</small>
                                             </div>
                                         </div>
-                                        <div className="checkout-delivery-price">$14.99</div>
+                                        <div className="checkout-delivery-price">৳150.00</div>
                                     </label>
 
-                                    <label className={`checkout-delivery-card ${shippingMethod === 'sameday' ? 'selected' : ''}`} data-shipping="24.99">
+                                    <label className={`checkout-delivery-card ${shippingMethod === 'sameday' ? 'selected' : ''}`} data-shipping="300">
                                         <div className="checkout-delivery-left">
                                             <input
                                                 type="radio"
@@ -568,11 +568,11 @@ const CheckoutDelivery = () => {
                                                 onChange={() => setShippingMethod('sameday')}
                                             />
                                             <div>
-                                                <strong>Same-Day Priority Courier (Bay Area Only)</strong>
+                                                <strong>Same-Day Priority Courier (Dhaka Metro Only)</strong>
                                                 <small className="delivery-est-date">Estimated Delivery: Today by 7:00 PM</small>
                                             </div>
                                         </div>
-                                        <div className="checkout-delivery-price">$24.99</div>
+                                        <div className="checkout-delivery-price">৳300.00</div>
                                     </label>
                                 </div>
 
@@ -664,7 +664,7 @@ const CheckoutDelivery = () => {
                                     <div style={{ marginTop: '6px' }}>
                                         <span className="checkout-subheading">SHIPPING SPEED:</span>
                                         <p id="deliv-speed-preview" style={{ fontSize: '0.775rem', color: 'var(--color-text-primary)', fontWeight: 700 }}>
-                                            {selectedShipping.name} {shippingPrice === 0 ? '(FREE)' : `($${shippingPrice.toFixed(2)})`}
+                                            {selectedShipping.name} {shippingPrice === 0 ? '(FREE)' : `(৳${shippingPrice.toFixed(2)})`}
                                         </p>
                                     </div>
                                 </div>
@@ -672,22 +672,22 @@ const CheckoutDelivery = () => {
                                 <div style={{ marginTop: 'var(--space-4)' }}>
                                     <div className="cart-breakdown-row">
                                         <span>Hardware Subtotal:</span>
-                                        <strong>${subtotal.toFixed(2)}</strong>
+                                        <strong>৳{subtotal.toFixed(2)}</strong>
                                     </div>
                                     <div className="cart-breakdown-row">
                                         <span>Promotional Discount:</span>
-                                        <span>$0.00</span>
+                                        <span>৳0.00</span>
                                     </div>
                                     <div className="cart-breakdown-row">
                                         <span>Shipping:</span>
-                                        <span>{shippingPrice === 0 ? 'FREE' : `$${shippingPrice.toFixed(2)}`}</span>
+                                        <span>{shippingPrice === 0 ? 'FREE' : `৳${shippingPrice.toFixed(2)}`}</span>
                                     </div>
 
                                     <hr className="divider" style={{ marginBlock: 'var(--space-3)' }} />
 
                                     <div className="cart-total-row">
                                         <span>Estimated Total:</span>
-                                        <strong className="cart-total-amount">${total.toFixed(2)}</strong>
+                                        <strong className="cart-total-amount">৳{total.toFixed(2)}</strong>
                                     </div>
                                 </div>
 

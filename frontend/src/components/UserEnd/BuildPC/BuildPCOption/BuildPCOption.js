@@ -34,7 +34,7 @@ const BuildPCOption = ({
                     </span>
                 )}
                 <span className="build-part-price">
-                    {opt.displayPrice || `$${Number(opt.price || 0).toFixed(2)}`}
+                    {opt.displayPrice || `৳${Number(opt.price || 0).toFixed(2)}`}
                 </span>
             </div>
 

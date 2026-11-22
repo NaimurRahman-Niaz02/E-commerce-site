@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './OrderDetails.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getProductDataById, addProductToCartlist } from '../../../../api/apiManager';
+import { getProductDataById, addProductToCartlist, cancelUserOrder } from '../../../../api/apiManager';
 
 const OrderDetails = ({ user }) => {
     const location = useLocation();
@@ -13,16 +13,53 @@ const OrderDetails = ({ user }) => {
     const [copied, setCopied] = useState(false);
     const [actionLoading, setActionLoading] = useState(false);
 
+    // Order cancellation state
+    const [showCancelModal, setShowCancelModal] = useState(false);
+    const [cancelReason, setCancelReason] = useState('Found a better price or changed my mind');
+    const [isCancelling, setIsCancelling] = useState(false);
+    const [cancelFeedback, setCancelFeedback] = useState({ type: '', message: '' });
+
     useEffect(() => {
         const orderData = location.state?.order;
 
-        if (!orderData || !orderData.items || !orderData.items.length) {
-            navigate('/account/my-orders', { replace: true });
+        if (orderData && orderData.items && orderData.items.length) {
+            setOrder(orderData);
+            try {
+                sessionStorage.setItem('lumen_viewed_order', JSON.stringify(orderData));
+            } catch (e) {
+                // Ignore storage error
+            }
             return;
         }
 
-        setOrder(orderData);
-    }, [location.state, navigate]);
+        const searchParams = new URLSearchParams(location.search);
+        const orderId = searchParams.get('orderId');
+
+        if (orderId && user?.ordersSummary?.length) {
+            const matched = user.ordersSummary.find((o) => o.orderId === orderId);
+            if (matched) {
+                setOrder(matched);
+                return;
+            }
+        }
+
+        try {
+            const cached = sessionStorage.getItem('lumen_viewed_order');
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (parsed && (!orderId || parsed.orderId === orderId)) {
+                    setOrder(parsed);
+                    return;
+                }
+            }
+        } catch (e) {
+            // Ignore parse error
+        }
+
+        if (!user) return;
+
+        navigate('/account/my-orders', { replace: true });
+    }, [location.state, location.search, user, navigate]);
 
     useEffect(() => {
         const loadProducts = async () => {
@@ -62,7 +99,7 @@ const OrderDetails = ({ user }) => {
     }, [order]);
 
     const formatPrice = (price) => {
-        return `$${Number(price || 0).toFixed(2)}`;
+        return `৳${Number(price || 0).toFixed(2)}`;
     };
 
     const formatDate = (date) => {
@@ -158,7 +195,11 @@ const OrderDetails = ({ user }) => {
     };
 
     const handleBuyAgain = async () => {
-        const currentUserId = user?.id || 'usr_998811223';
+        const currentUserId = user?.id || user?.uid;
+        if (!currentUserId) {
+            navigate('/authentication/signin', { state: { from: location } });
+            return;
+        }
         const orderItems = order?.items || [];
 
         if (!orderItems.length) return;
@@ -189,6 +230,42 @@ const OrderDetails = ({ user }) => {
                 behavior: 'smooth',
                 block: 'center'
             });
+        }
+    };
+
+    const handleCancelOrderSubmit = async (e) => {
+        if (e) e.preventDefault();
+        setIsCancelling(true);
+        setCancelFeedback({ type: '', message: '' });
+
+        const currentUserId = user?.id || user?.uid;
+        const currentOrderId = order?.orderId || order?.orderNumber || order?.id;
+
+        if (!currentUserId) {
+            setCancelFeedback({ type: 'error', message: 'Authentication required. Please sign in to manage orders.' });
+            setIsCancelling(false);
+            return;
+        }
+
+        try {
+            const res = await cancelUserOrder(currentUserId, currentOrderId, cancelReason);
+            if (res.success) {
+                setOrder((prev) => ({ ...prev, orderStatus: 'cancelled' }));
+                setShowCancelModal(false);
+                setCancelFeedback({ type: 'success', message: `Order #${currentOrderId} has been cancelled.` });
+            } else {
+                setCancelFeedback({
+                    type: 'error',
+                    message: res.error || `Cancellation service is pending backend deployment. Please contact support with Order #${currentOrderId} to finalize cancellation.`
+                });
+            }
+        } catch (err) {
+            setCancelFeedback({
+                type: 'error',
+                message: 'Unable to process cancellation request. Please contact LUMEN customer support.'
+            });
+        } finally {
+            setIsCancelling(false);
         }
     };
 
@@ -519,10 +596,46 @@ const OrderDetails = ({ user }) => {
                     </div>
                 </section>
 
-                <div className="order-details-actions">
+                {cancelFeedback.message && (
+                    <div style={{
+                        padding: '14px 18px',
+                        borderRadius: '8px',
+                        marginBottom: '20px',
+                        backgroundColor: cancelFeedback.type === 'success' ? '#ecfdf5' : '#fef2f2',
+                        color: cancelFeedback.type === 'success' ? '#047857' : '#b91c1c',
+                        border: `1px solid ${cancelFeedback.type === 'success' ? '#a7f3d0' : '#fecaca'}`,
+                        fontWeight: 600,
+                        fontSize: '0.9rem'
+                    }}>
+                        {cancelFeedback.type === 'success' ? '✓ ' : '⚠ '}
+                        {cancelFeedback.message}
+                    </div>
+                )}
+
+                <div className="order-details-actions no-print">
                     <Link to="/account/my-orders" className="btn btn-lg btn-outline">
                         &larr; Back to My Orders
                     </Link>
+
+                    <button
+                        type="button"
+                        className="btn btn-lg btn-outline"
+                        onClick={() => window.print()}
+                        title="Print Official Order Invoice & Summary"
+                    >
+                        🖨️ Print Invoice
+                    </button>
+
+                    {['pending', 'processing'].includes(order.orderStatus?.toLowerCase()) && (
+                        <button
+                            type="button"
+                            className="btn btn-lg btn-outline"
+                            style={{ color: '#ef4444', borderColor: '#fca5a5' }}
+                            onClick={() => setShowCancelModal(true)}
+                        >
+                            ✕ Cancel Order
+                        </button>
+                    )}
 
                     {order.orderStatus === 'delivered' && (
                         <button
@@ -545,6 +658,58 @@ const OrderDetails = ({ user }) => {
                         </button>
                     )}
                 </div>
+
+                {/* Customer Order Cancellation Modal */}
+                {showCancelModal && (
+                    <div className="order-cancel-modal-backdrop" onClick={() => !isCancelling && setShowCancelModal(false)}>
+                        <div className="order-cancel-modal" onClick={(e) => e.stopPropagation()}>
+                            <h3 className="order-cancel-modal-title">Cancel Order #{orderId}</h3>
+                            <p className="order-cancel-modal-desc">
+                                Are you sure you wish to cancel this order? Once requested, pending items will be deallocated and payment processing will cease.
+                            </p>
+
+                            <form onSubmit={handleCancelOrderSubmit}>
+                                <div style={{ marginBottom: '16px' }}>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                                        Reason for Cancellation
+                                    </label>
+                                    <select
+                                        className="select"
+                                        style={{ width: '100%', padding: '10px 12px' }}
+                                        value={cancelReason}
+                                        onChange={(e) => setCancelReason(e.target.value)}
+                                        disabled={isCancelling}
+                                    >
+                                        <option value="Found a better price or changed my mind">Found a better price or changed my mind</option>
+                                        <option value="Ordered incorrect hardware model or variant">Ordered incorrect hardware model or variant</option>
+                                        <option value="Shipping time is longer than anticipated">Shipping time is longer than anticipated</option>
+                                        <option value="Need to change billing or delivery address">Need to change billing or delivery address</option>
+                                        <option value="Other reason">Other reason</option>
+                                    </select>
+                                </div>
+
+                                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '24px' }}>
+                                    <button
+                                        type="button"
+                                        className="btn btn-outline"
+                                        onClick={() => setShowCancelModal(false)}
+                                        disabled={isCancelling}
+                                    >
+                                        Keep Order
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        className="btn btn-primary"
+                                        style={{ backgroundColor: '#ef4444', borderColor: '#ef4444', color: '#ffffff' }}
+                                        disabled={isCancelling}
+                                    >
+                                        {isCancelling ? 'Processing...' : 'Confirm Cancellation'}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                )}
             </div>
         </main>
     );

@@ -75,11 +75,15 @@ const VerifyEmail = () => {
                 }
                 const firebaseUser = resultAuth.user;
 
+                const userFirstName = pendingSignupInfo?.firstName || 'LUMEN';
+                const userLastName = pendingSignupInfo?.lastName || 'Member';
+                const userEmailVal = pendingSignupInfo?.email || signUpEmail;
+
                 const newUserData = {
                     profile: {
-                        firstName: pendingSignupInfo.firstName,
-                        lastName: pendingSignupInfo.lastName,
-                        email: pendingSignupInfo.email
+                        firstName: userFirstName,
+                        lastName: userLastName,
+                        email: userEmailVal
                     },
                     firebaseUid: firebaseUser.uid
                 };
@@ -89,8 +93,9 @@ const VerifyEmail = () => {
                     throw new Error(resultServer.error);
                 }
 
+                const displayName = `${userFirstName} ${userLastName}`.trim();
                 const resultUpdated = await updateNewProfile({
-                    displayName: `${pendingSignupInfo.firstName} ${pendingSignupInfo.lastName}`.trim(),
+                    displayName,
                     photoURL: resultServer.user?.profile?.avatarUrl || null
                 });
                 if (!resultUpdated.success) {

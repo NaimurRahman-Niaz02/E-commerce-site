@@ -120,25 +120,25 @@ const Customers = () => {
                 <StatCard
                     title="Total Customers"
                     value={metrics.total}
-                    icon={<UsersIcon />}
+                    icon={UsersIcon}
                     color="primary"
                 />
                 <StatCard
                     title="Lifetime Revenue"
-                    value={`$${metrics.totalSpend.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-                    icon={<DollarIcon />}
+                    value={`৳${metrics.totalSpend.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+                    icon={DollarIcon}
                     color="success"
                 />
                 <StatCard
                     title="Total Orders Placed"
                     value={metrics.totalOrders}
-                    icon={<OrdersIcon />}
+                    icon={OrdersIcon}
                     color="warning"
                 />
                 <StatCard
                     title="Avg Orders / Customer"
                     value={metrics.avgOrders}
-                    icon={<UsersIcon />}
+                    icon={UsersIcon}
                     color="info"
                 />
             </div>
@@ -176,7 +176,7 @@ const Customers = () => {
                     <LoadingSpinner text="Loading customers..." />
                 ) : customers.length === 0 ? (
                     <EmptyState
-                        icon={<UsersIcon />}
+                        icon={UsersIcon}
                         title="No customers found"
                         description={searchTerm ? `No customer records matched "${searchTerm}".` : "There are no registered customer records yet."}
                     />

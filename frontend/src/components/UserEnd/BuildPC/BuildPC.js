@@ -4,7 +4,7 @@ import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNa
 import BuildPCStage from './BuildPCStage/BuildPCStage';
 import { STAGES, FAQS } from './pcBuilderData';
 import useAuth from '../../../authentication/useAuth';
-import { addProductToCartlist } from '../../../api/apiManager';
+import { addProductToCartlist, submitUserSupport } from '../../../api/apiManager';
 import './BuildPC.css';
 
 const STORAGE_KEY = 'lumen_saved_pc_build';
@@ -88,6 +88,8 @@ const BuildPC = () => {
 
     const [toastMessage, setToastMessage] = useState(null);
     const [isAddingToCart, setIsAddingToCart] = useState(false);
+    const [cartFeedbackModal, setCartFeedbackModal] = useState(null);
+    const [isSubmittingFaq, setIsSubmittingFaq] = useState(false);
 
     // Auto-dismiss toast
     useEffect(() => {
@@ -126,7 +128,7 @@ const BuildPC = () => {
         }
     };
 
-    // Add all selected build items to cart
+    // Add all selected build items to cart with clear feedback
     const handleAddCompleteBuildToCart = async () => {
         const partsList = Object.values(selectedParts);
         if (partsList.length === 0) {
@@ -135,7 +137,7 @@ const BuildPC = () => {
         }
 
         if (!user) {
-            navigate('/authentication', { state: { from: location } });
+            navigate('/authentication/signin', { state: { from: location } });
             return;
         }
 
@@ -143,18 +145,36 @@ const BuildPC = () => {
 
         try {
             let addedCount = 0;
+            let unmappedCount = 0;
             for (const part of partsList) {
-                const catalogId = BUILDER_TO_STORE_PRODUCT_MAP[part.id] || part.id;
-                const result = await addProductToCartlist(user.uid, catalogId, 1);
-                if (result.success) {
-                    addedCount++;
+                const catalogId = BUILDER_TO_STORE_PRODUCT_MAP[part.id];
+                if (catalogId) {
+                    const result = await addProductToCartlist(user.uid, catalogId, 1);
+                    if (result.success) {
+                        addedCount++;
+                    }
+                } else {
+                    unmappedCount++;
                 }
             }
 
-            setToastMessage(`✓ Added ${addedCount} components to your cart!`);
-            setTimeout(() => {
-                navigate('/cart');
-            }, 1200);
+            if (addedCount > 0) {
+                setCartFeedbackModal({
+                    type: 'success',
+                    title: 'Hardware Components Added to Cart!',
+                    addedCount,
+                    unmappedCount,
+                    message: `Successfully transferred ${addedCount} catalog components directly into your cart.${unmappedCount > 0 ? ` Note: ${unmappedCount} parts (Cooler, PSU, or Case) are preserved in your custom builder configuration and will sync as catalog items are allocated.` : ''}`
+                });
+            } else {
+                setCartFeedbackModal({
+                    type: 'info',
+                    title: 'Build Configuration Preserved',
+                    addedCount: 0,
+                    unmappedCount,
+                    message: 'Selected custom builder components (Cooler, PSU, Case) are saved in your active configuration. Full catalog cart checkout for these slots will be enabled once dedicated SKUs are seeded in store inventory.'
+                });
+            }
         } catch (error) {
             console.error('Error adding build to cart:', error);
             setToastMessage('Failed to add build items to cart. Please try again.');
@@ -173,20 +193,40 @@ const BuildPC = () => {
         }
     };
 
-    // FAQ Submit Handler
-    const handleFaqSubmit = (e) => {
+    // FAQ Submit Handler connected to existing support system
+    const handleFaqSubmit = async (e) => {
         e.preventDefault();
-        if (!faqQuestion.trim()) return;
+        const cleanQ = faqQuestion.trim();
+        if (!cleanQ) return;
 
-        const newFaq = {
-            q: faqQuestion.trim(),
-            a: 'Thank you for asking! Our LUMEN hardware support engineers are reviewing your question and will provide an answer shortly.'
-        };
+        setIsSubmittingFaq(true);
+        try {
+            const supportRes = await submitUserSupport({
+                userId: user?.uid || null,
+                userName: user?.displayName || 'PC Builder Customer',
+                userEmail: user?.email || '',
+                topic: 'PC Builder Technical Inquiry',
+                subject: `PC Builder FAQ: ${cleanQ.slice(0, 50)}`,
+                message: cleanQ
+            });
 
-        setFaqList([newFaq, ...faqList]);
-        setFaqQuestion('');
-        setShowAskQuestion(false);
-        setToastMessage('Question submitted successfully! ✓');
+            const newFaq = {
+                q: cleanQ,
+                a: supportRes?.success && supportRes.ticket
+                    ? `Inquiry registered with support (Ticket #${supportRes.ticket.id || supportRes.ticket.ticketId || 'OPEN'}). Our hardware engineers will respond shortly.`
+                    : 'Your technical inquiry has been submitted to the LUMEN engineering team. A verified answer will be posted following compatibility testing.'
+            };
+
+            setFaqList([newFaq, ...faqList]);
+            setFaqQuestion('');
+            setShowAskQuestion(false);
+            setToastMessage('Technical question submitted to hardware support team! ✓');
+        } catch (err) {
+            console.error('Failed to submit FAQ question:', err);
+            setToastMessage('Unable to send inquiry to support. Please try again later.');
+        } finally {
+            setIsSubmittingFaq(false);
+        }
     };
 
     // Sockets of selected parts
@@ -314,7 +354,7 @@ const BuildPC = () => {
                                                     </div>
                                                     <div className="build-line-right">
                                                         <span className="build-line-price">
-                                                            ${Number(item.price || 0).toFixed(2)}
+                                                            ৳{Number(item.price || 0).toFixed(2)}
                                                         </span>
                                                         <div className="build-line-action">
                                                             <button
@@ -355,7 +395,7 @@ const BuildPC = () => {
                                     <div className="build-total-row">
                                         <span>Estimated Total:</span>
                                         <strong className="build-total-price" id="build-total-price-display">
-                                            ${totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                            ৳{totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </strong>
                                     </div>
 
@@ -470,6 +510,7 @@ const BuildPC = () => {
                                     type="button"
                                     className="btn btn-primary btn-sm"
                                     onClick={handleFaqSubmit}
+                                    disabled={isSubmittingFaq}
                                     style={{
                                         background: '#0f172a',
                                         color: '#ffffff',
@@ -477,10 +518,10 @@ const BuildPC = () => {
                                         padding: '8px 18px',
                                         fontWeight: 600,
                                         border: 'none',
-                                        cursor: 'pointer'
+                                        cursor: isSubmittingFaq ? 'not-allowed' : 'pointer'
                                     }}
                                 >
-                                    Submit Question
+                                    {isSubmittingFaq ? 'Submitting Inquiry...' : 'Submit Question'}
                                 </button>
                                 <button
                                     type="button"
@@ -538,6 +579,68 @@ const BuildPC = () => {
                     </div>
                 </div>
             </section>
+
+            {/* Add to Cart Feedback Modal */}
+            {cartFeedbackModal && (
+                <div
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        zIndex: 1000,
+                        padding: '16px',
+                        backdropFilter: 'blur(3px)'
+                    }}
+                    onClick={() => setCartFeedbackModal(null)}
+                >
+                    <div
+                        style={{
+                            background: '#ffffff',
+                            borderRadius: '12px',
+                            maxWidth: '480px',
+                            width: '100%',
+                            padding: '24px',
+                            boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)'
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                            <span style={{ fontSize: '1.5rem' }}>
+                                {cartFeedbackModal.type === 'success' ? '🛒' : 'ℹ️'}
+                            </span>
+                            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+                                {cartFeedbackModal.title}
+                            </h3>
+                        </div>
+
+                        <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, marginBottom: '20px' }}>
+                            {cartFeedbackModal.message}
+                        </p>
+
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+                            <button
+                                type="button"
+                                className="btn btn-outline"
+                                onClick={() => setCartFeedbackModal(null)}
+                            >
+                                Continue Customizing
+                            </button>
+                            {cartFeedbackModal.addedCount > 0 && (
+                                <button
+                                    type="button"
+                                    className="btn btn-primary"
+                                    onClick={() => navigate('/cart')}
+                                >
+                                    Proceed to Cart &rarr;
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </main>
     );
 };

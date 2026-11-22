@@ -52,11 +52,6 @@ const AdminLogin = () => {
         setError('');
     };
 
-    const handleQuickDevSession = () => {
-        sessionStorage.setItem('admin_token', 'dev-lumen-admin-secure-token-2026');
-        navigate('/admin', { replace: true });
-    };
-
     return (
         <div className="admin-login-stage">
             <div className="admin-login-card">
@@ -129,15 +124,6 @@ const AdminLogin = () => {
                             onClick={handleAutofillAdmin}
                         >
                             ⚡ Autofill Registered Admin (admin@lumen.com / Admin.123)
-                        </button>
-
-                        <button
-                            type="button"
-                            className="admin-demo-autofill-btn"
-                            onClick={handleQuickDevSession}
-                            style={{ color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.3)', backgroundColor: 'rgba(56, 189, 248, 0.1)' }}
-                        >
-                            🚀 Bypass with Local Dev Admin Session
                         </button>
                     </div>
                 )}

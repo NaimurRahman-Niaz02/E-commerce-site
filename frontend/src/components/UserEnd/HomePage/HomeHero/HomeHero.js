@@ -23,14 +23,14 @@ const FALLBACK_SLIDES = [
         ],
         pricing: {
             label: 'Launch Special:',
-            main: '$1,349.00',
-            old: '$1,449.00',
-            savings: 'Save $100 with Code RTX50',
+            main: '৳1,349.00',
+            old: '৳1,449.00',
+            savings: 'Save ৳100 with Code RTX50',
             savingsStyles: null
         },
         actions: {
             primary: {
-                text: 'View Product • $1,349',
+                text: 'View Product • ৳1,349',
                 link: '/product-details/comp-gpu-002/asus-rog-strix-geforce-rtx-5080-oc-edition-16gb-gddr7',
                 icon: 'cart'
             },
@@ -67,14 +67,14 @@ const FALLBACK_SLIDES = [
         ],
         pricing: {
             label: 'Builder Special:',
-            main: '$599.00',
-            old: '$649.00',
+            main: '৳599.00',
+            old: '৳649.00',
             savings: 'Free 1TB NVMe with Motherboard',
             savingsStyles: { background: '#ecfdf5', color: '#059669' }
         },
         actions: {
             primary: {
-                text: 'Claim Processor Deal • $599',
+                text: 'Claim Processor Deal • ৳599',
                 link: '/product-details/comp-cpu-001/amd-ryzen-9-9950x-16-core-32-thread-desktop-processor-zen-5-up-to-57ghz',
                 icon: 'arrow-right'
             },
@@ -111,14 +111,14 @@ const FALLBACK_SLIDES = [
         ],
         pricing: {
             label: 'Creator Discount:',
-            main: '$2,899.00',
-            old: '$3,299.00',
-            savings: 'Save $400 with Code SAVE12',
+            main: '৳2,899.00',
+            old: '৳3,299.00',
+            savings: 'Save ৳400 with Code SAVE12',
             savingsStyles: null
         },
         actions: {
             primary: {
-                text: 'View Creator Laptop • $2,899',
+                text: 'View Creator Laptop • ৳2,899',
                 link: '/product-details/lap-002/dell-xps-17-2026-intel-core-i9-64gb-ram-2tb-ssd-rtx-4080',
                 icon: 'arrow-right'
             },
@@ -155,14 +155,14 @@ const FALLBACK_SLIDES = [
         ],
         pricing: {
             label: 'Promotional Drop:',
-            main: '$1,299.00',
-            old: '$1,399.00',
+            main: '৳1,299.00',
+            old: '৳1,399.00',
             savings: 'Includes 3-Year OLED Burn-In Warranty',
             savingsStyles: null
         },
         actions: {
             primary: {
-                text: 'Order QD-OLED Monitor • $1,299',
+                text: 'Order QD-OLED Monitor • ৳1,299',
                 link: '/product-details/mon-g-001/asus-rog-swift-oled-pg32ucdm-32-4k-240hz-qd-oled-gaming-monitor',
                 icon: 'arrow-right'
             },

@@ -20,7 +20,7 @@ const OrderConfirmation = () => {
     }, [location.state, navigate]);
 
     const formatPrice = (price) => {
-        return `$${Number(price || 0).toFixed(2)}`;
+        return `৳${Number(price || 0).toFixed(2)}`;
     };
 
     const getEstimatedDelivery = () => {
@@ -334,15 +334,15 @@ const OrderConfirmation = () => {
                     </div>
 
                     <div className="confirmation-actions-row">
-                        <Link to="/orders" className="btn btn-lg btn-primary">
+                        <Link to="/account/my-orders" className="btn btn-lg btn-primary">
                             <span>📦 View All My Orders &rarr;</span>
                         </Link>
 
-                        <Link to="/orders" className="btn btn-lg btn-outline">
+                        <Link to="/account/my-orders" className="btn btn-lg btn-outline">
                             <span>View Order History</span>
                         </Link>
 
-                        <Link to="/products" className="btn btn-lg btn-secondary">
+                        <Link to="/shop" className="btn btn-lg btn-secondary">
                             <span>Continue Shopping</span>
                         </Link>
                     </div>

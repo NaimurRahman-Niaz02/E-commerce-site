@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import './SignUp.css';
 
 import { AlertCircleIcon, ArrowLeftIcon, EyeOffIcon, EyeOnIcon, LockIcon, MailIcon, UserIcon } from '../assets/icons/icons';
-import { sendRegisterLink } from './AuthService';
-import { checkAccountExists } from '../api/apiManager';
+import { register } from './AuthService';
+import { checkAccountExists, createNewUser } from '../api/apiManager';
 
 const SignUp = () => {
     const navigate = useNavigate();
@@ -15,8 +15,6 @@ const SignUp = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
-
-    const redirectLocation = '/authentication/verify-email';
 
     const [formData, setFormData] = useState({
         firstName: '',
@@ -102,17 +100,34 @@ const SignUp = () => {
                 return;
             }
 
-            localStorage.setItem('pendingSignupInfo', JSON.stringify({ firstName, lastName, email, password }));
+            // Register user securely directly with Firebase Auth - no plaintext password in localStorage
+            const regResult = await register({
+                email,
+                password,
+                displayName: `${firstName} ${lastName}`.trim()
+            });
 
-            const result = await sendRegisterLink(email);
-            if (!result.success) {
-                localStorage.removeItem('pendingSignupInfo');
-                setError(result.error);
+            if (!regResult.success) {
+                setError(regResult.error || 'Unable to complete registration.');
                 setLoading(false);
                 return;
             }
 
-            navigate(redirectLocation, { replace: true });
+            // Create backend user record
+            const newUserData = {
+                profile: {
+                    firstName,
+                    lastName,
+                    email
+                },
+                firebaseUid: regResult.user.uid
+            };
+            await createNewUser(newUserData);
+
+            // Clean up any old pending signup storage
+            localStorage.removeItem('pendingSignupInfo');
+
+            navigate('/home', { replace: true });
         } catch (error) {
             setError(error?.message || 'Unable to start registration.');
         } finally {

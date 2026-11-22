@@ -33,6 +33,13 @@ DEV_ADMIN_TOKEN = os.getenv("DEV_ADMIN_TOKEN", "dev-lumen-admin-secure-token-202
 # LAZY IMPORTS & THREAD-SAFE HELPERS
 # =========================================================
 
+def unpack_product(product):
+    if not isinstance(product, dict):
+        return {}, {}
+    if "fixed" in product and "variable" in product:
+        return product["fixed"], product["variable"]
+    return product, product
+
 def get_save_json():
     from app import save_json
     return save_json
@@ -252,26 +259,30 @@ def get_admin_dashboard():
 
     low_stock_products = []
     for p in products:
-        stock = p.get("stock", {})
-        qty = stock.get("quantity")
-        if qty is None:
-            qty = p.get("salesMetrics", {}).get("flashDeal", {}).get("remaining", 0)
+        fixed, variable = unpack_product(p)
+        stock = variable.get("stock", {})
+        qty = stock.get("quantity", 0)
+        price_obj = variable.get("price", {})
+        regular_p = float(price_obj.get("regular", 0))
+        discount_pct = int(price_obj.get("discount", 0)) if price_obj.get("discount") else 0
+        cur_p = round(regular_p * (1 - discount_pct / 100), 2) if discount_pct > 0 else regular_p
         
-        status = stock.get("status", "")
+        status = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
         if qty <= low_stock_threshold or status == "low_stock" or status == "out_of_stock":
             low_stock_products.append({
-                "id": p.get("id"),
-                "name": p.get("name"),
-                "category": p.get("category"),
+                "id": fixed.get("id"),
+                "name": fixed.get("name"),
+                "category": fixed.get("category"),
                 "quantity": qty,
                 "status": "out_of_stock" if qty == 0 else "low_stock",
-                "price": p.get("pricing", {}).get("current", 0)
+                "price": cur_p
             })
 
     # 3. Category Distribution
     category_counts = {}
     for p in products:
-        cat = p.get("category") or "Uncategorized"
+        fixed, _ = unpack_product(p)
+        cat = fixed.get("category") or "Uncategorized"
         category_counts[cat] = category_counts.get(cat, 0) + 1
 
     category_distribution = []
@@ -346,71 +357,89 @@ def get_admin_products():
 
     # Filter by search
     if search:
-        filtered = [
-            p for p in filtered
-            if search in p.get("name", "").lower()
-            or search in str(p.get("id", "")).lower()
-            or search in p.get("brand", "").lower()
-            or search in p.get("category", "").lower()
-        ]
+        def match_search(p):
+            fixed, _ = unpack_product(p)
+            name = str(fixed.get("name", "")).lower()
+            p_id = str(fixed.get("id", "")).lower()
+            sku = str(fixed.get("sku", "")).lower()
+            cat = str(fixed.get("category", "")).lower()
+            brand = fixed.get("brand", [])
+            brand_str = (" ".join(brand) if isinstance(brand, list) else str(brand)).lower()
+            return search in name or search in p_id or search in sku or search in brand_str or search in cat
+        filtered = [p for p in filtered if match_search(p)]
 
     # Filter by category
     if category and category.lower() != "all":
-        filtered = [p for p in filtered if str(p.get("category", "")).lower() == category.lower()]
+        filtered = [p for p in filtered if str(unpack_product(p)[0].get("category", "")).lower() == category.lower()]
 
     # Filter by stock status
     if status and status != "all":
         if status == "in_stock":
-            filtered = [p for p in filtered if p.get("stock", {}).get("quantity", 0) > 5]
+            filtered = [p for p in filtered if int(unpack_product(p)[1].get("stock", {}).get("quantity", 0)) > 5]
         elif status == "low_stock":
-            filtered = [p for p in filtered if 0 < p.get("stock", {}).get("quantity", 0) <= 5]
+            filtered = [p for p in filtered if 0 < int(unpack_product(p)[1].get("stock", {}).get("quantity", 0)) <= 5]
         elif status == "out_of_stock":
-            filtered = [p for p in filtered if p.get("stock", {}).get("quantity", 0) <= 0]
+            filtered = [p for p in filtered if int(unpack_product(p)[1].get("stock", {}).get("quantity", 0)) <= 0]
 
     # Sort
     if sort_by == "name_asc":
-        filtered.sort(key=lambda x: x.get("name", "").lower())
+        filtered.sort(key=lambda x: str(unpack_product(x)[0].get("name", "")).lower())
     elif sort_by == "name_desc":
-        filtered.sort(key=lambda x: x.get("name", "").lower(), reverse=True)
+        filtered.sort(key=lambda x: str(unpack_product(x)[0].get("name", "")).lower(), reverse=True)
     elif sort_by == "price_asc":
-        filtered.sort(key=lambda x: float(x.get("pricing", {}).get("current", 0)))
+        filtered.sort(key=lambda x: float(unpack_product(x)[1].get("price", {}).get("regular", 0)))
     elif sort_by == "price_desc":
-        filtered.sort(key=lambda x: float(x.get("pricing", {}).get("current", 0)), reverse=True)
+        filtered.sort(key=lambda x: float(unpack_product(x)[1].get("price", {}).get("regular", 0)), reverse=True)
     elif sort_by == "stock_asc":
-        filtered.sort(key=lambda x: int(x.get("stock", {}).get("quantity", 0)))
+        filtered.sort(key=lambda x: int(unpack_product(x)[1].get("stock", {}).get("quantity", 0)))
     elif sort_by == "stock_desc":
-        filtered.sort(key=lambda x: int(x.get("stock", {}).get("quantity", 0)), reverse=True)
+        filtered.sort(key=lambda x: int(unpack_product(x)[1].get("stock", {}).get("quantity", 0)), reverse=True)
 
     total = len(filtered)
     start_idx = (page - 1) * limit
     paginated = filtered[start_idx:start_idx + limit]
 
     # Get all categories for filter dropdown
-    categories = sorted(list(set(p.get("category") for p in products if p.get("category"))))
+    categories = sorted(list(set(str(unpack_product(p)[0].get("category")) for p in products if unpack_product(p)[0].get("category"))))
 
     # Serialize card info
     serialized = []
     for p in paginated:
-        pricing = p.get("pricing") or {}
-        stock = p.get("stock") or {}
-        media = p.get("media") or {}
+        fixed, variable = unpack_product(p)
+        price_obj = variable.get("price", {})
+        stock_obj = variable.get("stock", {})
+        media_obj = fixed.get("media", {})
+        regular_p = float(price_obj.get("regular", 0))
+        discount_pct = int(price_obj.get("discount", 0)) if price_obj.get("discount") else 0
+        cur_p = round(regular_p * (1 - discount_pct / 100), 2) if discount_pct > 0 else regular_p
+        old_p = regular_p if discount_pct > 0 else None
+        qty = int(stock_obj.get("quantity", 0))
+        stk_status = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
+        badge_obj = variable.get("badge", {})
+        rev_obj = variable.get("review", {})
+        brand_val = fixed.get("brand", [])
+        brand_str = " • ".join(brand_val) if isinstance(brand_val, list) else str(brand_val)
+
         serialized.append({
-            "id": p.get("id"),
-            "name": p.get("name"),
-            "slug": p.get("slug", p.get("id")),
-            "category": p.get("category"),
-            "brand": p.get("brand"),
-            "mainImage": media.get("mainImage", ""),
-            "currentPrice": pricing.get("current", 0),
-            "oldPrice": pricing.get("old"),
-            "discount": pricing.get("discount", 0),
-            "stockQuantity": stock.get("quantity", 0),
-            "stockStatus": stock.get("status", "in_stock"),
-            "badgeText": p.get("badge", {}).get("text") if isinstance(p.get("badge"), dict) else None,
-            "badgeType": p.get("badge", {}).get("type") if isinstance(p.get("badge"), dict) else None,
-            "rating": p.get("review", {}).get("score", 0),
-            "reviewCount": p.get("review", {}).get("count", 0),
-            "cardSpecs": p.get("specifications", {}).get("cardSpecs", [])
+            "id": fixed.get("id"),
+            "name": fixed.get("name"),
+            "slug": fixed.get("slug", fixed.get("id")),
+            "sku": fixed.get("sku", fixed.get("id")),
+            "category": fixed.get("category"),
+            "brand": brand_str,
+            "mainImage": media_obj.get("mainImage", ""),
+            "currentPrice": cur_p,
+            "oldPrice": old_p,
+            "discount": discount_pct,
+            "stockQuantity": qty,
+            "stockStatus": stk_status,
+            "badgeText": badge_obj.get("text") if isinstance(badge_obj, dict) and badge_obj.get("text") else None,
+            "badgeType": badge_obj.get("type") if isinstance(badge_obj, dict) and badge_obj.get("type") else None,
+            "rating": rev_obj.get("score", 0),
+            "reviewCount": rev_obj.get("count", 0),
+            "cardSpecs": fixed.get("specifications", {}).get("cardSpecs", []),
+            "fixed": fixed,
+            "variable": variable
         })
 
     return jsonify({
@@ -429,7 +458,8 @@ def get_admin_products():
 def get_admin_product_by_id(product_id):
     products = get_products() or []
     for p in products:
-        if str(p.get("id")) == str(product_id):
+        fixed, variable = unpack_product(p)
+        if str(fixed.get("id")) == str(product_id):
             return jsonify({"success": True, "product": p}), 200
     return jsonify({"success": False, "error": "Product not found"}), 404
 
@@ -446,64 +476,88 @@ def create_admin_product():
     if not category:
         return jsonify({"success": False, "error": "Category is required"}), 400
 
-    current_price = float(data.get("currentPrice", 0) or data.get("price", 0))
-    old_price = float(data.get("oldPrice", 0)) if data.get("oldPrice") else None
+    regular_price = float(data.get("currentPrice", 0) or data.get("price", 0) or data.get("regularPrice", 0))
     discount = int(data.get("discount", 0)) if data.get("discount") else 0
     stock_qty = int(data.get("stockQuantity", 10))
     brand = data.get("brand", "LUMEN")
+    brand_list = [b.strip() for b in brand.split("•") if b.strip()] if isinstance(brand, str) else (brand or ["LUMEN"])
     image_url = data.get("mainImage", "/images/banners/banner-1.jpg")
 
     prod_id = data.get("id", "").strip()
     if not prod_id:
         prod_id = f"comp-custom-{uuid.uuid4().hex[:6]}"
 
+    sku = data.get("sku", "").strip() or f"SKU-{prod_id.upper()}"
+    slug = prod_id.lower().replace(" ", "-")
+
     products = get_products() or []
     for p in products:
-        if str(p.get("id")) == prod_id:
+        fixed, _ = unpack_product(p)
+        if str(fixed.get("id")) == prod_id:
             return jsonify({"success": False, "error": "Product ID already exists"}), 400
 
     card_specs = data.get("cardSpecs", [])
     if isinstance(card_specs, str):
         card_specs = [s.strip() for s in card_specs.split(",") if s.strip()]
 
+    short_desc = data.get("shortDescription", f"High-performance {name}")
+    paragraphs = [p.strip() for p in short_desc.split("\n") if p.strip()] or [short_desc]
+
     new_product = {
-        "id": prod_id,
-        "name": name,
-        "slug": prod_id,
-        "category": category,
-        "brand": brand,
-        "description": {
-            "short": data.get("shortDescription", f"High-performance {name}"),
-            "overview": data.get("overview", "")
+        "fixed": {
+            "id": prod_id,
+            "sku": sku,
+            "slug": slug,
+            "name": name,
+            "brand": brand_list,
+            "category": category,
+            "subCategory": data.get("subCategory", ""),
+            "media": {
+                "mainImage": image_url,
+                "thumbnails": [image_url]
+            },
+            "specifications": {
+                "cardSpecs": card_specs,
+                "quickOverview": [],
+                "specs": []
+            },
+            "description": {
+                "heading": name,
+                "paragraphs": paragraphs,
+                "boxContents": [name]
+            },
+            "assurance": [
+                {"type": "warranty", "time": "1 Year"},
+                {"type": "guarantee", "time": "14 Days"}
+            ],
+            "variants": []
         },
-        "pricing": {
-            "current": current_price,
-            "old": old_price,
-            "discount": discount,
-            "installment": f"${round(current_price / 12, 2)}/mo"
-        },
-        "stock": {
-            "status": "in_stock" if stock_qty > 5 else ("low_stock" if stock_qty > 0 else "out_of_stock"),
-            "quantity": stock_qty
-        },
-        "media": {
-            "mainImage": image_url,
-            "gallery": [image_url]
-        },
-        "badge": {
-            "type": data.get("badgeType", "accent"),
-            "text": data.get("badgeText", "NEW")
-        } if data.get("badgeText") else None,
-        "specifications": {
-            "cardSpecs": card_specs
-        },
-        "review": {
-            "score": 5.0,
-            "count": 0,
-            "distribution": [0, 0, 0, 0, 0],
-            "list": []
-        },
-        "createdAt": datetime.now(timezone.utc).isoformat()
+        "variable": {
+            "badge": {
+                "text": data.get("badgeText", ""),
+                "type": data.get("badgeType", "")
+            },
+            "price": {
+                "regular": regular_price,
+                "discount": discount
+            },
+            "stock": {
+                "quantity": stock_qty,
+                "totalSold": 0
+            },
+            "variants": [],
+            "promo": {
+                "code": "",
+                "text": ""
+            },
+            "review": {
+                "score": 5.0,
+                "count": 0,
+                "distribution": [{"stars": 5, "count": 0}],
+                "list": []
+            },
+            "faq": []
+        }
     }
 
     products.append(new_product)
@@ -522,61 +576,78 @@ def update_admin_product(product_id):
 
     target = None
     for p in products:
-        if str(p.get("id")) == str(product_id):
+        fixed, _ = unpack_product(p)
+        if str(fixed.get("id")) == str(product_id):
             target = p
             break
 
     if not target:
         return jsonify({"success": False, "error": "Product not found"}), 404
 
+    # Ensure fixed and variable exist
+    if "fixed" not in target or "variable" not in target:
+        f_init, v_init = unpack_product(target)
+        target["fixed"] = f_init
+        target["variable"] = v_init
+
+    fixed = target["fixed"]
+    variable = target["variable"]
+
     # Update basic fields
     if "name" in data and data["name"].strip():
-        target["name"] = data["name"].strip()
+        fixed["name"] = data["name"].strip()
+    if "sku" in data and data["sku"].strip():
+        fixed["sku"] = data["sku"].strip()
     if "category" in data and data["category"].strip():
-        target["category"] = data["category"].strip()
+        fixed["category"] = data["category"].strip()
+    if "subCategory" in data and data["subCategory"].strip():
+        fixed["subCategory"] = data["subCategory"].strip()
     if "brand" in data:
-        target["brand"] = data["brand"].strip()
+        raw_b = data["brand"]
+        fixed["brand"] = [b.strip() for b in raw_b.split("•") if b.strip()] if isinstance(raw_b, str) else (raw_b if isinstance(raw_b, list) else [str(raw_b)])
 
-    # Update pricing
-    if "currentPrice" in data:
-        pricing = target.setdefault("pricing", {})
-        pricing["current"] = float(data["currentPrice"])
-        if "oldPrice" in data:
-            pricing["old"] = float(data["oldPrice"]) if data["oldPrice"] else None
-        if "discount" in data:
-            pricing["discount"] = int(data["discount"]) if data["discount"] else 0
+    # Update pricing in variable
+    price_obj = variable.setdefault("price", {"regular": 0, "discount": 0})
+    if "currentPrice" in data and data["currentPrice"] != "":
+        price_obj["regular"] = float(data["currentPrice"])
+    elif "regularPrice" in data and data["regularPrice"] != "":
+        price_obj["regular"] = float(data["regularPrice"])
+    if "discount" in data and data["discount"] != "":
+        price_obj["discount"] = int(data["discount"])
 
-    # Update stock
-    if "stockQuantity" in data:
+    # Update stock in variable
+    if "stockQuantity" in data and data["stockQuantity"] != "":
         qty = int(data["stockQuantity"])
-        stock = target.setdefault("stock", {})
-        stock["quantity"] = qty
-        stock["status"] = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
+        stk = variable.setdefault("stock", {"quantity": 0, "totalSold": 0})
+        stk["quantity"] = qty
 
-    # Update media
+    # Update media in fixed
     if "mainImage" in data and data["mainImage"]:
-        media = target.setdefault("media", {})
+        media = fixed.setdefault("media", {})
         media["mainImage"] = data["mainImage"]
-        if "gallery" not in media or not media["gallery"]:
-            media["gallery"] = [data["mainImage"]]
+        if "thumbnails" not in media or not media["thumbnails"]:
+            media["thumbnails"] = [data["mainImage"]]
 
-    # Update specs
+    # Update specs in fixed
     if "cardSpecs" in data:
-        specs = target.setdefault("specifications", {})
         card_specs = data["cardSpecs"]
         if isinstance(card_specs, str):
             card_specs = [s.strip() for s in card_specs.split(",") if s.strip()]
+        specs = fixed.setdefault("specifications", {})
         specs["cardSpecs"] = card_specs
 
-    # Update badge
-    if "badgeText" in data:
-        if data["badgeText"]:
-            target["badge"] = {
-                "text": data["badgeText"],
-                "type": data.get("badgeType", "accent")
-            }
-        else:
-            target["badge"] = None
+    # Update description in fixed
+    if "shortDescription" in data:
+        short_desc = data["shortDescription"]
+        paragraphs = [p.strip() for p in short_desc.split("\n") if p.strip()] or [short_desc]
+        desc = fixed.setdefault("description", {})
+        desc["paragraphs"] = paragraphs
+
+    # Update badge in variable
+    if "badgeText" in data or "badgeType" in data:
+        b_text = data.get("badgeText", "")
+        b_type = data.get("badgeType", "")
+        variable["badge"] = {"text": b_text, "type": b_type}
 
     target["updatedAt"] = datetime.now(timezone.utc).isoformat()
 
@@ -592,7 +663,7 @@ def update_admin_product(product_id):
 def delete_admin_product(product_id):
     products = get_products() or []
     initial_len = len(products)
-    products = [p for p in products if str(p.get("id")) != str(product_id)]
+    products = [p for p in products if str(unpack_product(p)[0].get("id")) != str(product_id)]
 
     if len(products) == initial_len:
         return jsonify({"success": False, "error": "Product not found"}), 404
@@ -615,7 +686,8 @@ def get_admin_categories():
 
     cat_map = {}
     for p in products:
-        cat = p.get("category") or "Uncategorized"
+        fixed, _ = unpack_product(p)
+        cat = fixed.get("category") or "Uncategorized"
         cat_map[cat] = cat_map.get(cat, 0) + 1
 
     categories = []
@@ -662,8 +734,12 @@ def update_admin_category(old_name):
     products = get_products() or []
     updated_count = 0
     for p in products:
-        if p.get("category", "").lower() == old_name.lower():
-            p["category"] = new_name
+        fixed, _ = unpack_product(p)
+        if fixed.get("category", "").lower() == old_name.lower():
+            if "fixed" in p:
+                p["fixed"]["category"] = new_name
+            else:
+                p["category"] = new_name
             updated_count += 1
 
     save_json = get_save_json()
@@ -679,7 +755,7 @@ def update_admin_category(old_name):
 @require_admin
 def delete_admin_category(category_name):
     products = get_products() or []
-    count = sum(1 for p in products if p.get("category", "").lower() == category_name.lower())
+    count = sum(1 for p in products if unpack_product(p)[0].get("category", "").lower() == category_name.lower())
 
     if count > 0:
         return jsonify({
@@ -712,13 +788,15 @@ def get_admin_inventory():
     out_of_stock_count = 0
 
     for p in products:
-        stock = p.get("stock", {})
-        pricing = p.get("pricing", {})
-        qty = stock.get("quantity")
-        if qty is None:
-            qty = p.get("salesMetrics", {}).get("flashDeal", {}).get("remaining", 0)
+        fixed, variable = unpack_product(p)
+        stock = variable.get("stock", {})
+        pricing = variable.get("price", {})
+        qty = int(stock.get("quantity", 0))
 
-        price = float(pricing.get("current", 0))
+        regular_price = float(pricing.get("regular", 0))
+        discount_pct = int(pricing.get("discount", 0)) if pricing.get("discount") else 0
+        price = round(regular_price * (1 - discount_pct / 100), 2) if discount_pct > 0 else regular_price
+
         total_qty += qty
         total_value += (qty * price)
 
@@ -732,17 +810,20 @@ def get_admin_inventory():
         else:
             in_stock_count += 1
 
+        brand_val = fixed.get("brand", [])
+        brand_str = " • ".join(brand_val) if isinstance(brand_val, list) else str(brand_val)
+
         item = {
-            "id": p.get("id"),
-            "name": p.get("name"),
-            "category": p.get("category"),
-            "brand": p.get("brand"),
-            "sku": p.get("id"),
+            "id": fixed.get("id"),
+            "name": fixed.get("name"),
+            "category": fixed.get("category"),
+            "brand": brand_str,
+            "sku": fixed.get("sku", fixed.get("id")),
             "quantity": qty,
             "price": price,
             "status": status,
             "lowStockThreshold": low_stock_thresh,
-            "mainImage": p.get("media", {}).get("mainImage", "")
+            "mainImage": fixed.get("media", {}).get("mainImage", "")
         }
 
         # Filtering
@@ -781,7 +862,8 @@ def update_admin_stock(product_id):
 
     target = None
     for p in products:
-        if str(p.get("id")) == str(product_id):
+        fixed, _ = unpack_product(p)
+        if str(fixed.get("id")) == str(product_id):
             target = p
             break
 
@@ -791,9 +873,13 @@ def update_admin_stock(product_id):
     if "quantity" in data:
         try:
             qty = max(int(data["quantity"]), 0)
-            stock = target.setdefault("stock", {})
-            stock["quantity"] = qty
-            stock["status"] = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
+            if "variable" in target:
+                stk = target["variable"].setdefault("stock", {"quantity": 0, "totalSold": 0})
+                stk["quantity"] = qty
+            else:
+                stk = target.setdefault("stock", {})
+                stk["quantity"] = qty
+                stk["status"] = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
         except (ValueError, TypeError):
             return jsonify({"success": False, "error": "Quantity must be an integer"}), 400
 
@@ -801,10 +887,11 @@ def update_admin_stock(product_id):
     if not save_json(PRODUCT_DATA_FILE, products):
         return jsonify({"success": False, "error": "Failed to save inventory"}), 500
 
+    fixed, variable = unpack_product(target)
     return jsonify({
         "success": True,
-        "message": f"Inventory updated for {target.get('name')}",
-        "stock": target.get("stock")
+        "message": f"Inventory updated for {fixed.get('name')}",
+        "stock": variable.get("stock")
     }), 200
 
 
@@ -1131,10 +1218,11 @@ def get_admin_reviews():
     all_reviews = []
 
     for p in products:
-        p_name = p.get("name", "")
-        p_id = p.get("id")
-        p_cat = p.get("category", "")
-        rev_obj = p.get("reviews") or p.get("review") or {}
+        fixed, variable = unpack_product(p)
+        p_name = fixed.get("name", "")
+        p_id = fixed.get("id")
+        p_cat = fixed.get("category", "")
+        rev_obj = variable.get("review") or variable.get("reviews", {})
         rev_list = rev_obj.get("list", [])
 
         for idx, r in enumerate(rev_list):
@@ -1172,13 +1260,18 @@ def update_admin_review(review_id):
 
     found = False
     for p in products:
-        if product_id and str(p.get("id")) != str(product_id):
+        fixed, variable = unpack_product(p)
+        if product_id and str(fixed.get("id")) != str(product_id):
             continue
 
-        rev_obj = p.get("reviews") if "reviews" in p else p.setdefault("review", {})
+        if "variable" in p:
+            rev_obj = p["variable"].setdefault("review", {})
+        else:
+            rev_obj = p.get("reviews") if "reviews" in p else p.setdefault("review", {})
+
         rev_list = rev_obj.setdefault("list", [])
         for idx, r in enumerate(rev_list):
-            curr_id = r.get("id") or f"{p.get('id')}-rev-{idx}"
+            curr_id = r.get("id") or f"{fixed.get('id')}-rev-{idx}"
             if curr_id == review_id:
                 if action == "delete":
                     rev_list.pop(idx)
@@ -1187,13 +1280,13 @@ def update_admin_review(review_id):
                 found = True
                 break
         if found:
+            rev_obj["count"] = len(rev_list)
             # Recalculate average score
             if rev_list:
                 approved = [r for r in rev_list if r.get("status", "approved") == "approved"]
                 if approved:
                     avg_score = round(sum(r.get("stars", 5) for r in approved) / len(approved), 1)
                     rev_obj["score"] = avg_score
-                    rev_obj["count"] = len(approved)
             break
 
     if not found:
@@ -1201,6 +1294,7 @@ def update_admin_review(review_id):
 
     save_json = get_save_json()
     save_json(PRODUCT_DATA_FILE, products)
+
     return jsonify({"success": True, "message": "Review updated successfully"}), 200
 
 

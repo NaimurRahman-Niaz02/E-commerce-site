@@ -134,14 +134,16 @@ const CheckoutReview = () => {
             source: checkoutSource,
             checkoutItems,
             address: selectedAddress,
-            delivery
+            delivery,
+            discount,
+            couponCode: discount > 0 ? coupon.trim().toUpperCase() : ''
         });
 
         navigate('/product-payment');
     };
 
     const formatPrice = (price) => {
-        return `$${Number(price || 0).toFixed(2)}`;
+        return `৳${Number(price || 0).toFixed(2)}`;
     };
 
     if (loading) {

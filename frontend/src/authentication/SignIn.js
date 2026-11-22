@@ -17,6 +17,9 @@ const SignIn = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
+    const queryParams = new URLSearchParams(location.search);
+    const isSessionExpired = queryParams.get('session_expired') === 'true';
+
     const from = location.state?.from;
     const redirectTo = from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/home';
 
@@ -96,9 +99,9 @@ const SignIn = () => {
                         <div className="signin-error-banner" role="alert">
                             <AlertCircleIcon /> <span>{error}</span>
                         </div>
-                    ) : location.state?.message ? (
+                    ) : (location.state?.message || isSessionExpired) ? (
                         <div className="signin-info-banner" role="status">
-                            <InfoIcon /> <span>{location.state.message}</span>
+                            <InfoIcon /> <span>{location.state?.message || 'Your session has expired. Please sign in again to continue.'}</span>
                         </div>
                     ) : null}
                 </div>

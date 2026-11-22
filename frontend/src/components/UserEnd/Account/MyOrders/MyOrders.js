@@ -67,7 +67,7 @@ const MyOrders = ({ user }) => {
     }, [orders]);
 
     const formatPrice = (price) => {
-        return `$${Number(price || 0).toFixed(2)}`;
+        return `৳${Number(price || 0).toFixed(2)}`;
     };
 
     const formatOrderDate = (date) => {
@@ -266,7 +266,7 @@ const MyOrders = ({ user }) => {
                                     <div className="order-card-actions">
                                         {status === 'shipped' && (
                                             <Link
-                                                to="/account/my-orders/order-details"
+                                                to={`/account/my-orders/order-details?orderId=${order.orderId}`}
                                                 state={{ order }}
                                                 className="btn btn-sm btn-primary"
                                             >
@@ -275,7 +275,7 @@ const MyOrders = ({ user }) => {
                                         )}
 
                                         <Link
-                                            to="/account/my-orders/order-details"
+                                            to={`/account/my-orders/order-details?orderId=${order.orderId}`}
                                             state={{ order }}
                                             className="btn btn-sm btn-outline"
                                         >

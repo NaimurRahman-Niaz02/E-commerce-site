@@ -25,7 +25,7 @@ const Footer = () => {
                             displays, and precision desktop ergonomics.
                         </p>
                         <div className="home-footer-contact">
-                            <div>📞 1-800-555-LUMEN (Mon-Fri 8AM - 8PM EST)</div>
+                            <div>📞 +880 9612-LUMEN (Mon-Fri 9AM - 9PM BST)</div>
                             <div>✉️ support@lumenhardware.com</div>
                         </div>
                     </div>
@@ -34,36 +34,36 @@ const Footer = () => {
                     <div className="home-footer-col">
                         <h4 className="home-footer-heading">PC Components</h4>
                         <ul className="home-footer-links">
-                            <li><a href="pages/products.html?category=processors">Processors</a></li>
-                            <li><a href="pages/products.html?category=graphics-cards">Graphics Cards</a></li>
-                            <li><a href="pages/products.html?category=motherboards">Motherboards</a></li>
-                            <li><a href="pages/products.html?category=memory">RAM</a></li>
-                            <li><a href="pages/products.html?category=storage">SSDs</a></li>
-                            <li><a href="pages/products.html?category=power-supplies">Power Supplies</a></li>
-                            <li><a href="pages/products.html?category=cooling">Coolers</a></li>
+                            <li><Link to="/shop?category=PC+Components&subcategory=Processors">Processors</Link></li>
+                            <li><Link to="/shop?category=PC+Components&subcategory=Graphics+Cards">Graphics Cards</Link></li>
+                            <li><Link to="/shop?category=PC+Components&subcategory=Motherboards">Motherboards</Link></li>
+                            <li><Link to="/shop?category=PC+Components&subcategory=Memory">RAM</Link></li>
+                            <li><Link to="/shop?category=PC+Components&subcategory=Storage">SSDs</Link></li>
+                            <li><Link to="/shop?category=PC+Components">Power Supplies</Link></li>
+                            <li><Link to="/shop?category=PC+Components">Coolers</Link></li>
                         </ul>
                     </div>
 
                     <div className="home-footer-col">
                         <h4 className="home-footer-heading">Peripherals & Gear</h4>
                         <ul className="home-footer-links">
-                            <li><a href="pages/products.html?category=keyboards">Keyboards</a></li>
-                            <li><a href="pages/products.html?category=mice">Mice</a></li>
-                            <li><a href="pages/products.html?category=displays">Monitors</a></li>
-                            <li><a href="pages/products.html?category=audio">Headsets</a></li>
-                            <li><a href="pages/products.html?category=accessories">Mats & Accessories</a></li>
-                            <li><a href="pages/products.html?category=accessories">Custom Cables</a></li>
+                            <li><Link to="/shop?category=Accessories&subcategory=Keyboards">Keyboards</Link></li>
+                            <li><Link to="/shop?category=Accessories&subcategory=Mice">Mice</Link></li>
+                            <li><Link to="/shop?category=Monitors">Monitors</Link></li>
+                            <li><Link to="/shop?category=Accessories&subcategory=Headsets">Headsets</Link></li>
+                            <li><Link to="/shop?category=Accessories">Mats & Accessories</Link></li>
+                            <li><Link to="/shop?category=Accessories">Custom Cables</Link></li>
                         </ul>
                     </div>
 
                     <div className="home-footer-col">
                         <h4 className="home-footer-heading">Customer Support</h4>
                         <ul className="home-footer-links">
-                            <li><a href="pages/account.html">Customer Account</a></li>
-                            <li><a href="#orders">Track Order Status</a></li>
-                            <li><a href="#shipping">Shipping & Delivery Policy</a></li>
+                            <li><Link to="/account">Customer Account</Link></li>
+                            <li><Link to="/account/my-orders">Track Order Status</Link></li>
+                            <li><Link to="/about">Shipping & Delivery Policy</Link></li>
                             <li><Link to="/about">Warranty Registration</Link></li>
-                            <li><a href="#trust-section">Easy 30-Day Returns</a></li>
+                            <li><Link to="/about">Easy 30-Day Returns</Link></li>
                             <li><Link to="/buildpc">PC Compatibility Tool & Builder</Link></li>
                         </ul>
                     </div>
@@ -73,10 +73,10 @@ const Footer = () => {
                         <ul className="home-footer-links">
                             <li><Link to="/about">About LUMEN Hardware</Link></li>
                             <li><Link to="/about">Hardware Benchmark Lab</Link></li>
-                            <li><a href="#partners">Official Brand Partners</a></li>
-                            <li><a href="#privacy">Privacy Policy</a></li>
-                            <li><a href="#terms">Terms of Service</a></li>
-                            <li><a href="#cookies">Cookie Preferences</a></li>
+                            <li><Link to="/about">Official Brand Partners</Link></li>
+                            <li><Link to="/about">Privacy Policy</Link></li>
+                            <li><Link to="/about">Terms of Service</Link></li>
+                            <li><Link to="/about">Cookie Preferences</Link></li>
                         </ul>
                     </div>
                 </div>
@@ -87,12 +87,12 @@ const Footer = () => {
                         &copy; 2026 LUMEN Hardware Technologies Inc. All rights reserved. Registered trademark.
                     </div>
                     <div className="home-footer-payments">
+                        <span className="home-payment-badge">bKash</span>
+                        <span className="home-payment-badge">Nagad</span>
+                        <span className="home-payment-badge">Rocket</span>
                         <span className="home-payment-badge">VISA</span>
                         <span className="home-payment-badge">Mastercard</span>
-                        <span className="home-payment-badge">AMEX</span>
-                        <span className="home-payment-badge">Apple Pay</span>
-                        <span className="home-payment-badge">Google Pay</span>
-                        <span className="home-payment-badge">PayPal</span>
+                        <span className="home-payment-badge">Cash on Delivery</span>
                     </div>
                 </div>
             </div>

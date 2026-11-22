@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './CheckoutPayment.css';
 import { Link, useNavigate } from 'react-router-dom';
-import { createOrder, getProductDataById } from '../../../../api/apiManager';
+import { createOrder, getProductDataById, clearCart } from '../../../../api/apiManager';
 import { useCheckout } from '../../../../context/CheckoutContext';
 import useAuth from '../../../../authentication/useAuth';
 
@@ -94,7 +94,7 @@ const CheckoutPayment = () => {
     };
 
     const getDiscount = () => {
-        return 0;
+        return Number(checkout?.discount) || 0;
     };
 
     const getTax = () => {
@@ -113,7 +113,7 @@ const CheckoutPayment = () => {
     };
 
     const formatPrice = (price) => {
-        return `$${Number(price || 0).toFixed(2)}`;
+        return `৳${Number(price || 0).toFixed(2)}`;
     };
 
     const handleCardNumberChange = (e) => {
@@ -235,6 +235,12 @@ const CheckoutPayment = () => {
                     setProcessingPayment(false);
                     setError(result.error || 'Unable to create your order.');
                     return;
+                }
+
+                try {
+                    await clearCart(user_id);
+                } catch (clearErr) {
+                    console.warn('Cart clear warning:', clearErr);
                 }
 
                 clearCheckout();
@@ -451,7 +457,7 @@ const CheckoutPayment = () => {
                                                     You will pay in cash or via handheld card reader directly to the delivery courier.
                                                 </p>
                                                 <div style={{ marginTop: '6px', fontSize: '0.75rem', color: 'var(--color-success)', fontWeight: 700 }}>
-                                                    ✓ Additional COD Fee: $0.00 (FREE)
+                                                    ✓ Additional COD Fee: ৳0.00 (FREE)
                                                 </div>
                                             </div>
                                         </div>

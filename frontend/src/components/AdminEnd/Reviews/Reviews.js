@@ -74,6 +74,10 @@ const Reviews = () => {
         fetchReviews();
     }, [fetchReviews]);
 
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [search, statusFilter, ratingFilter]);
+
     // Metrics
     const metrics = useMemo(() => {
         const total = reviews.length;
@@ -169,25 +173,25 @@ const Reviews = () => {
                 <StatCard
                     title="Total Reviews"
                     value={metrics.total}
-                    icon={<StarIcon />}
+                    icon={StarIcon}
                     color="primary"
                 />
                 <StatCard
                     title="Store Average Rating"
                     value={`${metrics.avgRating} / 5.0`}
-                    icon={<StarIcon />}
+                    icon={StarIcon}
                     color="warning"
                 />
                 <StatCard
                     title="Approved Reviews"
                     value={metrics.approved}
-                    icon={<CheckIcon />}
+                    icon={CheckIcon}
                     color="success"
                 />
                 <StatCard
                     title="Pending Moderation"
                     value={metrics.pending}
-                    icon={<StarIcon />}
+                    icon={StarIcon}
                     color="info"
                 />
             </div>
@@ -264,7 +268,7 @@ const Reviews = () => {
                     <LoadingSpinner text="Loading customer reviews..." />
                 ) : filteredReviews.length === 0 ? (
                     <EmptyState
-                        icon={<StarIcon />}
+                        icon={StarIcon}
                         title="No reviews match your filter"
                         description={search ? `No customer reviews found matching "${search}".` : "There are no reviews in this category."}
                     />

@@ -14,8 +14,7 @@ export const exportToCSV = (data, filename = 'export.csv') => {
 
     // Format rows
     const rows = data.map((row) =>
-        headers
-            .map((header) => {
+        headers.map((header) => {
                 const val = row[header];
                 if (val === null || val === undefined) return '""';
                 const str = typeof val === 'object' ? JSON.stringify(val) : String(val);

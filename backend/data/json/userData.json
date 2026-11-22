@@ -83,7 +83,8 @@
                 },
                 "delivery": {
                     "name": "Standard Carbon-Neutral Delivery",
-                    "price": 0
+                    "price": 0,
+                    "trackingNumber": ""
                 },
                 "cost": {
                     "subtotal": 3499.0,
@@ -100,7 +101,9 @@
                     }
                 },
                 "orderStatus": "processing",
-                "orderDate": "2026-11-20T18:13:16.275385Z"
+                "orderDate": "2026-11-20T18:13:16.275385Z",
+                "adminNotes": "",
+                "updatedAt": "2026-11-21T17:17:04.604350+00:00"
             }
         ],
         "reviewsSummary": [],

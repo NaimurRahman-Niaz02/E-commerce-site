@@ -52,7 +52,7 @@ const Account = () => {
 
     const handleSignOut = async (e) => {
         if (e) e.preventDefault();
-        const result = logout();
+        const result = await logout();
         if (!result.success) {
             console.error(result.error);
         }
@@ -197,20 +197,6 @@ const Account = () => {
                     </div>
                 </section>
             </main>
-
-            <div className="account-modal-backdrop" id="logout-modal-backdrop" style={{ display: 'none' }}>
-                <div className="account-modal-box">
-                    <div className="account-modal-header">
-                        <h3 className="account-modal-title">Sign Out of LUMEN Account?</h3>
-                        <button className="account-modal-close" id="logout-modal-close">&times;</button>
-                    </div>
-                    <p className="account-modal-body">Are you sure you want to log out? Your cart and saved wishlist will remain securely synced when you return.</p>
-                    <div className="account-modal-footer">
-                        <button className="btn btn-secondary" id="logout-cancel-btn">Cancel</button>
-                        <button type="button" onClick={handleSignOut} className="btn btn-primary">Log Out</button>
-                    </div>
-                </div>
-            </div>
         </div>
     );
 };

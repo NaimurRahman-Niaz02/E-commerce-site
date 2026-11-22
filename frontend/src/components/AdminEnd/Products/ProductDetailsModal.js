@@ -6,12 +6,24 @@ import { BACKEND_ROOT } from '../../../api/apiManager';
 const ProductDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
     if (!product) return null;
 
-    const pricing = product.pricing || {};
-    const stock = product.stock || {};
-    const media = product.media || {};
-    const specs = product.specifications || {};
+    const fixed = product.fixed || product;
+    const variable = product.variable || product;
+    const pricing = variable.price || product.pricing || {};
+    const stock = variable.stock || product.stock || {};
+    const media = fixed.media || product.media || {};
+    const specs = fixed.specifications || product.specifications || {};
     const cardSpecs = specs.cardSpecs || product.cardSpecs || [];
-    const reviews = product.review || {};
+    const reviews = variable.review || product.review || {};
+    const badge = variable.badge || product.badge || {};
+
+    const brandVal = Array.isArray(fixed.brand) ? fixed.brand.join(' • ') : (fixed.brand || 'LUMEN');
+    const regularVal = pricing.regular !== undefined ? pricing.regular : (pricing.current || product.currentPrice || 0);
+    const discountVal = pricing.discount || product.discount || 0;
+    const currentPrice = discountVal ? (pricing.current || regularVal * (1 - discountVal / 100)) : regularVal;
+    const oldPrice = pricing.old || product.oldPrice || (discountVal ? regularVal : null);
+    const qty = stock.quantity !== undefined ? stock.quantity : (product.stockQuantity !== undefined ? product.stockQuantity : 0);
+    const stockStatus = product.stockStatus || (qty > 5 ? 'in_stock' : (qty > 0 ? 'low_stock' : 'out_of_stock'));
+    const badgeText = badge.text || product.badgeText;
 
     const imageUrl = media.mainImage || product.mainImage || '/images/banners/banner-1.jpg';
     const displayImg = imageUrl.startsWith('http') ? imageUrl : `${BACKEND_ROOT}${imageUrl.replace(/^\//, '')}`;
@@ -60,9 +72,9 @@ const ProductDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
                         }}
                     />
                     <div style={{ marginTop: '12px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                        <StatusBadge status={product.stockStatus || stock.status || 'in_stock'} />
-                        {product.badgeText && (
-                            <span className="admin-status-badge info">{product.badgeText}</span>
+                        <StatusBadge status={stockStatus} />
+                        {badgeText && (
+                            <span className="admin-status-badge info">{badgeText}</span>
                         )}
                     </div>
                 </div>
@@ -70,13 +82,13 @@ const ProductDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div>
                         <div style={{ fontSize: '0.8rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 600 }}>
-                            {product.brand || 'LUMEN'} &bull; {product.category}
+                            {brandVal} &bull; {fixed.category}
                         </div>
                         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: '4px 0 8px' }}>
-                            {product.name}
+                            {fixed.name}
                         </h2>
                         <div style={{ fontSize: '0.8125rem', color: '#64748b', fontFamily: 'monospace' }}>
-                            SKU / Catalog ID: {product.id}
+                            SKU / Catalog ID: {fixed.sku || fixed.id}
                         </div>
                     </div>
 
@@ -84,21 +96,21 @@ const ProductDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
                         <div>
                             <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>RETAIL PRICE</span>
                             <span style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a' }}>
-                                ${Number(pricing.current || product.currentPrice || 0).toFixed(2)}
+                                ${Number(currentPrice || 0).toFixed(2)}
                             </span>
                         </div>
-                        {(pricing.old || product.oldPrice) && (
+                        {oldPrice && (
                             <div>
                                 <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>COMPARE AT</span>
                                 <span style={{ fontSize: '1.1rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                                    ${Number(pricing.old || product.oldPrice).toFixed(2)}
+                                    ${Number(oldPrice).toFixed(2)}
                                 </span>
                             </div>
                         )}
                         <div>
                             <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block' }}>STOCK ON HAND</span>
                             <span style={{ fontSize: '1.2rem', fontWeight: 600, color: '#334155' }}>
-                                {stock.quantity !== undefined ? stock.quantity : (product.stockQuantity || 0)} units
+                                {qty} units
                             </span>
                         </div>
                     </div>

@@ -2,28 +2,27 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const CheckoutContext = createContext(null);
 
+const DEFAULT_CHECKOUT = {
+    source: '',
+    checkoutItems: [],
+    address: null,
+    delivery: null,
+    discount: 0,
+    couponCode: ''
+};
+
 export const CheckoutProvider = ({ children }) => {
     const [checkout, setCheckout] = useState(() => {
         const storedCheckout = sessionStorage.getItem('checkoutData');
         if (!storedCheckout) {
-            return {
-                source: '',
-                checkoutItems: [],
-                address: null,
-                delivery: null
-            };
+            return DEFAULT_CHECKOUT;
         }
 
         try {
-            return JSON.parse(storedCheckout);
+            return { ...DEFAULT_CHECKOUT, ...JSON.parse(storedCheckout) };
         } catch (error) {
             console.error('Failed to load checkout data:', error);
-            return {
-                source: '',
-                checkoutItems: [],
-                address: null,
-                delivery: null
-            };
+            return DEFAULT_CHECKOUT;
         }
     });
 
@@ -32,12 +31,7 @@ export const CheckoutProvider = ({ children }) => {
     }, [checkout]);
 
     const clearCheckout = () => {
-        setCheckout({
-            source: '',
-            checkoutItems: [],
-            address: null,
-            delivery: null
-        });
+        setCheckout(DEFAULT_CHECKOUT);
         sessionStorage.removeItem('checkoutData');
     };
 

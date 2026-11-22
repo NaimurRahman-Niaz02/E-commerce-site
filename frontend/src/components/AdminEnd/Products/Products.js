@@ -81,6 +81,10 @@ const Products = () => {
         fetchProducts();
     }, [fetchProducts]);
 
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchTerm, selectedCategory, selectedStatus, sortBy]);
+
     // Handle Delete confirmation
     const handleDeleteConfirm = async () => {
         if (!productToDelete) return;

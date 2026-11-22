@@ -375,12 +375,12 @@ const ProductDetails = () => {
                             <div className="details-price-stock-box">
                                 <div className="details-price-pane">
                                     <div className="details-price-main-row">
-                                        <span className="details-price-current">${unitPrice.toFixed(2)}</span>
-                                        <span className="details-price-old">${product?.price.old.toFixed(2)}</span>
+                                        <span className="details-price-current">৳{unitPrice.toFixed(2)}</span>
+                                        <span className="details-price-old">৳{product?.price.old.toFixed(2)}</span>
                                         <span className="badge badge-error">{product?.price.discount}</span>
                                     </div>
                                     <div className="details-price-total">
-                                        {` ${quantity}×${unitPrice.toFixed(2)} = ${totalPrice.toFixed(2)}`}
+                                        {` ${quantity} × ৳${unitPrice.toFixed(2)} = ৳${totalPrice.toFixed(2)}`}
                                     </div>
                                 </div>
                             </div>
@@ -824,10 +824,10 @@ const ProductDetails = () => {
                                                 </span>
 
                                                 <div className="similar-product-bottom">
-                                                    <span className="similar-product-price">${similarItem.currentPrice?.toFixed(2)}</span>
+                                                    <span className="similar-product-price">৳{similarItem.currentPrice?.toFixed(2)}</span>
                                                     <button
                                                         className="similar-add-btn"
-                                                        onClick={() => navigate(`/product/${similarItem.id}`)}
+                                                        onClick={() => navigate(`/product-details/${similarItem.id}`)}
                                                     >
                                                         View
                                                     </button>

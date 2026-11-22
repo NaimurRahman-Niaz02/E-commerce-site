@@ -301,15 +301,15 @@ const ShopSidebar = ({
                         onChange={(e) => onChangePriceRange([priceRange[0], Number(e.target.value)])}
                     />
                     <div className="catalog-price-row-display">
-                        <span className="catalog-min-label">${priceRange[0]}</span>
+                        <span className="catalog-min-label">৳{priceRange[0]}</span>
                         <span className="catalog-cur-label" id="catalog-price-cur">
-                            Max: ${priceRange[1].toLocaleString()}
+                            Max: ৳{priceRange[1].toLocaleString()}
                         </span>
-                        <span className="catalog-max-label">$5,000</span>
+                        <span className="catalog-max-label">৳5,000</span>
                     </div>
                     <div className="catalog-price-inputs">
                         <div className="catalog-input-field">
-                            <span>$</span>
+                            <span>৳</span>
                             <input
                                 type="number"
                                 value={priceRange[0]}
@@ -322,7 +322,7 @@ const ShopSidebar = ({
                         </div>
                         <span className="catalog-to-sep">to</span>
                         <div className="catalog-input-field">
-                            <span>$</span>
+                            <span>৳</span>
                             <input
                                 type="number"
                                 value={priceRange[1]}

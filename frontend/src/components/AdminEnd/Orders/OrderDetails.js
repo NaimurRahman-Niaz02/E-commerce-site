@@ -93,7 +93,7 @@ const OrderDetails = () => {
         return (
             <div className="admin-page">
                 <EmptyState
-                    icon={<OrdersIcon />}
+                    icon={OrdersIcon}
                     title="Order Not Found"
                     description={`No sales order matches ID "${orderId}".`}
                     action={
@@ -374,25 +374,25 @@ const OrderDetails = () => {
                         <div style={{ padding: '20px' }}>
                             <div className="order-cost-row">
                                 <span>Subtotal:</span>
-                                <span>${Number(cost.subTotal || 0).toFixed(2)}</span>
+                                <span>৳{Number(cost.subTotal || 0).toFixed(2)}</span>
                             </div>
                             <div className="order-cost-row">
                                 <span>Promotional Discount:</span>
-                                <span style={{ color: 'var(--admin-success)' }}>-${Number(cost.discount || 0).toFixed(2)}</span>
+                                <span style={{ color: 'var(--admin-success)' }}>-৳{Number(cost.discount || 0).toFixed(2)}</span>
                             </div>
                             <div className="order-cost-row">
                                 <span>Shipping & Handling:</span>
-                                <span>${Number(cost.shipping || 0).toFixed(2)}</span>
+                                <span>৳{Number(cost.shipping || 0).toFixed(2)}</span>
                             </div>
                             <div className="order-cost-row">
                                 <span>Estimated Sales Tax:</span>
-                                <span>${Number(cost.tax || 0).toFixed(2)}</span>
+                                <span>৳{Number(cost.tax || 0).toFixed(2)}</span>
                             </div>
 
                             <div className="order-cost-total">
                                 <span>Total Paid:</span>
                                 <span style={{ color: 'var(--admin-primary)' }}>
-                                    ${Number(cost.grandTotal || 0).toFixed(2)}
+                                    ৳{Number(cost.grandTotal || 0).toFixed(2)}
                                 </span>
                             </div>
 

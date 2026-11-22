@@ -57,6 +57,10 @@ const Orders = () => {
         fetchOrders();
     }, [fetchOrders]);
 
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchTerm, statusFilter]);
+
     const handleExportOrders = () => {
         if (!orders.length) {
             showToast({ title: 'Export', message: 'No orders available to export.', type: 'info' });

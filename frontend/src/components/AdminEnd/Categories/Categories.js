@@ -132,13 +132,8 @@ const Categories = () => {
                 subtitle="Organize store hardware catalog hierarchy, category slugs, and product routing."
                 actions={
                     <button
-                        type="button"
-                        className="admin-btn admin-btn-primary"
-                        onClick={() => {
-                            setFormName('');
-                            setFormError('');
-                            setIsAddOpen(true);
-                        }}
+                        type="button" className="admin-btn admin-btn-primary"
+                        onClick={() => { setFormName(''); setFormError(''); setIsAddOpen(true); }} 
                     >
                         <PlusIcon size={16} />
                         <span>Add Category</span>

@@ -32,8 +32,8 @@ const Settings = () => {
             country: ''
         },
         commerce: {
-            currency: 'USD',
-            currencySymbol: '$',
+            currency: 'BDT',
+            currencySymbol: '৳',
             taxRate: 8.0,
             pricesIncludeTax: false,
             allowGuestCheckout: false

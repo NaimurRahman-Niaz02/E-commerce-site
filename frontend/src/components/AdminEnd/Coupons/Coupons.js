@@ -258,19 +258,19 @@ const Coupons = () => {
                 <StatCard
                     title="Active Promotions"
                     value={metrics.activeCount}
-                    icon={<TagIcon />}
+                    icon={TagIcon}
                     color="primary"
                 />
                 <StatCard
                     title="Total Coupons"
                     value={metrics.total}
-                    icon={<TagIcon />}
+                    icon={TagIcon}
                     color="info"
                 />
                 <StatCard
                     title="Total Redemptions"
                     value={metrics.totalRedeemed}
-                    icon={<DollarIcon />}
+                    icon={DollarIcon}
                     color="success"
                 />
             </div>
@@ -319,7 +319,7 @@ const Coupons = () => {
                     <LoadingSpinner text="Loading coupons..." />
                 ) : filteredCoupons.length === 0 ? (
                     <EmptyState
-                        icon={<TagIcon />}
+                        icon={TagIcon}
                         title="No coupons found"
                         description={search ? `No promotions match "${search}".` : "No coupons created yet. Click Create Coupon to add one."}
                         action={
@@ -374,11 +374,11 @@ const Coupons = () => {
                                                 <span style={{ fontWeight: '700', color: 'var(--admin-text-main)' }}>
                                                     {c.discountType === 'percentage'
                                                         ? `${c.discountValue}% OFF`
-                                                        : `$${Number(c.discountValue).toFixed(2)} OFF`}
+                                                        : `৳${Number(c.discountValue).toFixed(2)} OFF`}
                                                 </span>
                                             </td>
                                             <td style={{ color: 'var(--admin-text-muted)' }}>
-                                                {c.minSpend && c.minSpend > 0 ? `$${Number(c.minSpend).toFixed(2)}` : 'None'}
+                                                {c.minSpend && c.minSpend > 0 ? `৳${Number(c.minSpend).toFixed(2)}` : 'None'}
                                             </td>
                                             <td>
                                                 <div style={{ fontSize: '0.8125rem', fontWeight: '500' }}>
@@ -529,7 +529,7 @@ const Coupons = () => {
                             name="description"
                             value={formData.description}
                             onChange={handleChange}
-                            placeholder="e.g. 15% off graphics cards orders over $200"
+                            placeholder="e.g. 15% off graphics cards orders over ৳2,000"
                             className="admin-input"
                         />
                     </div>

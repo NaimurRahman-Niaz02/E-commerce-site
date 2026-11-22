@@ -133,7 +133,7 @@ const Inventory = () => {
             <div className="stat-grid">
                 <StatCard
                     title="Total Stock Valuation"
-                    value={`$${Number(summary.totalValuation || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+                    value={`৳${Number(summary.totalValuation || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                     subtitle="Gross inventory cost at current retail pricing"
                     icon={InventoryIcon}
                 />

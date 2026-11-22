@@ -213,8 +213,8 @@ const Compare = () => {
             getValue: (p) => {
                 const hasOld = Boolean(p.oldPrice || p.price?.old);
                 const val = hasOld
-                    ? (typeof p.oldPrice === 'number' ? `$${p.oldPrice.toLocaleString()}` : (p.oldPrice || `$${p.price?.old}`))
-                    : (typeof p.currentPrice === 'number' ? `$${p.currentPrice.toLocaleString()}` : (p.currentPrice || (p.price?.current ? `$${p.price.current}` : '—')));
+                    ? (typeof p.oldPrice === 'number' ? `৳${p.oldPrice.toLocaleString()}` : (p.oldPrice || `৳${p.price?.old}`))
+                    : (typeof p.currentPrice === 'number' ? `৳${p.currentPrice.toLocaleString()}` : (p.currentPrice || (p.price?.current ? `৳${p.price.current}` : '—')));
                 return (
                     <span className={hasOld ? 'compare-actual-price-val' : ''}>
                         {val}
@@ -243,8 +243,8 @@ const Compare = () => {
             getValue: (p) => (
                 <span className="compare-current-price-val">
                     {typeof p.currentPrice === 'number'
-                        ? `$${p.currentPrice.toLocaleString()}`
-                        : (p.currentPrice || (p.price?.current ? `$${p.price.current}` : '$0'))}
+                        ? `৳${p.currentPrice.toLocaleString()}`
+                        : (p.currentPrice || (p.price?.current ? `৳${p.price.current}` : '৳0'))}
                 </span>
             ),
             getRawValue: (p) => p.currentPrice || (p.price?.current ? p.price.current : 0)
@@ -451,7 +451,7 @@ const Compare = () => {
                                                                                                 {item.brandPill || item.brand} •{' '}
                                                                                                 <strong>
                                                                                                     {typeof item.currentPrice === 'number'
-                                                                                                        ? `$${item.currentPrice.toLocaleString()}`
+                                                                                                        ? `৳${item.currentPrice.toLocaleString()}`
                                                                                                         : item.currentPrice}
                                                                                                 </strong>
                                                                                             </span>

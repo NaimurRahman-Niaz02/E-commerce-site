@@ -1,10 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './PersonalInfo.css';
 import { updateUserProfile } from '../../../../api/apiManager';
+import { auth, storage } from '../../../../Firebase/firebase.config';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { updateProfile as updateFirebaseAuthProfile } from 'firebase/auth';
 
 const PersonalInfo = ({ user }) => {
+    const fileInputRef = useRef(null);
     const [isEditing, setIsEditing] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
+    const [uploadingPhoto, setUploadingPhoto] = useState(false);
     const [feedback, setFeedback] = useState({ type: '', message: '' });
 
     const [profile, setProfile] = useState({
@@ -13,6 +18,7 @@ const PersonalInfo = ({ user }) => {
         email: '',
         phone: '',
         avatarInitials: '',
+        avatarUrl: '',
         joinedDate: '',
         accountStatus: 'active'
     });
@@ -26,6 +32,7 @@ const PersonalInfo = ({ user }) => {
                 email: prof.email || '',
                 phone: prof.phone || '',
                 avatarInitials: prof.avatarInitials || 'LU',
+                avatarUrl: prof.avatarUrl || user.photoURL || '',
                 joinedDate: prof.joinedDate || '',
                 accountStatus: user.accountStatus || 'active'
             });
@@ -39,8 +46,67 @@ const PersonalInfo = ({ user }) => {
         }, 4000);
     };
 
-    const handleDummyPhotoAction = (actionName) => {
-        showTemporaryFeedback('info', `${actionName} feature is reserved for upcoming cloud storage update.`);
+    const handlePhotoSelected = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            showTemporaryFeedback('error', 'Please select a valid image file (JPG, PNG or GIF).');
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showTemporaryFeedback('error', 'File size exceeds 5MB limit.');
+            return;
+        }
+
+        // Generate instant local preview
+        const reader = new FileReader();
+        reader.onload = () => {
+            setProfile((prev) => ({ ...prev, avatarUrl: reader.result }));
+        };
+        reader.readAsDataURL(file);
+
+        setUploadingPhoto(true);
+
+        try {
+            const userId = user?.id || user?.uid;
+            if (storage && userId) {
+                const storageRef = ref(storage, `avatars/${userId}/${Date.now()}_${file.name}`);
+                const snapshot = await uploadBytes(storageRef, file);
+                const downloadUrl = await getDownloadURL(snapshot.ref);
+
+                setProfile((prev) => ({ ...prev, avatarUrl: downloadUrl }));
+                if (auth.currentUser) {
+                    await updateFirebaseAuthProfile(auth.currentUser, { photoURL: downloadUrl });
+                }
+                await updateUserProfile(userId, { avatarUrl: downloadUrl });
+                showTemporaryFeedback('success', 'Profile photo uploaded and synced with cloud account.');
+            } else {
+                showTemporaryFeedback('info', 'Profile photo preview saved locally.');
+            }
+        } catch (err) {
+            console.warn('Firebase Storage upload failed or restricted:', err);
+            showTemporaryFeedback('info', 'Photo preview applied locally. Cloud storage requires server bucket rules.');
+        } finally {
+            setUploadingPhoto(false);
+        }
+    };
+
+    const handleRemovePhoto = async () => {
+        setProfile((prev) => ({ ...prev, avatarUrl: '' }));
+        try {
+            const userId = user?.id || user?.uid;
+            if (auth.currentUser) {
+                await updateFirebaseAuthProfile(auth.currentUser, { photoURL: '' });
+            }
+            if (userId) {
+                await updateUserProfile(userId, { avatarUrl: '' });
+            }
+            showTemporaryFeedback('success', 'Profile photo removed.');
+        } catch (err) {
+            showTemporaryFeedback('info', 'Profile photo cleared locally.');
+        }
     };
 
     const handleSaveProfile = async (e) => {
@@ -52,7 +118,12 @@ const PersonalInfo = ({ user }) => {
         const firstName = form.firstName.value.trim();
         const lastName = form.lastName.value.trim();
         const phone = form.phone.value.trim();
-        const userId = user?.id || user?.uid || 'usr_998811223';
+        const userId = user?.id || user?.uid;
+        if (!userId) {
+            setIsSaving(false);
+            showTemporaryFeedback('error', 'Authentication required. Please sign in to update your profile.');
+            return;
+        }
 
         try {
             const result = await updateUserProfile(userId, { firstName, lastName, phone });
@@ -133,7 +204,11 @@ const PersonalInfo = ({ user }) => {
 
                 <div className="profile-hero-card">
                     <div className="profile-avatar-wrapper">
-                        <div className="profile-large-avatar">{profile.avatarInitials}</div>
+                        {profile.avatarUrl ? (
+                            <img src={profile.avatarUrl} alt="Profile" className="profile-large-avatar" style={{ objectFit: 'cover' }} />
+                        ) : (
+                            <div className="profile-large-avatar">{profile.avatarInitials}</div>
+                        )}
                         <div className="profile-status-dot-badge" title="Account Status: Active"></div>
                     </div>
 
@@ -213,8 +288,19 @@ const PersonalInfo = ({ user }) => {
                 ) : (
                     <form className="profile-edit-form" onSubmit={handleSaveProfile}>
                         <div className="profile-avatar-edit-box">
+                            <input
+                                type="file"
+                                ref={fileInputRef}
+                                accept="image/png, image/jpeg, image/gif, image/webp"
+                                onChange={handlePhotoSelected}
+                                style={{ display: 'none' }}
+                            />
                             <div className="profile-avatar-edit-info">
-                                <div className="profile-large-avatar">{profile.avatarInitials}</div>
+                                {profile.avatarUrl ? (
+                                    <img src={profile.avatarUrl} alt="Avatar Preview" className="profile-large-avatar" style={{ objectFit: 'cover' }} />
+                                ) : (
+                                    <div className="profile-large-avatar">{profile.avatarInitials}</div>
+                                )}
                                 <div>
                                     <strong style={{ display: 'block', fontSize: '0.9375rem', marginBottom: '2px' }}>
                                         Profile Avatar
@@ -229,17 +315,21 @@ const PersonalInfo = ({ user }) => {
                                 <button
                                     type="button"
                                     className="btn btn-sm btn-outline"
-                                    onClick={() => handleDummyPhotoAction('Upload New Photo')}
+                                    onClick={() => fileInputRef.current?.click()}
+                                    disabled={uploadingPhoto}
                                 >
-                                    📷 Upload Photo
+                                    {uploadingPhoto ? 'Uploading...' : '📷 Upload Photo'}
                                 </button>
-                                <button
-                                    type="button"
-                                    className="btn btn-sm btn-ghost text-error"
-                                    onClick={() => handleDummyPhotoAction('Remove Photo')}
-                                >
-                                    🗑️ Remove
-                                </button>
+                                {profile.avatarUrl && (
+                                    <button
+                                        type="button"
+                                        className="btn btn-sm btn-ghost text-error"
+                                        onClick={handleRemovePhoto}
+                                        disabled={uploadingPhoto}
+                                    >
+                                        🗑️ Remove
+                                    </button>
+                                )}
                             </div>
                         </div>
 

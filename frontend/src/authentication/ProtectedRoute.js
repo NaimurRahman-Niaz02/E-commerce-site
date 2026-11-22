@@ -21,17 +21,6 @@ const ProtectedRoute = ({ requiredRole }) => {
         let isMounted = true;
 
         const checkRole = async () => {
-            // Check for dev token in session storage
-            const devToken = sessionStorage.getItem('admin_token');
-            if (devToken === 'dev-lumen-admin-secure-token-2026') {
-                if (isMounted) {
-                    setVerifiedRole('admin');
-                    setVerifiedEmail('demo.account@lumen.com');
-                    setRoleLoading(false);
-                }
-                return;
-            }
-
             if (!user) {
                 if (isMounted) {
                     setRoleLoading(false);
@@ -46,6 +35,9 @@ const ProtectedRoute = ({ requiredRole }) => {
                     if (result.success && result.user) {
                         setVerifiedRole(result.user.role);
                         setVerifiedEmail(result.user.email);
+                    } else if (result.success && result.role) {
+                        setVerifiedRole(result.role);
+                        setVerifiedEmail(user.email);
                     } else {
                         setVerifiedRole('customer');
                     }
@@ -80,8 +72,7 @@ const ProtectedRoute = ({ requiredRole }) => {
             );
         }
 
-        const hasDevAdmin = sessionStorage.getItem('admin_token') === 'dev-lumen-admin-secure-token-2026';
-        if (!user && !hasDevAdmin) {
+        if (!user) {
             return <Navigate to="/admin/login" state={{ from: location }} replace />;
         }
 

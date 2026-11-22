@@ -229,7 +229,7 @@ const Shop = () => {
         if (priceRange[0] > 0 || priceRange[1] < 5000) {
             chips.push({
                 id: 'price-chip',
-                label: `$${priceRange[0]} - $${priceRange[1].toLocaleString()}`,
+                label: `৳${priceRange[0]} - ৳${priceRange[1].toLocaleString()}`,
                 onRemove: () => setPriceRange([0, 5000])
             });
         }

@@ -151,9 +151,9 @@ const HomeProductsList = () => {
                                     </div>
                                 </div>
                                 <div className="home-inline-buildpc-actions">
-                                    <a href="pages/products.html?category=processors" className="btn btn-primary home-inline-buildpc-btn">
+                                    <Link to="/buildpc" className="btn btn-primary home-inline-buildpc-btn">
                                         Start Custom PC Builder &rarr;
-                                    </a>
+                                    </Link>
                                     {/* <span className="home-inline-buildpc-note">✓ 100% Guaranteed Compatibility &bull; 3-Year Warranty</span> */}
                                 </div>
                             </div>

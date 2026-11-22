@@ -17,7 +17,7 @@ const Notifications = ({ user }) => {
     const [isUpdating, setIsUpdating] = useState(false);
     const [feedback, setFeedback] = useState({ type: '', message: '' });
 
-    const userId = user?.id || user?.uid || 'usr_998811223';
+    const userId = user?.id || user?.uid;
 
     useEffect(() => {
         if (user?.notifications) {
@@ -72,7 +72,7 @@ const Notifications = ({ user }) => {
     const handleSelectNotification = async (notif) => {
         setSelectedNotif(notif);
 
-        if (!notif.isRead) {
+        if (!notif.isRead && userId) {
             setNotifications((prev) =>
                 prev.map((item) => (item.id === notif.id ? { ...item, isRead: true } : item))
             );
@@ -91,6 +91,10 @@ const Notifications = ({ user }) => {
 
     const handleToggleReadStatus = async (notifId, currentStatus, e) => {
         if (e) e.stopPropagation();
+        if (!userId) {
+            showToast('error', 'Sign in required to update notification status.');
+            return;
+        }
 
         const newStatus = !currentStatus;
 
@@ -119,6 +123,10 @@ const Notifications = ({ user }) => {
     };
 
     const handleMarkAllRead = async () => {
+        if (!userId) {
+            showToast('error', 'Sign in required to update notifications.');
+            return;
+        }
         if (unseenCount === 0) return;
 
         setIsUpdating(true);

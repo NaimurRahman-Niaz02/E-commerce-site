@@ -150,10 +150,24 @@ def find_user(users, user_id):
     return None
 
 
-def find_product(products, product_id):
-    for product in products:
+def unpack_product(product):
+    """
+    Unpacks product data supporting both new {fixed, variable} structure
+    and legacy flattened structure. Returns (fixed, variable).
+    """
+    if not isinstance(product, dict):
+        return {}, {}
+    if "fixed" in product and "variable" in product:
+        return product["fixed"], product["variable"]
+    return product, product
 
-        if str(product.get("id")) == str(product_id):
+
+def find_product(products, product_id):
+    if not products:
+        return None
+    for product in products:
+        p_id = product.get("fixed", {}).get("id") if "fixed" in product else product.get("id")
+        if str(p_id) == str(product_id):
             return product
 
     return None
@@ -227,96 +241,164 @@ def get_products_route():
 
 
 def get_card_product(product):
+    fixed, variable = unpack_product(product)
 
-    sales_metrics = product.get("salesMetrics", {})
-    flash_deal = sales_metrics.get("flashDeal", {})
-    reviews = product.get("review") or product.get("reviews", {})
-    price = product.get("pricing") or product.get("price", {})
-    badge = product.get("badge", {})
-    media = product.get("media", {})
-    stock = product.get("stock", {})
-    monthly_sales = stock.get("monthlySales", {})
-    specs_obj = product.get("specifications", {})
+    price_obj = variable.get("price", {})
+    regular_price = float(price_obj.get("regular", 0))
+    discount_pct = int(price_obj.get("discount", 0)) if price_obj.get("discount") else 0
+    if discount_pct > 0:
+        current_price = round(regular_price * (1 - discount_pct / 100), 2)
+        old_price = regular_price
+        discount_str = f"-{discount_pct}%"
+    else:
+        current_price = regular_price
+        old_price = None
+        discount_str = "0"
 
-    sold = flash_deal.get("sold", monthly_sales.get("sold", 0))
-    total = flash_deal.get("total", monthly_sales.get("total", 0))
+    stock_obj = variable.get("stock", {})
+    qty = stock_obj.get("quantity", 0)
+    total_sold = stock_obj.get("totalSold", 0)
+    stock_status = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
 
-    sales_percentage = 0
-    if total > 0:
-        sales_percentage = round((sold / total) * 100)
+    media = fixed.get("media", {})
+    main_image = media.get("mainImage") or fixed.get("mainImage", "")
 
-    brand_pill = product.get("brand") or product.get("brandPill")
-    main_image = media.get("mainImage") or product.get("mainImage")
-    card_specs = specs_obj.get("cardSpecs") or product.get("cardSpecs", [])
-    title = product.get("name") or product.get("title")
-    name = product.get("slug") or product.get("name")
+    badge = variable.get("badge", {})
+    specs_obj = fixed.get("specifications", {})
+    card_specs = specs_obj.get("cardSpecs") or fixed.get("cardSpecs", [])
 
-    remaining = flash_deal.get("remaining", stock.get("quantity", 0))
-    sold_month = sales_metrics.get("unitsSoldThisMonth", monthly_sales.get("sold", 0))
+    reviews = variable.get("review") or variable.get("reviews", {})
+    brand_list = fixed.get("brand") or []
+    brand_str = " • ".join(brand_list) if isinstance(brand_list, list) else str(brand_list)
 
-    # discount string format (e.g. "-10%" or number)
-    discount_val = price.get("discount", 0)
-    discount_str = f"-{discount_val}%" if isinstance(discount_val, int) and discount_val > 0 else str(discount_val)
+    total_pool = qty + total_sold
+    sales_percentage = round((total_sold / total_pool) * 100) if total_pool > 0 else 0
+
+    assurance = fixed.get("assurance", [])
+    warranty = next((a.get("time") for a in assurance if a.get("type") == "warranty"), None)
+    guarantee = next((a.get("time") for a in assurance if a.get("type") == "guarantee"), None)
 
     return {
-        "id": product.get("id"),
-        "title": title,
-        "name": name,
-        "brandPill": brand_pill,
-        "brand": brand_pill,
-        "category": product.get("category"),
-        "subCategory": product.get("subCategory"),
+        "id": fixed.get("id"),
+        "title": fixed.get("name"),
+        "name": fixed.get("slug") or fixed.get("name"),
+        "brandPill": brand_str,
+        "brand": brand_str,
+        "category": fixed.get("category"),
+        "subCategory": fixed.get("subCategory"),
         "mainImage": main_image,
-        "badgeText": badge.get("text") if isinstance(badge, dict) else None,
-        "badgeType": badge.get("type") if isinstance(badge, dict) else None,
+        "badgeText": badge.get("text") if isinstance(badge, dict) and badge.get("text") else None,
+        "badgeType": badge.get("type") if isinstance(badge, dict) and badge.get("type") else None,
         "cardSpecs": card_specs,
-        "currentPrice": price.get("current"),
-        "oldPrice": price.get("old"),
+        "currentPrice": current_price,
+        "oldPrice": old_price,
         "discount": discount_str,
         "salesPercentage": sales_percentage,
-        "remaining": remaining,
-        "stock": stock.get("status"),
-        "soldThisMonth": sold_month,
+        "remaining": qty,
+        "stock": stock_status,
+        "soldThisMonth": total_sold,
         "reviewScore": reviews.get("score", 0),
         "reviewCount": reviews.get("count", 0),
-        "warranty": product.get("warranty"),
-        "guarantee": product.get("guarantee"),
-        "gurrenty": product.get("gurrenty") or product.get("guarantee")
+        "warranty": warranty,
+        "guarantee": guarantee,
+        "gurrenty": guarantee,
+        "fixed": fixed,
+        "variable": variable
     }
 
 
 def get_details_product(product):
-    
-    price = product.get("pricing") or product.get("price", {})
-    badge = product.get("badge", {})
-    description = product.get("description", {})
-    reviews = product.get("review") or product.get("reviews", {})
-    media = product.get("media", {})
-    specs_obj = product.get("specifications", {})
-    compat = product.get("compatibility", {})
+    fixed, variable = unpack_product(product)
 
-    bars = reviews.get("distribution") or reviews.get("bars", [])
-    review_data = {
-        "score": reviews.get("score", 0),
-        "count": reviews.get("count", 0),
+    price_obj = variable.get("price", {})
+    regular_price = float(price_obj.get("regular", 0))
+    discount_pct = int(price_obj.get("discount", 0)) if price_obj.get("discount") else 0
+    if discount_pct > 0:
+        current_price = round(regular_price * (1 - discount_pct / 100), 2)
+        old_price = regular_price
+        discount_str = f"-{discount_pct}%"
+    else:
+        current_price = regular_price
+        old_price = None
+        discount_str = "0"
+
+    stock_obj = variable.get("stock", {})
+    qty = stock_obj.get("quantity", 0)
+    stock_status = "in_stock" if qty > 5 else ("low_stock" if qty > 0 else "out_of_stock")
+
+    media = fixed.get("media", {})
+    main_image = media.get("mainImage") or fixed.get("mainImage", "")
+    thumbnails = media.get("thumbnails") or [main_image]
+
+    badge = variable.get("badge", {})
+    specs_obj = fixed.get("specifications", {})
+    card_specs = specs_obj.get("cardSpecs", [])
+    quick_overview = specs_obj.get("quickOverview", [])
+    specs = specs_obj.get("specs", [])
+    description = fixed.get("description", {})
+
+    brand_list = fixed.get("brand", [])
+    brand_str = " • ".join(brand_list) if isinstance(brand_list, list) else str(brand_list)
+
+    assurance = fixed.get("assurance", [])
+    warranty = next((a.get("time") for a in assurance if a.get("type") == "warranty"), None)
+    guarantee = next((a.get("time") for a in assurance if a.get("type") == "guarantee"), None)
+
+    # Reconstruct merged variants for storefront selector compatibility
+    fixed_variants = fixed.get("variants", [])
+    var_variants_map = {v.get("id"): v for v in variable.get("variants", [])}
+    merged_variants = []
+    for fv in fixed_variants:
+        v_id = fv.get("id")
+        vv = var_variants_map.get(v_id, {})
+        stocks = vv.get("stock", [])
+        p_mods = vv.get("priceModifier", [])
+        merged_options = []
+        for idx, opt in enumerate(fv.get("options", [])):
+            merged_options.append({
+                "name": opt.get("name", ""),
+                "isDefault": bool(opt.get("isDefault", False)),
+                "stock": stocks[idx] if idx < len(stocks) else qty,
+                "priceModifier": p_mods[idx] if idx < len(p_mods) else 0
+            })
+        merged_variants.append({
+            "id": v_id,
+            "type": fv.get("label", ""),
+            "label": fv.get("label", ""),
+            "options": merged_options
+        })
+
+    # Normalized FAQ
+    raw_faq = variable.get("faq", [])
+    normalized_faq = [
+        {
+            "q": item.get("question") or item.get("q", ""),
+            "a": item.get("answer") or item.get("a", ""),
+            "question": item.get("question") or item.get("q", ""),
+            "answer": item.get("answer") or item.get("a", "")
+        }
+        for item in raw_faq
+    ]
+
+    # Review data
+    rev_data = variable.get("review", {})
+    bars = rev_data.get("distribution") or rev_data.get("bars", [])
+    review_obj = {
+        "score": rev_data.get("score", 0),
+        "count": rev_data.get("count", 0),
         "bars": bars,
         "distribution": bars,
-        "list": reviews.get("list", [])
+        "list": rev_data.get("list", [])
     }
 
-    raw_variants = product.get("variants", [])
-    if isinstance(raw_variants, dict):
-        variant_list = raw_variants.get("variant", [])
-    else:
-        variant_list = raw_variants
-
+    compat = fixed.get("compatibility") or []
     if isinstance(compat, list):
         raw_checks = compat
     elif isinstance(compat, dict):
         raw_checks = compat.get("checks", [])
     else:
-        raw_checks = product.get("compatibilityChecks", [])
-    
+        raw_checks = []
+
     normalized_checks = [
         {
             "icon": c.get("type", c.get("icon", "check")),
@@ -326,64 +408,38 @@ def get_details_product(product):
         for c in raw_checks
     ]
 
-    raw_faq = product.get("faq", [])
-    normalized_faq = [
-        {
-            "q": item.get("question", item.get("q", "")),
-            "a": item.get("answer", item.get("a", "")),
-            "question": item.get("question", item.get("q", "")),
-            "answer": item.get("answer", item.get("a", ""))
-        }
-        for item in raw_faq
-    ]
-
-    title = product.get("name") or product.get("title")
-    name = product.get("slug") or product.get("name")
-    brand_pill = product.get("brand") or product.get("brandPill")
-    main_image = media.get("mainImage") or product.get("mainImage")
-    thumbnails = media.get("thumbnails") or product.get("thumbnails", [])
-    quick_overview = specs_obj.get("quickOverview") or product.get("quickOverview", [])
-    specs = specs_obj.get("specs") or product.get("specs", [])
-
-    discount_val = price.get("discount", 0)
-    discount_str = f"-{discount_val}%" if isinstance(discount_val, int) and discount_val > 0 else str(discount_val)
-
-    stock = product.get("stock", {})
-    card_specs = specs_obj.get("cardSpecs") or product.get("cardSpecs", [])
-
     return {
-        "id": product.get("id"),
-        "title": title,
-        "name": name,
-        "sku": product.get("sku"),
-        "brandPill": brand_pill,
-        "brand": brand_pill,
-        "category": product.get("category"),
-        "subCategory": product.get("subCategory"),
+        "id": fixed.get("id"),
+        "title": fixed.get("name"),
+        "name": fixed.get("slug") or fixed.get("name"),
+        "sku": fixed.get("sku"),
+        "brandPill": brand_str,
+        "brand": brand_str,
+        "category": fixed.get("category"),
+        "subCategory": fixed.get("subCategory"),
         "cardSpecs": card_specs,
-        "stock": stock.get("status"),
-        "stockStatus": stock.get("status"),
-        "warehouseReady": stock.get("warehouseReady", True),
-
+        "stock": stock_status,
+        "stockStatus": stock_status,
+        "warehouseReady": True,
         "mainImage": main_image,
         "thumbnails": thumbnails,
         "badge": {
             "text": badge.get("text"),
             "type": badge.get("type")
-        } if badge and isinstance(badge, dict) else None,
-
+        } if badge and isinstance(badge, dict) and badge.get("text") else None,
         "price": {
-            "current": price.get("current", 0),
-            "old": price.get("old", 0),
+            "current": current_price,
+            "old": old_price,
             "discount": discount_str
         },
-        "pricing": price,
-        
-        "variants": variant_list,
+        "pricing": {
+            "current": current_price,
+            "old": old_price,
+            "discount": discount_pct
+        },
+        "variants": merged_variants,
         "quickOverview": quick_overview,
-        
         "specs": specs,
-        
         "description": {
             "heading": description.get("heading", ""),
             "paragraphs": description.get("paragraphs", []),
@@ -391,67 +447,66 @@ def get_details_product(product):
         },
         "compatibilityChecks": normalized_checks,
         "compatibility": normalized_checks,
-        "review": review_data,
-        "reviews": review_data,
+        "review": review_obj,
+        "reviews": review_obj,
         "faq": normalized_faq,
-        "warranty": product.get("warranty"),
-        "guarantee": product.get("guarantee"),
-        "gurrenty": product.get("gurrenty") or product.get("guarantee")
+        "warranty": warranty,
+        "guarantee": guarantee,
+        "gurrenty": guarantee,
+        "fixed": fixed,
+        "variable": variable
     }
 
 
 def get_homepage_best_seller(product):
+    fixed, variable = unpack_product(product)
+    price_obj = variable.get("price", {})
+    regular = float(price_obj.get("regular", 0))
+    discount = int(price_obj.get("discount", 0)) if price_obj.get("discount") else 0
+    current_price = round(regular * (1 - discount / 100), 2) if discount > 0 else regular
+    old_price = regular if discount > 0 else None
 
-    sales_metrics = product.get("salesMetrics", {})
-    flash_deal = sales_metrics.get("flashDeal", {})
-    price = product.get("pricing") or product.get("price", {})
-    media = product.get("media", {})
-    stock = product.get("stock", {})
-    monthly_sales = stock.get("monthlySales", {})
+    stock_obj = variable.get("stock", {})
+    qty = stock_obj.get("quantity", 0)
+    total_sold = stock_obj.get("totalSold", 0)
+    pool = qty + total_sold
+    sales_percentage = round((total_sold / pool) * 100) if pool > 0 else 0
 
-    sold = flash_deal.get("sold", monthly_sales.get("sold", 0))
-    total = flash_deal.get("total", monthly_sales.get("total", 0))
-
-    sales_percentage = 0
-    if total > 0:
-        sales_percentage = round((sold / total) * 100)
-
-    title = product.get("name") or product.get("title")
-    name = product.get("slug") or product.get("name")
-    main_image = media.get("mainImage") or product.get("mainImage")
-    remaining = flash_deal.get("remaining", stock.get("quantity", 0))
-    sold_month = sales_metrics.get("unitsSoldThisMonth", monthly_sales.get("sold", 0))
+    media = fixed.get("media", {})
+    main_image = media.get("mainImage") or fixed.get("mainImage", "")
 
     return {
-        "id": product.get("id"),
-        "title": title,
-        "name": name,
+        "id": fixed.get("id"),
+        "title": fixed.get("name"),
+        "name": fixed.get("slug") or fixed.get("name"),
         "mainImage": main_image,
-        "currentPrice": price.get("current"),
-        "oldPrice": price.get("old"),
+        "currentPrice": current_price,
+        "oldPrice": old_price,
         "salesPercentage": sales_percentage,
-        "remaining": remaining,
-        "soldThisMonth": sold_month
+        "remaining": qty,
+        "soldThisMonth": total_sold
     }
 
 
 def get_homepage_top_rated(product):
+    fixed, variable = unpack_product(product)
+    price_obj = variable.get("price", {})
+    regular = float(price_obj.get("regular", 0))
+    discount = int(price_obj.get("discount", 0)) if price_obj.get("discount") else 0
+    current_price = round(regular * (1 - discount / 100), 2) if discount > 0 else regular
+    old_price = regular if discount > 0 else None
 
-    reviews = product.get("review") or product.get("reviews", {})
-    price = product.get("pricing") or product.get("price", {})
-    media = product.get("media", {})
-
-    title = product.get("name") or product.get("title")
-    name = product.get("slug") or product.get("name")
-    main_image = media.get("mainImage") or product.get("mainImage")
+    reviews = variable.get("review") or variable.get("reviews", {})
+    media = fixed.get("media", {})
+    main_image = media.get("mainImage") or fixed.get("mainImage", "")
 
     return {
-        "id": product.get("id"),
-        "title": title,
-        "name": name,
+        "id": fixed.get("id"),
+        "title": fixed.get("name"),
+        "name": fixed.get("slug") or fixed.get("name"),
         "mainImage": main_image,
-        "currentPrice": price.get("current"),
-        "oldPrice": price.get("old"),
+        "currentPrice": current_price,
+        "oldPrice": old_price,
         "reviewScore": reviews.get("score", 0),
         "reviewCount": reviews.get("count", 0)
     }
@@ -493,8 +548,8 @@ def get_homepage_products():
         )
 
     product_map = {
-        product.get("id"): product
-        for product in products
+        (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")): p
+        for p in products
     }
 
 
@@ -565,19 +620,36 @@ def get_similar_products(product_id):
     if products is None:
         return jsonify({"success": False, "error": "Unable to load product data"}), 500
 
-    product_map = { p.get("id"): p for p in products }
+    product_map = {
+        (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")): p
+        for p in products
+    }
     target_product = product_map.get(product_id)
 
     if target_product:
-        target_cat = target_product.get("category")
-        same_cat = [p for p in products if p.get("category") == target_cat and p.get("id") != product_id]
+        tfixed, _ = unpack_product(target_product)
+        target_cat = tfixed.get("category")
+        same_cat = [
+            p for p in products
+            if (p.get("fixed", {}).get("category") if "fixed" in p else p.get("category")) == target_cat
+            and (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")) != product_id
+        ]
         if len(same_cat) >= 5:
-            similar_ids = [p.get("id") for p in same_cat[:5]]
+            similar_ids = [(p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")) for p in same_cat[:5]]
         else:
-            other_ids = [p.get("id") for p in products if p.get("id") != product_id and p.get("id") not in [s.get("id") for s in same_cat]]
-            similar_ids = [p.get("id") for p in same_cat] + other_ids[:(5 - len(same_cat))]
+            other_ids = [
+                (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id"))
+                for p in products
+                if (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")) != product_id
+                and (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")) not in [(s.get("fixed", {}).get("id") if "fixed" in s else s.get("id")) for s in same_cat]
+            ]
+            similar_ids = [(p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")) for p in same_cat] + other_ids[:(5 - len(same_cat))]
     else:
-        similar_ids = [p.get("id") for p in products if p.get("id") != product_id][:5]
+        similar_ids = [
+            (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id"))
+            for p in products
+            if (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")) != product_id
+        ][:5]
 
     similar_products_data = [
         get_card_product(product_map[pid])
@@ -594,7 +666,7 @@ def get_similar_products(product_id):
 @app.post("/api/products/<product_id>/reviews")
 def add_product_review(product_id):
 
-    data = request.json
+    data = request.json or {}
     user_id = data.get("userId")
     stars = data.get("stars", 5)
     title = data.get("title")
@@ -610,14 +682,13 @@ def add_product_review(product_id):
 
     users = get_users()
     user = find_user(users, user_id)
-    userProfile = user.get("profile", {})
+    userProfile = user.get("profile", {}) if user else {}
     if not user:
         return jsonify({"success": False, "error": "User not found"}), 404
 
-
     new_review_id = f"rev-{product_id}-{uuid.uuid4().hex[:6]}"
-    current_date = datetime.now().strftime("%b %-d, %Y") 
-    reviewer_name = userProfile.get("firstName", '') + ' ' + userProfile.get("lastName", '')
+    current_date = datetime.now().strftime("%Y-%m-%d")
+    reviewer_name = f"{userProfile.get('firstName', '')} {userProfile.get('lastName', '')}".strip() or "Verified Customer"
     new_review = {
         "id": new_review_id,
         "reviewerName": reviewer_name,
@@ -628,23 +699,24 @@ def add_product_review(product_id):
         "description": description
     }
 
-    reviews_data = product.get("reviews", {})
-    if "list" not in reviews_data:
-        reviews_data["list"] = []
+    if "variable" in product:
+        rev_obj = product["variable"].setdefault("review", {})
+    else:
+        rev_obj = product.setdefault("reviews", {})
 
+    rev_list = rev_obj.setdefault("list", [])
+    rev_list.insert(0, new_review)
+    rev_obj["count"] = len(rev_list)
 
-    reviews_data["list"].insert(0, new_review) 
-    reviews_data["count"] = reviews_data.get("count", 0) + 1
-    bars_list = reviews_data.get("distribution") if "distribution" in reviews_data else reviews_data.get("bars", [])
-    for bar in bars_list:
-        if bar["stars"] == stars:
-            bar["count"] += 1
+    dist = rev_obj.get("distribution") or rev_obj.get("bars", [])
+    for bar in dist:
+        if isinstance(bar, dict) and bar.get("stars") == stars:
+            bar["count"] = bar.get("count", 0) + 1
             break
-    total_stars = sum([bar["stars"] * bar["count"] for bar in bars_list])
-    if reviews_data["count"] > 0:
-        reviews_data["score"] = round(total_stars / reviews_data["count"], 1)
-    product["reviews"] = reviews_data
-
+    total_stars = sum(bar.get("stars", 0) * bar.get("count", 0) for bar in dist if isinstance(bar, dict))
+    total_cnt = sum(bar.get("count", 0) for bar in dist if isinstance(bar, dict))
+    if total_cnt > 0:
+        rev_obj["score"] = round(total_stars / total_cnt, 1)
 
     if "reviewsSummary" not in user:
         user["reviewsSummary"] = []
@@ -653,14 +725,12 @@ def add_product_review(product_id):
         "reviewId": new_review_id
     })
 
-
     save_successful = save_json(USER_DATA_FILE, users)
     if not save_successful:
-            return jsonify({"success": False, "error": "Failed to save user data"}), 500
+        return jsonify({"success": False, "error": "Failed to save user data"}), 500
     save_successful = save_json(PRODUCT_DATA_FILE, products)
     if not save_successful:
-         return jsonify({"success": False, "error": "Failed to save product data"}), 500
-
+        return jsonify({"success": False, "error": "Failed to save product data"}), 500
 
     formatted_product = get_details_product(product)
     return jsonify({"success": True, "product": formatted_product})
@@ -668,11 +738,10 @@ def add_product_review(product_id):
 
 @app.post("/api/products/<product_id>/faq")
 def add_product_faq(product_id):
-    data = request.json
+    data = request.json or {}
     question = data.get("question")
     if not question:
         return jsonify({"success": False, "error": "Question is required"}), 400
-
 
     products = get_products()
     product = find_product(products, product_id)
@@ -681,14 +750,18 @@ def add_product_faq(product_id):
 
     new_faq = {
         "question": question,
-        "answer": "Thanks for asking! Our team will answer this question shortly.",
-        "q": question,
-        "a": "Thanks for asking! Our team will answer this question shortly."
+        "answer": "Thanks for asking! Our team will answer this question shortly."
     }
 
-    if "faq" not in product:
-        product["faq"] = []
-    product["faq"].insert(0, new_faq)
+    if "variable" in product:
+        faq_list = product["variable"].setdefault("faq", [])
+    else:
+        faq_list = product.setdefault("faq", [])
+    faq_list.insert(0, new_faq)
+
+    save_successful = save_json(PRODUCT_DATA_FILE, products)
+    if not save_successful:
+        return jsonify({"success": False, "error": "Failed to save product data"}), 500
 
     formatted_product = get_details_product(product)
     return jsonify({"success": True, "product": formatted_product})
@@ -861,7 +934,10 @@ def get_user(user_id):
 
     # Enrich reviewsSummary with product details and review information
     products = get_products() or []
-    prod_map = {p.get("id"): p for p in products}
+    prod_map = {
+        (p.get("fixed", {}).get("id") if "fixed" in p else p.get("id")): p
+        for p in products
+    }
 
     enriched_user = dict(user)
     enriched_reviews = []
@@ -870,16 +946,18 @@ def get_user(user_id):
         r_id = r.get("reviewId")
         prod = prod_map.get(p_id)
         if prod:
-            reviews_list = prod.get("reviews", {}).get("list", [])
+            pfixed, pvariable = unpack_product(prod)
+            reviews_list = pvariable.get("review", {}).get("list", [])
             matched_rev = next((x for x in reviews_list if str(x.get("id")) == str(r_id)), None)
             item = dict(r)
-            full_title = prod.get("name") or prod.get("title", "")
+            full_title = pfixed.get("name", "")
             item["productTitle"] = full_title
             item["productName"] = full_title
-            item["slug"] = prod.get("slug") or prod.get("name", "")
-            item["productImage"] = prod.get("media", {}).get("mainImage") or prod.get("mainImage", "")
-            item["brand"] = prod.get("brand", "")
-            item["category"] = prod.get("category", "")
+            item["slug"] = pfixed.get("slug") or pfixed.get("name", "")
+            item["productImage"] = pfixed.get("media", {}).get("mainImage", "")
+            brand_val = pfixed.get("brand", "")
+            item["brand"] = " • ".join(brand_val) if isinstance(brand_val, list) else str(brand_val)
+            item["category"] = pfixed.get("category", "")
             if matched_rev:
                 item["title"] = matched_rev.get("title", "")
                 item["description"] = matched_rev.get("description", "")
@@ -2262,6 +2340,27 @@ def create_order(user_id):
             "success": False,
             "message": "Unable to save order."
         }), 500
+
+    # Decrement inventory quantity and increment totalSold
+    products = get_products() or []
+    stock_modified = False
+    for itm in items:
+        p_id = itm.get("id") or itm.get("productId")
+        qty_bought = int(itm.get("quantity", 1))
+        target_p = find_product(products, p_id)
+        if target_p:
+            if "variable" in target_p:
+                stk = target_p["variable"].setdefault("stock", {})
+                stk["quantity"] = max(0, int(stk.get("quantity", 0)) - qty_bought)
+                stk["totalSold"] = int(stk.get("totalSold", 0)) + qty_bought
+                stock_modified = True
+            elif "stock" in target_p:
+                stk = target_p.setdefault("stock", {})
+                stk["quantity"] = max(0, int(stk.get("quantity", 0)) - qty_bought)
+                stock_modified = True
+
+    if stock_modified:
+        save_json(PRODUCT_DATA_FILE, products)
 
 
     return jsonify({

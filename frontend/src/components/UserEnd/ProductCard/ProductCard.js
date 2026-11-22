@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { WishlistHeartIcon, CompareIcon } from '../../../assets/icons/icons';
-import { generateSlug } from '../../Common/Functions';
+import { generateSlug, formatBDT } from '../../Common/Functions';
 import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, getProductDataById, removeProductFromWishlist } from '../../../api/apiManager';
 import useAuth from '../../../authentication/useAuth';
 import { useCompare } from '../../../context/CompareContext';
@@ -218,8 +218,8 @@ const ProductCard = ({ productId, productData = null, block = '', handleProductC
 
                 <div className="product-price-row">
                     <div>
-                        <span className="price-current">{product.currentPrice}</span>
-                        <span className="price-original">{product.oldPrice}</span>
+                        <span className="price-current">{formatBDT(product.currentPrice)}</span>
+                        {product.oldPrice && <span className="price-original">{formatBDT(product.oldPrice)}</span>}
                     </div>
                     <button
                         className="btn btn-sm btn-primary"

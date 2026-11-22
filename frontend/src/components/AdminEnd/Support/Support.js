@@ -133,25 +133,25 @@ const Support = () => {
                 <StatCard
                     title="Open Inquiries"
                     value={metrics.open}
-                    icon={<AlertIcon />}
+                    icon={AlertIcon}
                     color="warning"
                 />
                 <StatCard
                     title="In Progress"
                     value={metrics.inProgress}
-                    icon={<SupportIcon />}
+                    icon={SupportIcon}
                     color="primary"
                 />
                 <StatCard
                     title="Resolved / Closed"
                     value={metrics.resolved}
-                    icon={<CheckIcon />}
+                    icon={CheckIcon}
                     color="success"
                 />
                 <StatCard
                     title="Total Tickets"
                     value={metrics.total}
-                    icon={<MailIcon />}
+                    icon={MailIcon}
                     color="info"
                 />
             </div>
@@ -200,7 +200,7 @@ const Support = () => {
                     <LoadingSpinner text="Loading support tickets..." />
                 ) : filteredTickets.length === 0 ? (
                     <EmptyState
-                        icon={<SupportIcon />}
+                        icon={SupportIcon}
                         title="No tickets found"
                         description={search ? `No tickets matched "${search}".` : "There are currently no tickets in this status."}
                     />

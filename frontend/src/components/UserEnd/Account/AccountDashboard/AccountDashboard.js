@@ -78,7 +78,7 @@ const AccountDashboard = ({ user }) => {
     };
 
     const formatPrice = (price) => {
-        return `$${Number(price || 0).toFixed(2)}`;
+        return `৳${Number(price || 0).toFixed(2)}`;
     };
 
     const formatOrderDate = (date) => {
@@ -189,7 +189,7 @@ const AccountDashboard = ({ user }) => {
                                             </td>
                                             <td>
                                                 <Link
-                                                    to="/account/my-orders/order-details"
+                                                    to={`/account/my-orders/order-details?orderId=${orderId}`}
                                                     state={{ order }}
                                                     className="btn btn-xs btn-outline"
                                                 >

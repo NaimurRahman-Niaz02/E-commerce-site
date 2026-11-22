@@ -4,6 +4,7 @@ import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, SearchIcon, U
 import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
 import useAuth from '../../../authentication/useAuth';
 import { useCompare } from '../../../context/CompareContext';
+import { getUserData } from '../../../api/apiManager';
 import './Navbar.css';
 
 const getUserInitials = (user) => {
@@ -23,6 +24,34 @@ const Navbar = () => {
     const navigate = useNavigate();
     const { user, isAdmin, role } = useAuth();
     const { compareCount } = useCompare();
+
+    // Badges State
+    const [cartCount, setCartCount] = useState(0);
+    const [wishlistCount, setWishlistCount] = useState(0);
+
+    useEffect(() => {
+        let isMounted = true;
+        if (!user?.uid) {
+            setCartCount(0);
+            setWishlistCount(0);
+            return;
+        }
+
+        const updateCounts = async () => {
+            try {
+                const res = await getUserData(user.uid);
+                if (isMounted && res.success && res.user) {
+                    setCartCount(res.user.cartList?.length || 0);
+                    setWishlistCount(res.user.wishlist?.length || res.user.wishList?.length || 0);
+                }
+            } catch (e) {
+                // Ignore background badge check errors
+            }
+        };
+
+        updateCounts();
+        return () => { isMounted = false; };
+    }, [user, location.pathname]);
 
     // Global Navbar Search
     const [navSearch, setNavSearch] = useState('');
@@ -176,12 +205,16 @@ const Navbar = () => {
                         <div className="header-actions">
                             <Link to="/wishlist" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Saved Hardware">
                                 <WishlistHeartIcon isFilled={Boolean(user)} />
-                                <span className="badge-count" data-wishlist-count style={{ display: 'none' }}>0</span>
+                                {wishlistCount > 0 && (
+                                    <span className="badge-count" data-wishlist-count>{wishlistCount}</span>
+                                )}
                             </Link>
 
                             <Link to="/cart" className="icon-btn icon-btn-ghost action-badge-wrapper" title="Hardware Cart">
                                 <CartIcon isFilled={Boolean(user)} />
-                                <span className="badge-count" data-cart-count style={{ display: 'none' }}>0</span>
+                                {cartCount > 0 && (
+                                    <span className="badge-count" data-cart-count>{cartCount}</span>
+                                )}
                             </Link>
 
                             {user ? (

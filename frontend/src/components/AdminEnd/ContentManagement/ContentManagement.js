@@ -555,7 +555,7 @@ const ContentManagement = () => {
                                         pricing: { ...(editingSlide.pricing || {}), main: e.target.value }
                                     })}
                                     className="admin-input"
-                                    placeholder="e.g. $1,349.00"
+                                    placeholder="e.g. ৳134,900.00"
                                 />
                             </div>
                             <div className="admin-form-group">
@@ -568,7 +568,7 @@ const ContentManagement = () => {
                                         pricing: { ...(editingSlide.pricing || {}), old: e.target.value }
                                     })}
                                     className="admin-input"
-                                    placeholder="e.g. $1,449.00"
+                                    placeholder="e.g. ৳144,900.00"
                                 />
                             </div>
                             <div className="admin-form-group">
@@ -581,7 +581,7 @@ const ContentManagement = () => {
                                         pricing: { ...(editingSlide.pricing || {}), savings: e.target.value }
                                     })}
                                     className="admin-input"
-                                    placeholder="e.g. Save $100 with Code RTX50"
+                                    placeholder="e.g. Save ৳10,000 with Code RTX50"
                                 />
                             </div>
                         </div>

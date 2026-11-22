@@ -123,9 +123,9 @@ const OrderDetailsModal = ({ isOpen, onClose, order, onOrderUpdated }) => {
                                                 )}
                                             </td>
                                             <td>{qty}</td>
-                                            <td>${unitPrice.toFixed(2)}</td>
+                                            <td>৳{unitPrice.toFixed(2)}</td>
                                             <td style={{ textAlign: 'right', fontWeight: 600 }}>
-                                                ${(unitPrice * qty).toFixed(2)}
+                                                ৳{(unitPrice * qty).toFixed(2)}
                                             </td>
                                         </tr>
                                     );
@@ -138,25 +138,25 @@ const OrderDetailsModal = ({ isOpen, onClose, order, onOrderUpdated }) => {
                     <div style={{ padding: '16px', backgroundColor: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.875rem' }}>
                             <span style={{ color: '#64748b' }}>Subtotal:</span>
-                            <span>${Number(cost.subtotal || 0).toFixed(2)}</span>
+                            <span>৳{Number(cost.subtotal || 0).toFixed(2)}</span>
                         </div>
                         {cost.discount > 0 && (
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.875rem', color: '#16a34a' }}>
                                 <span>Discount:</span>
-                                <span>-${Number(cost.discount || 0).toFixed(2)}</span>
+                                <span>-৳{Number(cost.discount || 0).toFixed(2)}</span>
                             </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.875rem' }}>
                             <span style={{ color: '#64748b' }}>Sales Tax (8%):</span>
-                            <span>${Number(cost.tax || 0).toFixed(2)}</span>
+                            <span>৳{Number(cost.tax || 0).toFixed(2)}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.875rem' }}>
                             <span style={{ color: '#64748b' }}>Delivery Fee:</span>
-                            <span>${Number(delivery.price || 0).toFixed(2)}</span>
+                            <span>৳{Number(delivery.price || 0).toFixed(2)}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '8px', fontWeight: 700, fontSize: '1.1rem', color: '#0f172a' }}>
                             <span>Grand Total:</span>
-                            <span>${Number(cost.grandTotal || 0).toFixed(2)}</span>
+                            <span>৳{Number(cost.grandTotal || 0).toFixed(2)}</span>
                         </div>
                     </div>
                 </div>

@@ -223,7 +223,7 @@ export const register = async ({ email, password, displayName }) => {
 export const sendResetEmail = async (email) => {
     try {
         const actionCodeSettings = {
-            url: 'http://localhost:3000/reset-password',
+            url: `${window.location.origin}/authentication/reset-password`,
             handleCodeInApp: false
         };
 

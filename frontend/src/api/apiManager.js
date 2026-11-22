@@ -1,7 +1,7 @@
 import { auth } from '../Firebase/firebase.config';
 
-const API_BASE_URL = 'http://localhost:5000/api';
-export const BACKEND_ROOT = 'http://localhost:5000/';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+export const BACKEND_ROOT = process.env.REACT_APP_BACKEND_ROOT || API_BASE_URL.replace(/\/api\/?$/, '') + '/';
 
 // =============================================================
 //  Token Helper
@@ -534,6 +534,20 @@ export const createOrder = async (user_id, orderData) => {
     return {
         success: result.success,
         order: result.data?.order || null,
+        error: result.error
+    };
+};
+
+export const cancelUserOrder = async (userId, orderId, reason = '') => {
+    const result = await request(`/users/${userId}/orders/${orderId}/cancel`, {
+        method: 'PATCH',
+        body: JSON.stringify({ reason })
+    });
+
+    return {
+        success: result.success,
+        order: result.data?.order || null,
+        message: result.data?.message || '',
         error: result.error
     };
 };

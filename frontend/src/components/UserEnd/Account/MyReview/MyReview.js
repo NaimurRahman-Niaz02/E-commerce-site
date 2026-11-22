@@ -137,7 +137,7 @@ const MyReview = ({ user }) => {
                     <div className="reviews-empty-icon">⭐</div>
                     <h3>No Reviews Written Yet</h3>
                     <p>When you purchase and review products on LUMEN, your feedback will be accessible here.</p>
-                    <Link to="/products" className="btn btn-primary btn-sm">
+                    <Link to="/shop" className="btn btn-primary btn-sm">
                         Browse Hardware
                     </Link>
                 </div>

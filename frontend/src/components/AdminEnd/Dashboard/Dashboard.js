@@ -97,7 +97,7 @@ const Dashboard = () => {
             <div className="stat-grid">
                 <StatCard
                     title="Total Gross Revenue"
-                    value={`$${Number(metrics.totalRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+                    value={`৳${Number(metrics.totalRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                     subtitle="Realized sales across completed transactions"
                     trend="+14.2% vs last month"
                     trendType="up"

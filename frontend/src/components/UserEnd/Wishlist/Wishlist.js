@@ -73,6 +73,7 @@ const Wishlist = () => {
             return;
         }
 
+        setWishList([]);
         setLoading(false);
     };
 

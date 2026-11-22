@@ -25,6 +25,32 @@ const Cart = () => {
     const [actionLoading, setActionLoading] = useState(false);
     const [error, setError] = useState('');
 
+    const [couponCode, setCouponCode] = useState('');
+    const [appliedCoupon, setAppliedCoupon] = useState('');
+    const [discountAmount, setDiscountAmount] = useState(0);
+    const [couponError, setCouponError] = useState('');
+
+    const handleApplyCoupon = (e) => {
+        if (e) e.preventDefault();
+        const code = couponCode.trim().toUpperCase();
+        if (!code) {
+            setAppliedCoupon('');
+            setDiscountAmount(0);
+            setCouponError('');
+            return;
+        }
+
+        if (code === 'LUMEN10') {
+            setAppliedCoupon('LUMEN10');
+            setDiscountAmount(cartSubtotal * 0.10);
+            setCouponError('');
+        } else {
+            setAppliedCoupon('');
+            setDiscountAmount(0);
+            setCouponError('Invalid coupon code.');
+        }
+    };
+
     useEffect(() => {
         const loadCart = async () => {
             if (!user_id) {
@@ -302,10 +328,10 @@ const Cart = () => {
 
                                             <div className="cart-item-price-col">
                                                 <div className="cart-item-price">
-                                                    ${(itemPrice * item.quantity).toFixed(2)}
+                                                    ৳{(itemPrice * item.quantity).toFixed(2)}
                                                 </div>
                                                 <div className="cart-item-unit-price">
-                                                    ${itemPrice.toFixed(2)} each
+                                                    ৳{itemPrice.toFixed(2)} each
                                                 </div>
                                                 <button
                                                     className="cart-action-link remove-btn desktop-only"
@@ -340,25 +366,29 @@ const Cart = () => {
                                 <h2 className="cart-summary-title">Order Summary</h2>
 
                                 <div className="cart-coupon-box">
-                                    <div className="cart-coupon-input-group">
+                                    <form className="cart-coupon-input-group" onSubmit={handleApplyCoupon}>
                                         <input
                                             type="text"
                                             className="input input-sm"
-                                            placeholder="Enter coupon code"
+                                            placeholder="Coupon code (e.g. LUMEN10)"
                                             aria-label="Promo code"
+                                            value={couponCode}
+                                            onChange={(e) => setCouponCode(e.target.value)}
                                         />
-                                        <button className="btn btn-sm btn-primary">Apply</button>
-                                    </div>
+                                        <button type="submit" className="btn btn-sm btn-primary">Apply</button>
+                                    </form>
+                                    {couponError && <div style={{ color: 'var(--color-error)', fontSize: '0.8rem', marginTop: '4px' }}>{couponError}</div>}
+                                    {appliedCoupon && <div style={{ color: 'var(--color-success)', fontSize: '0.8rem', marginTop: '4px' }}>✓ Coupon {appliedCoupon} applied (10% OFF)!</div>}
                                 </div>
 
                                 <div className="cart-summary-breakdown">
                                     <div className="cart-breakdown-row">
                                         <span>Hardware Subtotal:</span>
-                                        <strong>${cartSubtotal.toFixed(2)}</strong>
+                                        <strong>৳{cartSubtotal.toFixed(2)}</strong>
                                     </div>
                                     <div className="cart-breakdown-row">
                                         <span>Promotional Discount:</span>
-                                        <span className="cart-discount-val">$0.00</span>
+                                        <span className="cart-discount-val">{discountAmount > 0 ? `-৳${discountAmount.toFixed(2)}` : '৳0.00'}</span>
                                     </div>
                                     <div className="cart-breakdown-row">
                                         <span>Estimated Shipping:</span>
@@ -366,14 +396,14 @@ const Cart = () => {
                                     </div>
                                     <div className="cart-breakdown-row">
                                         <span>Estimated Sales Tax:</span>
-                                        <span>$0.00</span>
+                                        <span>৳0.00</span>
                                     </div>
 
                                     <hr className="divider" style={{ marginBlock: 'var(--space-4)' }} />
 
                                     <div className="cart-total-row">
                                         <span>Estimated Total:</span>
-                                        <strong className="cart-total-amount">${cartSubtotal.toFixed(2)}</strong>
+                                        <strong className="cart-total-amount">৳{(cartSubtotal - discountAmount).toFixed(2)}</strong>
                                     </div>
                                 </div>
 
@@ -384,7 +414,9 @@ const Cart = () => {
                                             source: 'cart',
                                             checkoutItems: cartList,
                                             address: null,
-                                            delivery: null
+                                            delivery: null,
+                                            discount: discountAmount,
+                                            couponCode: appliedCoupon
                                         });
                                     }}
                                     className="btn btn-lg btn-primary btn-block cart-checkout-btn"
