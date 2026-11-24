@@ -76,8 +76,6 @@ backend/
 ├── .env.example                    # Template environment variables
 ├── .env                            # Active environment configuration
 ├── requirements.txt                # Minimal production and development dependencies
-├── app.py                          # Existing Flask customer backend (preserved)
-├── admin_api.py                    # Existing Flask admin backend (preserved)
 └── data/                           # Existing JSON files (preserved)
 ```
 
