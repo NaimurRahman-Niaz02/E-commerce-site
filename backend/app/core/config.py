@@ -9,12 +9,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Application and database settings loaded from environment or .env file."""
 
-    # Resolve .env path dynamically relative to backend root
+    # Resolve root .env path dynamically
     _backend_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    _env_path = os.path.join(_backend_dir, ".env")
+    _root_dir = os.path.dirname(_backend_dir)
+    _root_env = os.path.join(_root_dir, ".env")
+    _backend_env = os.path.join(_backend_dir, ".env")
 
     model_config = SettingsConfigDict(
-        env_file=(_env_path, ".env"),
+        env_file=(_root_env, _backend_env, ".env"),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore"
