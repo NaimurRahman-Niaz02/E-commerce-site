@@ -104,6 +104,55 @@
                 "orderDate": "2026-11-20T18:13:16.275385Z",
                 "adminNotes": "",
                 "updatedAt": "2026-11-21T17:17:04.604350+00:00"
+            },
+            {
+                "orderId": "ORD-20261122-5748",
+                "items": [
+                    {
+                        "productId": "comp-cpu-001",
+                        "quantity": 1,
+                        "variants": [],
+                        "unitPrice": 650.07,
+                        "totalPrice": 650.07
+                    }
+                ],
+                "address": {
+                    "name": "LUMEN Admin Team",
+                    "recipientName": "LUMEN Admin Team",
+                    "phone": "1-800-555-LUMEN",
+                    "apartment": "",
+                    "suite": "",
+                    "street": "742 Evergreen Terrace, Suite 400",
+                    "villageArea": "San Francisco",
+                    "city": "San Francisco",
+                    "thana": "CA",
+                    "state": "CA",
+                    "postalCode": "",
+                    "zipCode": "",
+                    "postal": "",
+                    "district": "United States",
+                    "country": "Bangladesh"
+                },
+                "delivery": {
+                    "name": "Standard Carbon-Neutral Delivery",
+                    "price": 0
+                },
+                "cost": {
+                    "subtotal": 650.07,
+                    "discount": 0.0,
+                    "tax": 52.00560000000001,
+                    "grandTotal": 702.0756
+                },
+                "payment": {
+                    "method": "card",
+                    "status": "paid",
+                    "transaction": "TXN-25685860",
+                    "card": {
+                        "last4": "1122"
+                    }
+                },
+                "orderStatus": "processing",
+                "orderDate": "2026-11-22T16:28:47.798396Z"
             }
         ],
         "reviewsSummary": [],
