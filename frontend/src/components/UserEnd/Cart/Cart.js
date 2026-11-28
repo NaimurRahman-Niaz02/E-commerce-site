@@ -1,13 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-    getCartByUser,
-    clearCart,
-    getProductDataById,
-    moveCartItemToWishlist,
-    removeProductFromCartlist,
-    updateCartItemQuantity
-} from '../../../api/apiManager';
+import { getProductDataById } from '../../../api/productsApi';
+import { getCartByUser, clearCart, moveCartItemToWishlist, removeProductFromCartlist, updateCartItemQuantity } from '../../../api/usersApi';
 import { useCheckout } from '../../../context/CheckoutContext';
 import useAuth from '../../../authentication/useAuth';
 import './Cart.css';

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './AccountDashboard.css';
-import { getWishListByUser, getCartByUser } from '../../../../api/apiManager';
+import { getWishListByUser, getCartByUser } from '../../../../api/usersApi';
 
 const AccountDashboard = ({ user }) => {
     const orders = user?.ordersSummary || [];

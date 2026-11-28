@@ -1,71 +1,40 @@
-"""User, Address, and Notification models."""
-
 from datetime import datetime
 from typing import List, Optional
-from sqlalchemy import (
-    String, Boolean, DateTime, ForeignKey, CheckConstraint, func, Text
-)
+from sqlalchemy import String, Boolean, DateTime, ForeignKey, CheckConstraint, func, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
 
 class User(Base):
-    """User account model supporting customer ('user') and administrator ('admin') roles."""
+    """User account model."""
 
     __tablename__ = "users"
-    __table_args__ = (
-        CheckConstraint("role IN ('user', 'admin')", name="check_user_role"),
-    )
+    __table_args__ = (CheckConstraint("role IN ('user', 'admin')", name="check_user_role"),)
 
-    # Primary key: VARCHAR string supporting Firebase UIDs or generated IDs
     id: Mapped[str] = mapped_column(String(128), primary_key=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
     role: Mapped[str] = mapped_column(String(20), default="user", nullable=False)
-    
     first_name: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
     last_name: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
     name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     phone: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     avatar: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
-    
-    # Flexible profile attributes (notification preferences, custom settings)
     profile_data: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
-    # Timestamps
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
-    )
-
-    # Relationships
-    addresses: Mapped[List["Address"]] = relationship(
-        "Address", back_populates="user", cascade="all, delete-orphan"
-    )
-    cart_items: Mapped[List["CartItem"]] = relationship(
-        "CartItem", back_populates="user", cascade="all, delete-orphan"
-    )
-    wishlist_items: Mapped[List["WishlistItem"]] = relationship(
-        "WishlistItem", back_populates="user", cascade="all, delete-orphan"
-    )
-    orders: Mapped[List["Order"]] = relationship(
-        "Order", back_populates="user"
-    )
-    reviews: Mapped[List["Review"]] = relationship(
-        "Review", back_populates="user"
-    )
-    support_tickets: Mapped[List["SupportTicket"]] = relationship(
-        "SupportTicket", back_populates="user"
-    )
-    notifications: Mapped[List["Notification"]] = relationship(
-        "Notification", back_populates="user", cascade="all, delete-orphan"
-    )
+    addresses: Mapped[List["Address"]] = relationship("Address", back_populates="user", cascade="all, delete-orphan")
+    cart_items: Mapped[List["CartItem"]] = relationship("CartItem", back_populates="user", cascade="all, delete-orphan")
+    wishlist_items: Mapped[List["WishlistItem"]] = relationship("WishlistItem", back_populates="user", cascade="all, delete-orphan")
+    orders: Mapped[List["Order"]] = relationship("Order", back_populates="user")
+    reviews: Mapped[List["Review"]] = relationship("Review", back_populates="user")
+    support_tickets: Mapped[List["SupportTicket"]] = relationship("SupportTicket", back_populates="user")
+    notifications: Mapped[List["Notification"]] = relationship("Notification", back_populates="user", cascade="all, delete-orphan")
 
     def to_dict(self) -> dict:
-        """Serializes user record matching frontend customer profile contract."""
+        """Serialize user record matching customer profile contract."""
         fn = self.first_name or ""
         ln = self.last_name or ""
         initials = ""
@@ -79,7 +48,6 @@ class User(Base):
         if not initials:
             initials = (self.email[:2] if self.email else "CU").upper()
 
-        # Format live cart items
         cart_list = []
         if self.cart_items:
             for ci in self.cart_items:
@@ -89,10 +57,8 @@ class User(Base):
                     "variant": ci.selected_variant or []
                 })
 
-        # Format live wishlist product IDs
         wishlist_ids = [item.product_id for item in self.wishlist_items] if self.wishlist_items else []
 
-        # Format live orders summary
         orders_summary = []
         if self.orders:
             for o in sorted(self.orders, key=lambda x: x.created_at or datetime.min, reverse=True):
@@ -188,9 +154,7 @@ class Address(Base):
     __tablename__ = "addresses"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    user_id: Mapped[str] = mapped_column(
-        String(128), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    user_id: Mapped[str] = mapped_column(String(128), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(64), default="Home", nullable=False)
     name: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
     phone: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
@@ -203,19 +167,13 @@ class Address(Base):
     country: Mapped[str] = mapped_column(String(100), default="Bangladesh", nullable=False)
     instructions: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     is_default: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
-    )
-
-    # Relationships
     user: Mapped["User"] = relationship("User", back_populates="addresses")
 
     def to_dict(self) -> dict:
-        """Serializes address record with dual snake_case and camelCase compatibility."""
+        """Serialize address record with frontend compatibility."""
         return {
             "id": str(self.id),
             "title": self.title,
@@ -247,24 +205,18 @@ class Notification(Base):
     __tablename__ = "notifications"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    user_id: Mapped[str] = mapped_column(
-        String(128), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    user_id: Mapped[str] = mapped_column(String(128), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     message: Mapped[str] = mapped_column(Text, nullable=False)
     type: Mapped[str] = mapped_column(String(64), default="order_update", nullable=False)
     link: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     is_read: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
-    )
-
-    # Relationships
     user: Mapped["User"] = relationship("User", back_populates="notifications")
 
     def to_dict(self) -> dict:
-        """Serializes notification record to dictionary."""
+        """Serialize notification record."""
         return {
             "id": str(self.id),
             "title": self.title,

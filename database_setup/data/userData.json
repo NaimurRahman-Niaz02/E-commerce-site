@@ -166,10 +166,10 @@
             "status": "active"
         },
         "profile": {
-            "firstName": "Naimur",
+            "firstName": "Demo",
             "lastName": "Rahman",
-            "email": "naimurrahman@gmail.com",
-            "phone": "01782963038",
+            "email": "customer1@lumen.com",
+            "phone": "+880 1700 000000",
             "avatarInitials": "JD",
             "avatarUrl": "",
             "joinedDate": "2026-09-08T10:08:03Z"
@@ -181,8 +181,8 @@
                 {
                     "sessionId": "sess_002",
                     "deviceInfo": "Chrome 128 • Windows 11",
-                    "location": "Sylhet, Bangladesh",
-                    "ipAddress": "103.119.200.5",
+                    "location": "Dhaka, Bangladesh",
+                    "ipAddress": "127.0.0.1",
                     "lastActive": "2026-09-08T10:08:03Z",
                     "isCurrentDevice": true
                 }
@@ -198,7 +198,7 @@
             {
                 "id": "addr_1789018229473",
                 "label": "Home",
-                "recipientName": "Naimur Rahman",
+                "recipientName": "Demo Customer",
                 "phone": "1122233445",
                 "street": "Bhawalia bari, Nagua",
                 "suite": "",
@@ -224,7 +224,7 @@
                 "lastFour": "1122",
                 "expMonth": "05",
                 "expYear": "28",
-                "cardholderName": "Naimur Rahman",
+                "cardholderName": "Demo Customer",
                 "isDefault": false
             },
             {
@@ -234,7 +234,7 @@
                 "lastFour": "4455",
                 "expMonth": "03",
                 "expYear": "28",
-                "cardholderName": "Naimur Rahman",
+                "cardholderName": "Demo Customer",
                 "isDefault": true
             }
         ],
@@ -269,7 +269,7 @@
                 "type": "security_alert",
                 "icon": "🔒",
                 "title": "New Login from Windows PC",
-                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 127.0.0.1).",
                 "timestamp": "2026-09-15T18:20:00Z",
                 "isRead": true
             },
@@ -301,9 +301,9 @@
             "status": "active"
         },
         "profile": {
-            "firstName": "Naimur",
+            "firstName": "Demo",
             "lastName": "Rahman",
-            "email": "naimurrahman.niaz02@gmail.com",
+            "email": "customer2@lumen.com",
             "phone": "+880 1700 000000",
             "avatarInitials": "NR",
             "avatarUrl": "https://example.com/avatars/nr-profile.jpg",
@@ -316,8 +316,8 @@
                 {
                     "sessionId": "sess_001",
                     "deviceInfo": "Chrome 128 • Windows 11 Workstation",
-                    "location": "Sylhet, Bangladesh",
-                    "ipAddress": "103.119.200.5",
+                    "location": "Dhaka, Bangladesh",
+                    "ipAddress": "127.0.0.1",
                     "lastActive": "2026-09-04T12:00:00Z",
                     "isCurrentDevice": true
                 }
@@ -333,7 +333,7 @@
             {
                 "id": "addr_1",
                 "label": "Home & Studio",
-                "recipientName": "Naimur Rahman",
+                "recipientName": "Demo Customer",
                 "street": "Sylhet Engineering College Area",
                 "city": "Sylhet",
                 "state": "Shah Paran",
@@ -357,7 +357,7 @@
                 "lastFour": "4821",
                 "expMonth": "08",
                 "expYear": "28",
-                "cardholderName": "Naimur Rahman",
+                "cardholderName": "Demo Customer",
                 "isDefault": true,
                 "brandColor": "#1e3a8a"
             }
@@ -911,7 +911,7 @@
                 "type": "security_alert",
                 "icon": "🔒",
                 "title": "New Login from Windows PC",
-                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 127.0.0.1).",
                 "timestamp": "2026-09-15T18:20:00Z",
                 "isRead": true
             },
@@ -1127,7 +1127,7 @@
                 "type": "security_alert",
                 "icon": "🔒",
                 "title": "New Login from Windows PC",
-                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 127.0.0.1).",
                 "timestamp": "2026-09-15T18:20:00Z",
                 "isRead": true
             },
@@ -1481,10 +1481,10 @@
             "status": "active"
         },
         "profile": {
-            "firstName": "Naimurrr",
+            "firstName": "Verified",
             "lastName": "Rahman",
-            "email": "nr.programmer@gmail.com",
-            "phone": "01782963038",
+            "email": "customer.verified@lumen.com",
+            "phone": "+880 1700 000000",
             "avatarInitials": "NR",
             "avatarUrl": "",
             "joinedDate": ""
@@ -1503,8 +1503,8 @@
         "addresses": [
             {
                 "label": "Office",
-                "recipientName": "Naimur Rahman",
-                "phone": "01782963038",
+                "recipientName": "Demo Customer",
+                "phone": "+880 1700 000000",
                 "street": "Vawalia Bari",
                 "suite": "",
                 "city": "Nagua",
@@ -1523,8 +1523,8 @@
             },
             {
                 "label": "Home",
-                "recipientName": "Naimur Rahman",
-                "phone": "+8801782963038",
+                "recipientName": "Demo Customer",
+                "phone": "+88+880 1700 000000",
                 "apartment": "dokan",
                 "suite": "dokan",
                 "street": "Vawalia Bari",
@@ -1549,7 +1549,7 @@
                 "lastFour": "3344",
                 "expMonth": "03",
                 "expYear": "12",
-                "cardholderName": "Naimur Rahman",
+                "cardholderName": "Demo Customer",
                 "isDefault": false,
                 "id": "9bfab970-6471-47c6-a356-30c74fc331ba"
             },
@@ -1559,7 +1559,7 @@
                 "lastFour": "5566",
                 "expMonth": "02",
                 "expYear": "34",
-                "cardholderName": "Naimur Rahman",
+                "cardholderName": "Demo Customer",
                 "isDefault": true,
                 "id": "131cd808-3d7f-4938-bfbd-b72ac8cc1a23"
             }
@@ -1656,8 +1656,8 @@
                     }
                 ],
                 "address": {
-                    "name": "Naimur Rahman",
-                    "phone": "01782963038",
+                    "name": "Demo Customer",
+                    "phone": "+880 1700 000000",
                     "street": "nagua, kishoreganj",
                     "apartment": "",
                     "city": "dhaka",
@@ -1717,8 +1717,8 @@
                     }
                 ],
                 "address": {
-                    "name": "Naimur Rahman",
-                    "phone": "01782963038",
+                    "name": "Demo Customer",
+                    "phone": "+880 1700 000000",
                     "street": "nagua, kishoreganj",
                     "apartment": "",
                     "city": "dhaka",
@@ -1778,9 +1778,9 @@
                     }
                 ],
                 "address": {
-                    "name": "Naimur Rahman",
-                    "recipientName": "Naimur Rahman",
-                    "phone": "01782963038",
+                    "name": "Demo Customer",
+                    "recipientName": "Demo Customer",
+                    "phone": "+880 1700 000000",
                     "apartment": "",
                     "suite": "",
                     "street": "Vawalia Bari",
@@ -1847,7 +1847,7 @@
                 "type": "security_alert",
                 "icon": "🔒",
                 "title": "New Login from Windows PC",
-                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 103.119.200.5).",
+                "message": "A successful login to your LUMEN account was detected from Chrome on Windows 11 (IP: 127.0.0.1).",
                 "timestamp": "2026-09-15T18:20:00Z",
                 "isRead": true
             },

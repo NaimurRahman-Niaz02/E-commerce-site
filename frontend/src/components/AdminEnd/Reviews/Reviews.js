@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { getAdminReviews, updateAdminReview } from '../../../api/apiManager';
+import { getAdminReviews, updateAdminReview } from '../../../api/admin';
 import AdminPageHeader from '../shared/AdminPageHeader';
 import StatCard from '../shared/StatCard';
 import StatusBadge from '../shared/StatusBadge';

@@ -4,7 +4,7 @@ import './SignUp.css';
 
 import { AlertCircleIcon, ArrowLeftIcon, EyeOffIcon, EyeOnIcon, LockIcon, MailIcon, UserIcon } from '../assets/icons/icons';
 import { register } from './AuthService';
-import { checkAccountExists, createNewUser } from '../api/apiManager';
+import { checkAccountExists, createNewUser } from '../api/authApi';
 
 const SignUp = () => {
     const navigate = useNavigate();

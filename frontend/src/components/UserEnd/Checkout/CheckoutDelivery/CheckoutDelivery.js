@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './CheckoutDelivery.css';
 
-import { getProductDataById, getUserData, addShippingAddress } from '../../../../api/apiManager';
+import { getProductDataById } from '../../../../api/productsApi';
+import { getUserData, addShippingAddress } from '../../../../api/usersApi';
 import useAuth from '../../../../authentication/useAuth';
 import { useCheckout } from '../../../../context/CheckoutContext';
 import { BANGLADESH_DISTRICTS } from '../../../../data/bangladeshDistricts';

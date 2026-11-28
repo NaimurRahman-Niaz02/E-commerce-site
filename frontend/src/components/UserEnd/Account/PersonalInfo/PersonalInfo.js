@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './PersonalInfo.css';
-import { updateUserProfile } from '../../../../api/apiManager';
+import { updateUserProfile } from '../../../../api/usersApi';
 import { auth, storage } from '../../../../Firebase/firebase.config';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { updateProfile as updateFirebaseAuthProfile } from 'firebase/auth';

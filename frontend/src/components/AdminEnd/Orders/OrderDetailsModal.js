@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Modal from '../shared/Modal';
-import { updateAdminOrderStatus } from '../../../api/apiManager';
+import { updateAdminOrderStatus } from '../../../api/admin';
 import { useAdminToast } from '../Layout/AdminLayout';
 
 const OrderDetailsModal = ({ isOpen, onClose, order, onOrderUpdated }) => {

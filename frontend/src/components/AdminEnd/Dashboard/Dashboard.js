@@ -13,7 +13,7 @@ import {
     PlusIcon,
     ArrowRightIcon
 } from '../shared/AdminIcons';
-import { getAdminDashboard } from '../../../api/apiManager';
+import { getAdminDashboard } from '../../../api/admin';
 import './Dashboard.css';
 
 const Dashboard = () => {

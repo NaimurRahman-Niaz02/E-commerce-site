@@ -1,6 +1,6 @@
 import { auth } from '../Firebase/firebase.config';
 
-export const API_BASE_URL = process.env.REACT_APP_API_URL || process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/api';
+export const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/api';
 export const BACKEND_ROOT = process.env.REACT_APP_BACKEND_ROOT || API_BASE_URL.replace(/\/api\/?$/, '') + '/';
 
 export const getAuthToken = async (forceRefresh = false) => {
@@ -11,7 +11,9 @@ export const getAuthToken = async (forceRefresh = false) => {
     } catch (e) {
         console.warn('Could not retrieve or refresh Firebase ID token:', e);
     }
-    return null;
+    // Fallback for development / mock admin mode
+    const devToken = sessionStorage.getItem('admin_token') || localStorage.getItem('admin_token');
+    return devToken || null;
 };
 
 export const request = async (endpoint, options = {}) => {

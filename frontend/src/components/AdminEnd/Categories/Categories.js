@@ -11,12 +11,7 @@ import {
     TrashIcon,
     CategoriesIcon
 } from '../shared/AdminIcons';
-import {
-    getAdminCategories,
-    createAdminCategory,
-    updateAdminCategory,
-    deleteAdminCategory
-} from '../../../api/apiManager';
+import { getAdminCategories, createAdminCategory, updateAdminCategory, deleteAdminCategory } from '../../../api/admin';
 
 const Categories = () => {
     const { showToast } = useAdminToast();

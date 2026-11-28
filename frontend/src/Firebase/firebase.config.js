@@ -3,12 +3,12 @@ import { FacebookAuthProvider, getAuth, GoogleAuthProvider } from 'firebase/auth
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-    apiKey: 'AIzaSyBVcIFh7kuaZt3uWjOq-f3frs6cUDz3ypE',
-    authDomain: 'e-commerce-d60a7.firebaseapp.com',
-    projectId: 'e-commerce-d60a7',
-    storageBucket: 'e-commerce-d60a7.firebasestorage.app',
-    messagingSenderId: '221568156650',
-    appId: '1:221568156650:web:2a9d8d825d1d2cc6cca893'
+    apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+    authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+    projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+    storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.REACT_APP_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);

@@ -8,7 +8,8 @@ import SignUp from './SignUp';
 import ForgotPassword from './ForgotPassword';
 import ResetPassword from './ResetPassword';
 import VerifyEmail from './VerifyEmail';
-import { BACKEND_ROOT, getAuthBanners } from '../api/apiManager';
+import { BACKEND_ROOT } from '../api/apiClient';
+import { getAuthBanners } from '../api/siteApi';
 
 const AuthLayout = () => {
     const [banners, setBanners] = useState([]);

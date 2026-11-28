@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import './HomeHero.css';
 import HomeHeroSlider from '../HomeHeroSlider/HomeHeroSlider';
-import { getHeroSlides } from '../../../../api/apiManager';
+import { getHeroSlides } from '../../../../api/siteApi';
 
 // Fallback slides while data loads from siteData.json
 const FALLBACK_SLIDES = [

@@ -208,6 +208,16 @@ export const clearCart = async (userId) => {
     };
 };
 
+export const getAddresses = async (userId) => {
+    const result = await request(`/users/${userId}/addresses`);
+
+    return {
+        success: result.success,
+        addresses: result.data?.addresses || [],
+        error: result.error
+    };
+};
+
 export const addShippingAddress = async (userId, address) => {
     const result = await request(`/users/${userId}/addresses`, {
         method: 'POST',
@@ -256,6 +266,16 @@ export const deleteShippingAddress = async (userId, addressId) => {
     return {
         success: result.success,
         user: result.data?.user || null,
+        error: result.error
+    };
+};
+
+export const getPaymentMethods = async (userId) => {
+    const result = await request(`/users/${userId}/payment-methods`);
+
+    return {
+        success: result.success,
+        paymentMethods: result.data?.paymentMethods || [],
         error: result.error
     };
 };
@@ -323,3 +343,18 @@ export const createOrder = async (user_id, orderData) => {
         error: result.error
     };
 };
+
+export const cancelUserOrder = async (userId, orderId, reason = '') => {
+    const result = await request(`/users/${userId}/orders/${orderId}/cancel`, {
+        method: 'PATCH',
+        body: JSON.stringify({ reason })
+    });
+
+    return {
+        success: result.success,
+        order: result.data?.order || null,
+        message: result.data?.message || '',
+        error: result.error
+    };
+};
+

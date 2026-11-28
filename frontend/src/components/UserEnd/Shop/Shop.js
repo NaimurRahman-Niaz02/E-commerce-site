@@ -6,7 +6,7 @@ import ShopSearchBox from './ShopSearchBox/ShopSearchBox';
 import ShopSidebar from './ShopSidebar/ShopSidebar';
 import ShopCatalogToolbar from './ShopCatalogToolbar/ShopCatalogToolbar';
 import ProductCard from '../ProductCard/ProductCard';
-import { getShoppageProducts } from '../../../api/apiManager';
+import { getShoppageProducts } from '../../../api/productsApi';
 
 const Shop = () => {
     const [searchParams] = useSearchParams();

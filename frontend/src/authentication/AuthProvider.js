@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../Firebase/firebase.config';
-import { getAuthMe } from '../api/apiManager';
+import { getAuthMe } from '../api/authApi';
 
 export const AuthContext = createContext(null);
 const STORAGE_KEY = 'authUser';

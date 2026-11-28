@@ -4,7 +4,8 @@ import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNa
 import BuildPCStage from './BuildPCStage/BuildPCStage';
 import { STAGES, FAQS } from './pcBuilderData';
 import useAuth from '../../../authentication/useAuth';
-import { addProductToCartlist, submitUserSupport } from '../../../api/apiManager';
+import { submitUserSupport } from '../../../api/siteApi';
+import { addProductToCartlist } from '../../../api/usersApi';
 import './BuildPC.css';
 
 const STORAGE_KEY = 'lumen_saved_pc_build';

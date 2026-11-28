@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { getAdminSettings, updateAdminSettings } from '../../../api/apiManager';
+import { getAdminSettings, updateAdminSettings } from '../../../api/admin';
 import AdminPageHeader from '../shared/AdminPageHeader';
 import LoadingSpinner from '../shared/LoadingSpinner';
 import { useAdminToast } from '../Layout/AdminLayout';

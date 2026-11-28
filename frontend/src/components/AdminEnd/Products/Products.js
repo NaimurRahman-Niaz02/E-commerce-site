@@ -16,11 +16,8 @@ import {
     ProductsIcon,
     SearchIcon
 } from '../shared/AdminIcons';
-import {
-    getAdminProducts,
-    deleteAdminProduct,
-    BACKEND_ROOT
-} from '../../../api/apiManager';
+import { BACKEND_ROOT } from '../../../api/apiClient';
+import { getAdminProducts, deleteAdminProduct } from '../../../api/admin';
 import { exportToCSV } from '../shared/exportUtils';
 import './Products.css';
 

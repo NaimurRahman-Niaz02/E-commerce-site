@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './HomeAbout.css';
-import { getAboutSectionData } from '../../../../api/apiManager';
+import { getAboutSectionData } from '../../../../api/siteApi';
 
 const FALLBACK_BRANDS = [
     'NVIDIA',

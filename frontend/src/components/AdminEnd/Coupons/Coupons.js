@@ -1,10 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import {
-    getAdminCoupons,
-    createAdminCoupon,
-    updateAdminCoupon,
-    deleteAdminCoupon
-} from '../../../api/apiManager';
+import { getAdminCoupons, createAdminCoupon, updateAdminCoupon, deleteAdminCoupon } from '../../../api/admin';
 import AdminPageHeader from '../shared/AdminPageHeader';
 import StatCard from '../shared/StatCard';
 import Modal from '../shared/Modal';

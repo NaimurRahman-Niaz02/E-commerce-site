@@ -1,22 +1,21 @@
-"""Schemas package initialization."""
 from app.schemas.user import (
     UserCreate,
     UserProfileUpdate,
     UserNotificationsUpdate,
     AccountExistsResponse,
     UserResponse,
-    AuthMeResponse
+    AuthMeResponse,
 )
 from app.schemas.address import (
     AddressCreate,
     AddressUpdate,
     AddressResponse,
-    AddressListResponse
+    AddressListResponse,
 )
 from app.schemas.cart import (
     CartItemAdd,
     CartItemUpdate,
-    WishlistAdd
+    WishlistAdd,
 )
 from app.schemas.order import (
     OrderCreate,
@@ -24,7 +23,7 @@ from app.schemas.order import (
     AdminOrderStatusUpdate,
     CouponValidateRequest,
     CouponCreateAdmin,
-    CouponUpdateAdmin
+    CouponUpdateAdmin,
 )
 
 __all__ = [

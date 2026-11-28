@@ -1,7 +1,7 @@
 import React from 'react';
 import Modal from '../shared/Modal';
 import StatusBadge from '../shared/StatusBadge';
-import { BACKEND_ROOT } from '../../../api/apiManager';
+import { BACKEND_ROOT } from '../../../api/apiClient';
 
 const ProductDetailsModal = ({ isOpen, onClose, product, onEdit }) => {
     if (!product) return null;

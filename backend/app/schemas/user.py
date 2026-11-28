@@ -1,7 +1,5 @@
-"""User-related Pydantic request and response schemas."""
-
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 
 class AccountExistsResponse(BaseModel):
@@ -21,7 +19,7 @@ class UserProfileData(BaseModel):
 
 
 class UserCreate(BaseModel):
-    """Customer creation / synchronization payload."""
+    """Customer creation and synchronization payload."""
     firebaseUid: Optional[str] = Field(None, description="Firebase User UID")
     uid: Optional[str] = Field(None, description="Alternate UID field")
     email: Optional[str] = None

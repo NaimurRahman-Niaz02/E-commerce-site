@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './MyReview.css';
-import { getProductDataById } from '../../../../api/apiManager';
+import { getProductDataById } from '../../../../api/productsApi';
 import { generateSlug } from '../../../Common/Functions';
 
 const MyReview = ({ user }) => {

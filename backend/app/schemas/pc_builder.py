@@ -1,6 +1,4 @@
-"""PC Builder Pydantic schemas."""
-
-from typing import Optional, Dict, Any, List
+from typing import Optional, Dict, Any
 from pydantic import BaseModel
 
 
@@ -18,6 +16,6 @@ class PcBuildValidateRequest(BaseModel):
 
 
 class PcBuildAddToCartRequest(BaseModel):
-    """Payload to transfer validated custom PC build items into customer's cart."""
+    """Payload to transfer custom PC build items into customer's cart."""
     components: Dict[str, Any]
     buildName: Optional[str] = "Custom PC Build"

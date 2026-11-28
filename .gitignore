@@ -1,30 +1,41 @@
-# dependencies
+
+# Secrets & Service Accounts
+*service-account*.json
+*.pem
+*.key
+
+# Environment Variables
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies & Environments
 **/node_modules/
 **/venv/
+**/.venv/
 /.pnp
 .pnp.js
 
-# python backend caches
-__pycache__/
+# Python Cache & Bytecode
+**/__pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.coverage
+htmlcov/
 
-# testing
-/coverage
-
-# production
+# Production Builds
 /frontend/build
 /frontend/dist
 
-# misc
-.DS_Store
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+# Logs & Debugging
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# OS & Workspace
+.DS_Store
+Thumbs.db
+.agents/
+.railway/
+.vercel/

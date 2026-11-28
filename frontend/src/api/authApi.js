@@ -1,5 +1,7 @@
 import { request } from './apiClient';
 
+export { checkAccountExists, createNewUser } from './usersApi';
+
 export const getAuthMe = async () => {
     const result = await request('/auth/me');
     return {

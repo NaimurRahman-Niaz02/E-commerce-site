@@ -25,7 +25,7 @@ from app.models.product import Product
 
 def seed_coupons(db):
     """Imports initial coupons from coupons.json and adds LUMEN10 promo."""
-    coupons_path = os.path.join(BACKEND_DIR, "data", "json", "coupons.json")
+    coupons_path = os.path.join(SETUP_DIR, "data", "coupons.json")
     coupons_data = []
 
     if os.path.exists(coupons_path):
@@ -104,7 +104,7 @@ def seed_coupons(db):
 
 def import_historical_orders(db):
     """Imports historical orders from userData.json for existing customer profiles."""
-    users_path = os.path.join(BACKEND_DIR, "data", "json", "userData.json")
+    users_path = os.path.join(SETUP_DIR, "data", "userData.json")
     if not os.path.exists(users_path):
         print("  - No userData.json found; skipping historical orders.")
         return

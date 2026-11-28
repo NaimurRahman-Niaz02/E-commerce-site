@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './MyOrders.css';
 import { Link } from 'react-router-dom';
-import { getProductDataById } from '../../../../api/apiManager';
+import { getProductDataById } from '../../../../api/productsApi';
 
 const MyOrders = ({ user }) => {
     const orders = useMemo(() => user?.ordersSummary || [], [user?.ordersSummary]);

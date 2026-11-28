@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './HomeProductsList.css';
 import ProductCard from '../../ProductCard/ProductCard';
-import { getHomepageProducts } from '../../../../api/apiManager';
+import { getHomepageProducts } from '../../../../api/productsApi';
 import { Link } from 'react-router-dom';
 import { generateSlug } from '../../../Common/Functions';
 

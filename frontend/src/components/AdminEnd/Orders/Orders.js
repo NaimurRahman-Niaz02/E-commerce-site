@@ -13,7 +13,7 @@ import {
     SearchIcon,
     EyeIcon
 } from '../shared/AdminIcons';
-import { getAdminOrders } from '../../../api/apiManager';
+import { getAdminOrders } from '../../../api/admin';
 
 const Orders = () => {
     const { showToast } = useAdminToast();

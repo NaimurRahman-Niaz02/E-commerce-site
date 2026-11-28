@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import useAuth from './useAuth';
-import { getAuthMe } from '../api/apiManager';
+import { getAuthMe } from '../api/authApi';
 import AdminAccessDenied from './AdminAccessDenied';
 import './AdminAuth.css';
 

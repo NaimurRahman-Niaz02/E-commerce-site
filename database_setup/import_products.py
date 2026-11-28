@@ -12,7 +12,7 @@ from decimal import Decimal
 from typing import Dict, Any
 
 # Ensure backend root is on sys.path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend")))
 
 from app.core.database import SessionLocal, engine
 from app.models.category import Category, Subcategory
@@ -37,7 +37,7 @@ def slugify(text: str) -> str:
 
 
 def run_migration():
-    json_path = os.path.join(os.path.dirname(__file__), "..", "data", "json", "productData.json")
+    json_path = os.path.join(os.path.dirname(__file__), "data", "productData.json")
     if not os.path.exists(json_path):
         print(f"[ERROR] JSON file not found: {json_path}")
         return False

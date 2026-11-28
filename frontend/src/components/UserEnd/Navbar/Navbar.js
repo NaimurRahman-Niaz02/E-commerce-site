@@ -4,7 +4,7 @@ import { BrandLogoIcon, CartIcon, ChevronDownIcon, MobileMenuIcon, SearchIcon, U
 import NavbarMegaMenu from '../NavbarMegaMenu/NavbarMegaMenu';
 import useAuth from '../../../authentication/useAuth';
 import { useCompare } from '../../../context/CompareContext';
-import { getUserData } from '../../../api/apiManager';
+import { getUserData } from '../../../api/usersApi';
 import './Navbar.css';
 
 const getUserInitials = (user) => {

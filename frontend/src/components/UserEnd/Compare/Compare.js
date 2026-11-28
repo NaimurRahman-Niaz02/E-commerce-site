@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import BreadcrumbNavigation from '../../Common/BreadcrumbNavigation/BreadcrumbNavigation';
 import { useCompare } from '../../../context/CompareContext';
-import { getProductDataById, getShoppageProducts } from '../../../api/apiManager';
+import { getProductDataById, getShoppageProducts } from '../../../api/productsApi';
 import { generateSlug } from '../../Common/Functions';
 import { SearchIcon } from '../../../assets/icons/icons';
 import './Compare.css';

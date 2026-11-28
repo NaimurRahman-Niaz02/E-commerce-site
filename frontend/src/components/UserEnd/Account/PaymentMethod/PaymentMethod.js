@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './PaymentMethod.css';
-import { addPaymentMethod, deletePaymentMethod, setDefaultPaymentMethod } from '../../../../api/apiManager';
+import { addPaymentMethod, deletePaymentMethod, setDefaultPaymentMethod } from '../../../../api/usersApi';
 
 const PaymentMethod = ({ user }) => {
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);

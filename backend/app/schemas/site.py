@@ -1,5 +1,3 @@
-"""CMS Content and Store Settings Pydantic schemas."""
-
 from typing import Optional, Dict, Any
 from pydantic import BaseModel, Field
 

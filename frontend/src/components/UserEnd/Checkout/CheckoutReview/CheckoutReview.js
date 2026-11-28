@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useCallback, useState } from 'react';
 import './CheckoutReview.css';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { getProductDataById } from '../../../../api/apiManager';
+import { getProductDataById } from '../../../../api/productsApi';
 import { useCheckout } from '../../../../context/CheckoutContext';
 
 const CheckoutReview = () => {

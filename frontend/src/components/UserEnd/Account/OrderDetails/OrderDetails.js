@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './OrderDetails.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getProductDataById, addProductToCartlist, cancelUserOrder } from '../../../../api/apiManager';
+import { getProductDataById } from '../../../../api/productsApi';
+import { addProductToCartlist, cancelUserOrder } from '../../../../api/usersApi';
 
 const OrderDetails = ({ user }) => {
     const location = useLocation();

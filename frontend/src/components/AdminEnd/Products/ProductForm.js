@@ -3,13 +3,8 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import AdminPageHeader from '../shared/AdminPageHeader';
 import LoadingSpinner from '../shared/LoadingSpinner';
 import { useAdminToast } from '../Layout/AdminLayout';
-import {
-    getAdminProductById,
-    createAdminProduct,
-    updateAdminProduct,
-    getAdminCategories,
-    BACKEND_ROOT
-} from '../../../api/apiManager';
+import { BACKEND_ROOT } from '../../../api/apiClient';
+import { getAdminProductById, createAdminProduct, updateAdminProduct, getAdminCategories } from '../../../api/admin';
 import './Products.css';
 
 const DEFAULT_CATEGORIES = [

@@ -10,11 +10,8 @@ import {
     SearchIcon,
     CheckIcon
 } from '../shared/AdminIcons';
-import {
-    getAdminInventory,
-    updateAdminStock,
-    BACKEND_ROOT
-} from '../../../api/apiManager';
+import { BACKEND_ROOT } from '../../../api/apiClient';
+import { getAdminInventory, updateAdminStock } from '../../../api/admin';
 import { exportToCSV } from '../shared/exportUtils';
 
 const Inventory = () => {

@@ -4,7 +4,7 @@ import AdminSidebar from './AdminSidebar';
 import AdminTopbar from './AdminTopbar';
 import AdminMobileSidebar from './AdminMobileSidebar';
 import ToastNotification from '../shared/ToastNotification';
-import { getAdminDashboard } from '../../../api/apiManager';
+import { getAdminDashboard } from '../../../api/admin';
 import './AdminLayout.css';
 
 export const AdminToastContext = createContext(null);

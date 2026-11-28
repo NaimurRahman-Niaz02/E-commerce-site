@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { getAdminSiteContent, updateAdminSiteContent } from '../../../api/apiManager';
+import { getAdminSiteContent, updateAdminSiteContent } from '../../../api/admin';
 import AdminPageHeader from '../shared/AdminPageHeader';
 import Modal from '../shared/Modal';
 import LoadingSpinner from '../shared/LoadingSpinner';

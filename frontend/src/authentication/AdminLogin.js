@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { login } from './AuthService';
-import { getAuthMe } from '../api/apiManager';
+import { getAuthMe } from '../api/authApi';
 import './AdminLogin.css';
 
 const AdminLogin = () => {

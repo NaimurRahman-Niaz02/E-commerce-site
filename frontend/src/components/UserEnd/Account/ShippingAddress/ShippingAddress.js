@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './ShippingAddress.css';
-import {
-    addShippingAddress,
-    updateShippingAddress,
-    setDefaultShippingAddress,
-    deleteShippingAddress
-} from '../../../../api/apiManager';
+import { addShippingAddress, updateShippingAddress, setDefaultShippingAddress, deleteShippingAddress } from '../../../../api/usersApi';
 import { BANGLADESH_DISTRICTS } from '../../../../data/bangladeshDistricts';
 
 const ShippingAddress = ({ user }) => {

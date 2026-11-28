@@ -1,7 +1,4 @@
-"""Product and Category Pydantic schemas."""
-
 from typing import Optional, List, Dict, Any
-from decimal import Decimal
 from pydantic import BaseModel, Field
 
 

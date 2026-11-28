@@ -9,7 +9,7 @@ import os
 import argparse
 
 # Ensure backend root is in sys.path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend")))
 
 from sqlalchemy import text, inspect
 from app.core.database import engine, Base

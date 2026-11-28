@@ -1,5 +1,3 @@
-"""Order, Checkout, Payment, and Coupon Pydantic Schemas."""
-
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field
 
@@ -16,7 +14,7 @@ class OrderItemPayload(BaseModel):
 
 
 class OrderCostPayload(BaseModel):
-    """Frontend-reported costs (recalculated server-side)."""
+    """Frontend-reported costs."""
     subtotal: Optional[float] = None
     discount: Optional[float] = None
     tax: Optional[float] = None
@@ -26,7 +24,7 @@ class OrderCostPayload(BaseModel):
 
 class OrderPaymentPayload(BaseModel):
     """Payment information submitted during checkout."""
-    method: str = "cod"  # 'cod', 'card', 'bkash', 'nagad'
+    method: str = "cod"
     status: Optional[str] = "pending"
     transaction: Optional[str] = None
     card: Optional[Dict[str, Any]] = None
@@ -34,7 +32,7 @@ class OrderPaymentPayload(BaseModel):
 
 
 class OrderCreate(BaseModel):
-    """Checkout order creation payload matching frontend CheckoutPayment.js."""
+    """Checkout order creation payload."""
     items: List[OrderItemPayload]
     address: Dict[str, Any]
     delivery: Optional[Dict[str, Any]] = None
@@ -67,7 +65,7 @@ class CouponValidateRequest(BaseModel):
 class CouponCreateAdmin(BaseModel):
     """Admin coupon creation payload."""
     code: str
-    discountType: str = "percentage"  # 'percentage' or 'fixed'
+    discountType: str = "percentage"
     discountValue: float = Field(..., gt=0.0)
     description: Optional[str] = ""
     minSpend: Optional[float] = 0.0

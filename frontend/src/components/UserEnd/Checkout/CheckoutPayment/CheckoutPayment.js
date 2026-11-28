@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './CheckoutPayment.css';
 import { Link, useNavigate } from 'react-router-dom';
-import { createOrder, getProductDataById, clearCart } from '../../../../api/apiManager';
+import { getProductDataById } from '../../../../api/productsApi';
+import { createOrder, clearCart } from '../../../../api/usersApi';
 import { useCheckout } from '../../../../context/CheckoutContext';
 import useAuth from '../../../../authentication/useAuth';
 

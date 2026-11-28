@@ -1,16 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { CartIcon, SettingsIcon, WishlistHeartIcon, CompareIcon } from '../../../assets/icons/icons';
-import {
-    addProductToCartlist,
-    addProductToWishlist,
-    checkWishlistCartStatus,
-    getProductDataById,
-    getProductSimilar,
-    removeProductFromWishlist,
-    submitProductFAQ,
-    submitProductReview
-} from '../../../api/apiManager';
+import { getProductDataById, getProductSimilar, submitProductFAQ, submitProductReview } from '../../../api/productsApi';
+import { addProductToCartlist, addProductToWishlist, checkWishlistCartStatus, removeProductFromWishlist } from '../../../api/usersApi';
 import useAuth from '../../../authentication/useAuth';
 import { useCheckout } from '../../../context/CheckoutContext';
 import { useCompare } from '../../../context/CompareContext';

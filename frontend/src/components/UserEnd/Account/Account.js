@@ -14,7 +14,7 @@ import HelpSupport from './HelpSupport/HelpSupport';
 import OrderDetails from './OrderDetails/OrderDetails';
 
 import { logout } from '../../../authentication/AuthService';
-import { getUserData } from '../../../api/apiManager';
+import { getUserData } from '../../../api/usersApi';
 import useAuth from '../../../authentication/useAuth';
 
 const Account = () => {

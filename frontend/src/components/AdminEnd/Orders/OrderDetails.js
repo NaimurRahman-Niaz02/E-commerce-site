@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getAdminOrderById, updateAdminOrderStatus } from '../../../api/apiManager';
+import { getAdminOrderById, updateAdminOrderStatus } from '../../../api/admin';
 import AdminPageHeader from '../shared/AdminPageHeader';
 import LoadingSpinner from '../shared/LoadingSpinner';
 import EmptyState from '../shared/EmptyState';

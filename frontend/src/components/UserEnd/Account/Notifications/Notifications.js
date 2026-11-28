@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Notifications.css';
-import { updateUserNotifications } from '../../../../api/apiManager';
+import { updateUserNotifications } from '../../../../api/usersApi';
 
 const TYPE_CONFIG = {
     order_update: { label: 'Order Update', icon: '📦', badgeClass: 'badge-order' },

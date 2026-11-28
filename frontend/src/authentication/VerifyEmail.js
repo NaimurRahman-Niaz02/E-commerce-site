@@ -5,7 +5,7 @@ import './VerifyEmail.css';
 import { ArrowLeftIcon, CheckIcon, MailIcon, RefreshIcon, AlertCircleIcon } from '../assets/icons/icons';
 import { sendRegisterLink, completePasswordlessSignIn, addAccountPassword, updateNewProfile } from './AuthService';
 import useAuth from './useAuth';
-import { createNewUser } from '../api/apiManager';
+import { createNewUser } from '../api/authApi';
 
 const VerifyEmail = () => {
     const { user } = useAuth();

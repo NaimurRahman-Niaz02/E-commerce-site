@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './HelpSupport.css';
-import { submitUserSupport, getUserSupportTickets } from '../../../../api/apiManager';
+import { submitUserSupport, getUserSupportTickets } from '../../../../api/siteApi';
 
 const HelpSupport = ({ user }) => {
     const [topic, setTopic] = useState('Hardware Compatibility Check');

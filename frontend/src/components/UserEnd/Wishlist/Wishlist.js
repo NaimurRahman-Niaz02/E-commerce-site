@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../ProductCard/ProductCard';
-import { clearWishlist, getWishListByUser, moveWishlistToCart } from '../../../api/apiManager';
+import { clearWishlist, getWishListByUser, moveWishlistToCart } from '../../../api/usersApi';
 import useAuth from '../../../authentication/useAuth';
 import './Wishlist.css';
 
