@@ -10,6 +10,14 @@ import json
 from decimal import Decimal
 from datetime import datetime, timezone
 
+# Ensure backend root is in sys.path
+SETUP_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(SETUP_DIR, "data")
+BACKEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend"))
+if BACKEND_DIR not in sys.path:
+    sys.path.insert(0, BACKEND_DIR)
+
+
 from sqlalchemy.orm import Session
 from app.core.database import SessionLocal
 from app.models.product import Product
@@ -19,9 +27,6 @@ from app.models.order import Order, OrderItem, Payment
 from app.models.coupon import Coupon
 from app.models.site import SiteContent, StoreSettings
 from app.models.support import SupportTicket
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data", "json")
 
 
 def parse_datetime(dt_str):
